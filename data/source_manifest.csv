@@ -1,0 +1,15 @@
+symbol,filing_type,period_end,url,published_on,corrected_edition,automatic_download,note
+INFY,annual_report,2023-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/3ba3c011-0411-49ba-a250-f746a5b9d940.pdf,2023-06-02,no,yes,Integrated Annual Report 2022-23 filed with BSE
+INFY,annual_report,2024-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/25cc7fbc-154b-4463-928d-c95f2d8c5c9c.pdf,2024-06-03,no,yes,Integrated Annual Report 2023-24 filed with BSE
+INFY,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/4527f4d2-dac4-4528-a1dc-5070fd9e140d.pdf,2025-06-02,no,yes,Integrated Annual Report 2024-25 filed with BSE
+INFY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/19dd605c-2b6b-4084-8dca-9d578a3eb7a0.pdf,2026-05-29,no,yes,Integrated Annual Report 2025-26 filed with BSE
+INFY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/089c483b-7ab1-476a-8314-45bca94336f2.pdf,2026-05-30,yes,yes,Revised edition of the 2025-26 report: an AGM note was added
+INFY,annual_report,2025-03-31,https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/2024-25/consolidated.pdf,,no,no,infosys.com refuses automated downloads (status 403). Open the link in a browser and save the PDF
+TCS,annual_results,2024-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/28481708-ddff-4f4b-82b3-0e5b36a642dc.pdf,2024-04-12,no,yes,Audited results for the year ended March 2024
+TCS,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/ad42e748-d73c-4c79-8c52-bcf1b1399bc1.pdf,2026-05-15,no,yes,Integrated Annual Report 2025-26 filed with BSE
+TCS,quarterly_results,2024-12-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/926fc16f-b8c0-47f0-99e8-75d5e2e5c5e0.pdf,2025-01-09,no,yes,Results for the quarter ended December 2024
+TCS,quarterly_results,2025-09-30,https://www.bseindia.com/xml-data/corpfiling/AttachHis/b5a9119d-5d7f-4030-a898-879287327a87.pdf,2025-10-09,no,yes,Results for the quarter ended September 2025 (scanned)
+WIPRO,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/bad4d97f-e94b-486a-b1ab-c50cd7ae0c75.pdf,2025-06-21,no,yes,Integrated Annual Report 2024-25 filed with BSE
+HDFCBANK,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/411e22d2-0720-4cec-b659-9ccd639f0f1a.pdf,2025-07-14,no,yes,Integrated Annual Report 2024-25 filed with BSE
+HDFCBANK,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f93b8c16-f2e4-49b3-9280-6c399a753158.pdf,2025-07-25,yes,yes,Revised edition of the 2024-25 report
+SBIN,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9c6a98f8-f882-4c06-9cb1-7f3b6ae1159f.pdf,2025-05-21,no,yes,Annual Report 2024-25 filed with BSE

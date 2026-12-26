@@ -1,0 +1,456 @@
+"""One set of functions used by the web API, the interface and the command line."""
+
+from __future__ import annotations
+
+import tempfile
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+from sqlalchemy import func, select
+
+from .batch import read_manifest, run_batch
+from .calculations import Calculation, growth
+from .catalogue import get_company, search_companies, seed_companies
+from .config import Settings, get_settings
+from .db import BatchItem, Company, Database, Fact, FactHistory, Passage, Report
+from .errors import InvalidDocument, NotFound
+from .fetch import download
+from .ingest import (
+    FILING_TYPES,
+    Importer,
+    ImportRequest,
+    add_history,
+    audit,
+    clear_answers,
+    fy_label,
+    get_report,
+    pdf_path,
+    refresh_restatements,
+    refresh_status,
+)
+from .llm import make_model
+from .metrics import BY_KEY, metric_label, metrics_for
+from .numbers import UNITS_PER_CRORE, format_value, to_crore
+from .preview import highlighted_png
+from .qa import Answer, Filters, answer
+from .records import Point, calculate, calculated_for, metric_months, period_label, series, trusted_facts
+from .retrieval.embed import Embedder
+
+
+@dataclass
+class Coverage:
+    symbol: str
+    name: str
+    profile: str
+    annual_years: list[int]
+    missing_years: list[int]
+    quarterly_reports: int
+    waiting: int  # quarantined reports and reports with figures to review
+    status: str
+
+
+@dataclass
+class ComparisonCell:
+    symbol: str
+    value: Decimal | None
+    shown: str
+    reason: str | None = None
+    fact: Fact | None = None
+    calculation: Calculation | None = None
+
+
+@dataclass
+class ComparisonRow:
+    metric_key: str
+    label: str
+    cells: list[ComparisonCell]
+
+
+@dataclass
+class CompanyView:
+    company: Company
+    scope: str
+    months: int
+    rows: dict[str, list[Point]]  # metric key -> points
+    periods: list[date]
+    calculated: dict[str, dict[date, Calculation]] = field(default_factory=dict)
+
+
+class Arthanetra:
+    def __init__(self, settings: Settings | None = None, embedder=None, ocr_factory=None, model=None):
+        self.settings = settings or get_settings()
+        self.settings.ensure_dirs()
+        self.database = Database(self.settings.db_path)
+        self.database.create()
+        with self.database.session() as session:
+            seed_companies(session, self.settings.seed_dir)
+        if embedder is None and self.settings.semantic_enabled:
+            embedder = Embedder(self.settings)
+        self.embedder = embedder
+        self.model = model if model is not None else make_model(self.settings)
+        self.importer = Importer(self.settings, self.database, embedder, ocr_factory)
+
+    # ------------------------------------------------------------ companies
+
+    def companies(self, query: str = "") -> list[Company]:
+        with self.database.session() as session:
+            return search_companies(session, query)
+
+    def company(self, symbol: str) -> Company:
+        with self.database.session() as session:
+            return get_company(session, symbol)
+
+    def expected_years(self, today: date | None = None) -> list[int]:
+        """The last five completed fiscal years. Annual reports are due by
+        September, so a year counts from October."""
+        today = today or date.today()
+        last = today.year if today.month >= 10 else today.year - 1
+        return list(range(last - 4, last + 1))
+
+    def coverage(self, query: str = "") -> list[Coverage]:
+        """Counted from stored reports. Being in the catalogue adds nothing."""
+        expected = self.expected_years()
+        with self.database.session() as session:
+            companies = search_companies(session, query)
+            reports = session.scalars(select(Report).where(Report.is_synthetic.is_(False))).all()
+        by_company: dict[int, list[Report]] = {}
+        for report in reports:
+            by_company.setdefault(report.company_id, []).append(report)
+        result = []
+        for company in companies:
+            mine = by_company.get(company.id, [])
+            good = [r for r in mine if r.status in ("ready", "needs_review") and not r.superseded]
+            annual = sorted({r.fiscal_year for r in good
+                             if r.filing_type in ("annual_report", "annual_results") and r.fiscal_year})
+            quarterly = sum(r.filing_type == "quarterly_results" for r in good)
+            waiting = sum(r.status in ("quarantined", "needs_review") for r in mine)
+            missing = [y for y in expected if y not in annual]
+            status = ("No reports" if not mine else "Needs review" if waiting and not good
+                      else "Complete" if not missing else "Partial")
+            result.append(Coverage(company.symbol, company.name, company.profile, annual, missing,
+                                   quarterly, waiting, status))
+        return result
+
+    # ------------------------------------------------------------ reports
+
+    def reports(self, symbol: str | None = None, status: str | None = None,
+                filing_type: str | None = None) -> list[Report]:
+        with self.database.session() as session:
+            statement = select(Report).order_by(Report.company_id, Report.period_end.desc(), Report.id)
+            if symbol:
+                statement = statement.where(Report.company_id == get_company(session, symbol).id)
+            if status:
+                statement = statement.where(Report.status == status)
+            if filing_type:
+                statement = statement.where(Report.filing_type == filing_type)
+            reports = list(session.scalars(statement))
+            for report in reports:
+                _ = report.company.symbol
+            return reports
+
+    def report(self, report_id: int) -> Report:
+        with self.database.session() as session:
+            report = get_report(session, report_id)
+            _ = report.company.symbol
+            return report
+
+    def import_file(self, path: Path, request: ImportRequest) -> Report:
+        return self.report(self.importer.run(Path(path), request))
+
+    def import_bytes(self, data: bytes, request: ImportRequest) -> Report:
+        from .extraction.reader import check_signature
+
+        self.company(request.symbol)  # refuse an unknown company before touching the file
+        check_signature(data, self.settings)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "upload.pdf"
+            path.write_bytes(data)
+            return self.import_file(path, request)
+
+    def import_url(self, url: str, request: ImportRequest) -> Report:
+        self.company(request.symbol)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "download.pdf"
+            download(url, path, self.settings)
+            request.source_url = url
+            return self.import_file(path, request)
+
+    def delete_report(self, report_id: int) -> None:
+        self.importer.delete(report_id)
+
+    def release_report(self, report_id: int, reason: str, corrected_edition: bool = False) -> None:
+        self.importer.release(report_id, reason, corrected_edition)
+
+    def batch(self, symbols: set[str] | None = None, retry: bool = False):
+        manifest = read_manifest(self.settings.seed_dir / "source_manifest.csv")
+        for symbol in {r.symbol for r in manifest} | (symbols or set()):
+            self.company(symbol)
+        return run_batch(self.importer, self.database, manifest, symbols, retry)
+
+    def batch_status(self) -> list[BatchItem]:
+        with self.database.session() as session:
+            return list(session.scalars(select(BatchItem).order_by(BatchItem.symbol, BatchItem.id)))
+
+    def build_index(self) -> int:
+        """Create any missing vectors, for example after installing the model."""
+        with self.database.session() as session:
+            ids = list(session.scalars(select(Report.id)))
+        return sum(self.importer.embed_report(i) for i in ids)
+
+    # ------------------------------------------------------------ evidence
+
+    def fact(self, fact_id: int) -> Fact:
+        with self.database.session() as session:
+            fact = session.get(Fact, fact_id)
+            if fact is None:
+                raise NotFound("That figure does not exist.")
+            _ = fact.report.company.symbol
+            return fact
+
+    def passage(self, passage_id: int) -> Passage:
+        with self.database.session() as session:
+            passage = session.get(Passage, passage_id)
+            if passage is None:
+                raise NotFound("That passage does not exist.")
+            _ = passage.report.company.symbol
+            return passage
+
+    def page_image(self, report_id: int, page: int,
+                   boxes: list[tuple[float, float, float, float]] | None = None, dpi: int = 110) -> bytes:
+        report = self.report(report_id)
+        if not 1 <= page <= report.page_count:
+            raise NotFound(f"This report has {report.page_count} pages.")
+        return highlighted_png(pdf_path(self.settings, report), page, boxes or [], dpi)
+
+    def evidence_image(self, kind: str, item_id: int, dpi: int = 110) -> bytes:
+        if kind == "fact":
+            f = self.fact(item_id)
+            boxes = [(f.x0, f.y0, f.x1, f.y1), (f.label_x0, f.y0, f.label_x0 + 2, f.y1)]
+            return self.page_image(f.report_id, f.page_index, boxes[:1], dpi)
+        if kind == "passage":
+            p = self.passage(item_id)
+            return self.page_image(p.report_id, p.page_index, [(p.x0, p.y0, p.x1, p.y1)], dpi)
+        raise NotFound("Evidence is either a fact or a passage.")
+
+    def report_facts(self, report_id: int) -> list[Fact]:
+        with self.database.session() as session:
+            get_report(session, report_id)
+            return list(session.scalars(select(Fact).where(Fact.report_id == report_id).order_by(
+                Fact.page_index, Fact.y0, Fact.x0)))
+
+    # ------------------------------------------------------------ review
+
+    def review_queue(self, symbol: str | None = None) -> list[Fact]:
+        with self.database.session() as session:
+            statement = (select(Fact).join(Report).where(Fact.review_status == "needs_review")
+                         .order_by(Report.id, Fact.page_index, Fact.y0))
+            if symbol:
+                statement = statement.where(Fact.company_id == get_company(session, symbol).id)
+            facts = list(session.scalars(statement))
+            for fact in facts:
+                _ = fact.report.company.symbol
+            return facts
+
+    def review(self, fact_id: int, action: str, reason: str, *, printed_value: Decimal | None = None,
+               unit: str | None = None, scope: str | None = None, period_end: date | None = None,
+               months: int | None = None) -> Fact:
+        """approve | reject | correct. Every change is kept in the history."""
+        reason = reason.strip()
+        if not reason:
+            raise InvalidDocument("Give a reason. It is stored in the change history.")
+        with self.database.session() as session:
+            fact = session.get(Fact, fact_id)
+            if fact is None:
+                raise NotFound("That figure does not exist.")
+            old, changes = fact.value, []
+            if action == "correct":
+                if unit and fact.unit in ("crore", "unknown") and unit != fact.original_unit:
+                    if unit not in UNITS_PER_CRORE:
+                        raise InvalidDocument(f"Unknown unit: {unit!r}")
+                    changes.append(f"unit {fact.original_unit} → {unit}")
+                    fact.original_unit, fact.unit = unit, "crore"
+                if scope in ("consolidated", "standalone") and scope != fact.scope:
+                    changes.append(f"scope {fact.scope} → {scope}")
+                    fact.scope = scope
+                if period_end and period_end != fact.period_end:
+                    changes.append(f"period {fact.period_end} → {period_end}")
+                    fact.period_end = period_end
+                if months is not None and months != fact.months:
+                    changes.append(f"months {fact.months} → {months}")
+                    fact.months = months
+                if printed_value is not None:
+                    fact.raw_value = printed_value
+                from .extraction.statements import fiscal_year_of
+                fact.fiscal_year = fiscal_year_of(fact.period_end, fact.months)
+                if fact.raw_value is not None:
+                    fact.value = (to_crore(fact.raw_value, fact.original_unit)
+                                  if fact.unit == "crore" and fact.original_unit in UNITS_PER_CRORE
+                                  else fact.raw_value)
+                fact.review_status = "corrected"
+            elif action == "approve":
+                fact.review_status = "validated"
+            elif action == "reject":
+                fact.review_status = "rejected"
+            else:
+                raise InvalidDocument("The action must be approve, reject or correct.")
+            if fact.review_status in ("validated", "corrected") and (
+                    fact.period_end is None or fact.scope == "unknown" or fact.months < 0
+                    or fact.original_unit == "unknown"):
+                raise InvalidDocument("Set the missing period, scope or unit with a correction first.")
+            detail = f"{reason} ({'; '.join(changes)})" if changes else reason
+            add_history(session, fact, action, old, fact.value, detail)
+            fact.review_note = detail
+            refresh_status(session, fact.report)
+            refresh_restatements(session, fact.company_id)
+            clear_answers(session, fact.company_id)
+            audit(session, "review", f"Figure {fact_id}: {action}")
+        return self.fact(fact_id)
+
+    def history(self, fact_id: int) -> list[FactHistory]:
+        with self.database.session() as session:
+            return list(session.scalars(select(FactHistory).where(
+                FactHistory.fact_id == fact_id).order_by(FactHistory.id)))
+
+    # ------------------------------------------------------------ figures
+
+    def options(self, symbol: str) -> dict:
+        """Scopes, period lengths and years that really exist for a company."""
+        with self.database.session() as session:
+            facts = trusted_facts(session, get_company(session, symbol))
+        return {"scopes": sorted({f.scope for f in facts}),
+                "months": sorted({f.months for f in facts if f.months}, reverse=True),
+                "years": sorted({f.fiscal_year for f in facts if f.months == 12 and f.fiscal_year},
+                                reverse=True)}
+
+    def company_view(self, symbol: str, scope: str, months: int = 12) -> CompanyView:
+        with self.database.session() as session:
+            company = get_company(session, symbol)
+            facts = trusted_facts(session, company)
+        rows: dict[str, list[Point]] = {}
+        for metric in metrics_for(company.profile):
+            points = series(facts, metric.key, scope, metric_months(metric.key, months))
+            if points:
+                rows[metric.key] = points
+        periods = sorted({p.period_end for key, points in rows.items() for p in points
+                          if metric_months(key, months) == months})
+        if periods:
+            rows = {k: kept for k, v in rows.items() if (kept := [p for p in v if p.period_end in periods])}
+        else:
+            periods = sorted({p.period_end for v in rows.values() for p in v})
+        calculated = {}
+        for key in calculated_for(company.profile):
+            values = {end: c for end in periods
+                      if (c := calculate(facts, key, scope, months, end)) and c.result is not None}
+            if values:
+                calculated[key] = values
+        return CompanyView(company, scope, months, rows, periods, calculated)
+
+    def growth_of(self, points: list[Point]) -> dict[date, Calculation]:
+        """Growth against the same date one year earlier, where it exists."""
+        by_date = {(p.period_end.year, p.period_end.month): p for p in points}
+        result = {}
+        for p in points:
+            before = by_date.get((p.period_end.year - 1, p.period_end.month))
+            if before:
+                result[p.period_end] = growth(p.fact.value, before.fact.value, p.fact.unit,
+                                              p.label, before.label)
+        return result
+
+    def compare(self, symbols: list[str], fiscal_year: int, scope: str) -> tuple[list[Company], list[ComparisonRow]]:
+        """Annual figures of two to four companies. Each is looked up on its own."""
+        symbols = list(dict.fromkeys(s.strip().upper() for s in symbols))
+        if not 2 <= len(symbols) <= 4:
+            raise InvalidDocument("Choose two to four different companies.")
+        if scope not in ("consolidated", "standalone"):
+            raise InvalidDocument("The scope must be consolidated or standalone.")
+        companies, tables = [], []
+        for symbol in symbols:
+            view = self.company_view(symbol, scope, 12)
+            companies.append(view.company)
+            tables.append(view)
+        with self.database.session() as session:
+            standards = {}
+            for company in companies:
+                standards[company.symbol] = {
+                    f.report.reporting_standard for f in trusted_facts(session, company, scope=scope)
+                    if f.fiscal_year == fiscal_year and not f.is_comparative}
+        profiles = {c.profile for c in companies}
+        keys: list[str] = []
+        for company in companies:
+            for metric in metrics_for(company.profile):
+                if metric.key not in keys:
+                    keys.append(metric.key)
+        rows = []
+        for key in keys:
+            metric = BY_KEY[key]
+            if profiles - metric.profiles and not any(key in v.rows for v in tables):
+                continue
+            cells = []
+            for company, view in zip(companies, tables, strict=True):
+                cells.append(self._cell(company, view, metric, fiscal_year, scope))
+            if len(profiles & metric.profiles) and profiles - metric.profiles:
+                # Someone in the group cannot have this metric, so nobody is ranked on it.
+                for cell in cells:
+                    if cell.value is not None:
+                        cell.reason = "Not comparable: the other company uses a different definition."
+                        cell.value, cell.shown = None, "Not comparable"
+            currencies = {c.fact.currency for c in cells if c.fact and c.value is not None}
+            if len(currencies) > 1:
+                for cell in cells:
+                    cell.reason, cell.value, cell.shown = "Different currencies.", None, "Not comparable"
+            dates = {c.fact.period_end for c in cells if c.fact and c.value is not None}
+            if len(dates) > 1:
+                for cell in cells:
+                    if cell.value is not None:
+                        cell.reason = f"Different year ends ({cell.fact.period_end:%d %b %Y})."
+                        cell.value, cell.shown = None, "Not comparable"
+            if any(c.fact for c in cells):
+                rows.append(ComparisonRow(key, metric.label, cells))
+        if profiles == {"industrial"}:
+            cells = []
+            for company, view in zip(companies, tables, strict=True):
+                found = next((c for end, c in view.calculated.get("net_margin", {}).items()
+                              if end.year == fiscal_year), None)
+                cells.append(ComparisonCell(company.symbol, found.result if found else None,
+                                            found.text if found else "Not available",
+                                            None if found else "Profit or revenue is missing.",
+                                            calculation=found))
+            rows.append(ComparisonRow("net_margin", metric_label("net_margin") + " (calculated)", cells))
+        return companies, rows
+
+    def _cell(self, company, view, metric, fiscal_year, scope) -> ComparisonCell:
+        if company.profile not in metric.profiles:
+            return ComparisonCell(company.symbol, None, "Not comparable",
+                                  f"{company.name} reports as a {company.profile}, "
+                                  "which does not use this definition.")
+        point = next((p for p in view.rows.get(metric.key, []) if p.fiscal_year == fiscal_year), None)
+        if point is None:
+            return ComparisonCell(company.symbol, None, "Not available",
+                                  f"No validated {scope} figure for {fy_label(fiscal_year)}.")
+        fact = point.fact
+        if fact.value is None:
+            return ComparisonCell(company.symbol, None, "Not reported", "The report shows a dash.", fact)
+        note = "Another report shows a different value." if point.others else None
+        return ComparisonCell(company.symbol, fact.value,
+                              format_value(fact.value, fact.unit, fact.currency), note, fact)
+
+    # ------------------------------------------------------------ questions
+
+    def ask(self, symbol: str, question: str, filters: Filters | None = None) -> Answer:
+        with self.database.session() as session:
+            return answer(session, get_company(session, symbol), question, filters or Filters(),
+                          self.embedder, self.model)
+
+    def counts(self) -> dict[str, int]:
+        with self.database.session() as session:
+            return {name: session.scalar(select(func.count()).select_from(table)) or 0
+                    for name, table in (("reports", Report), ("facts", Fact), ("passages", Passage))}
+
+    def close(self) -> None:
+        self.database.close()
+
+
+__all__ = ["Arthanetra", "FILING_TYPES", "Filters", "ImportRequest", "format_value", "fy_label",
+           "metric_label", "period_label"]

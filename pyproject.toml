@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arthanetra"
+version = "1.0.0"
+description = "Evidence-first reading of published Indian corporate reports"
+requires-python = ">=3.12,<3.14"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+include = ["arthanetra*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "real: uses real reports in ARTHANETRA_REAL_PDF_DIR",
+    "ml: uses the optional embedding model",
+    "ocr: uses the optional PaddleOCR engine",
+    "llm: uses the optional language model",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S608"]
+ignore = ["E731"]

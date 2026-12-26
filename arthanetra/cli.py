@@ -1,0 +1,161 @@
+"""Command line. Run `python -m arthanetra --help`."""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from .auth import ensure_password
+from .config import PROJECT_ROOT, get_settings
+from .errors import ArthanetraError
+
+
+def _service():
+    from .service import Arthanetra
+
+    return Arthanetra(get_settings())
+
+
+def cmd_init(_args) -> int:
+    settings = get_settings()
+    password = ensure_password(settings)
+    service = _service()
+    print(f"Database ready: {settings.db_path}")
+    print(f"Companies in the catalogue: {len(service.companies())}")
+    if password:
+        print(f"Administrator password: {password}")
+        print("It is stored in the .env file, which Git ignores.")
+    return 0
+
+
+def cmd_start(args) -> int:
+    settings = get_settings()
+    cmd_init(args)
+    api = [sys.executable, "-m", "uvicorn", "arthanetra.api:create_app", "--factory",
+           "--host", settings.host, "--port", str(settings.api_port), "--log-level", "warning"]
+    interface = [sys.executable, "-m", "streamlit", "run", str(PROJECT_ROOT / "arthanetra" / "ui" / "app.py"),
+                 "--server.address", settings.host, "--server.port", str(settings.ui_port),
+                 "--server.headless", "true" if args.no_browser else "false"]
+    print(f"\nOpen the app:  http://{settings.host}:{settings.ui_port}")
+    print(f"API documents: http://{settings.host}:{settings.api_port}/docs")
+    print("Press Ctrl+C to stop.\n")
+    processes = [subprocess.Popen(c, cwd=PROJECT_ROOT) for c in (api, interface)]
+    try:
+        while all(p.poll() is None for p in processes):
+            time.sleep(0.5)
+        return max((p.returncode or 0) for p in processes if p.poll() is not None)
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        for process in processes:
+            process.terminate()
+        for process in processes:
+            process.wait(10)
+
+
+def cmd_import(args) -> int:
+    from .ingest import ImportRequest
+
+    path = Path(args.file)
+    if not path.is_file():
+        print(f"File not found: {path}")
+        return 1
+    report = _service().import_file(path, ImportRequest(
+        args.symbol, args.type, args.fiscal_year, source_url=args.source_url, file_name=path.name,
+        corrected_edition=args.corrected))
+    print(f"Report {report.id}: {report.title}\nStatus: {report.status}. {report.status_note}")
+    return 0
+
+
+def cmd_batch(args) -> int:
+    failed = 0
+    for item in _service().batch({s.upper() for s in args.symbol} or None, args.retry):
+        failed += item.status == "failed"
+        print(f"{item.status:12} {item.symbol:10} {item.source_url}\n{'':12} {item.detail}", flush=True)
+    return 1 if failed else 0
+
+
+def cmd_coverage(_args) -> int:
+    rows = _service().coverage()
+    stored = [r for r in rows if r.annual_years or r.quarterly_reports or r.waiting]
+    print(f"{len(stored)} of {len(rows)} companies have at least one report.")
+    for r in stored:
+        years = ", ".join(f"FY{y}" for y in r.annual_years) or "none"
+        print(f"{r.symbol:12} {r.status:12} annual: {years}; quarterly reports: {r.quarterly_reports}")
+    return 0
+
+
+def cmd_ask(args) -> int:
+    from .qa import Filters
+
+    result = _service().ask(args.symbol, args.question, Filters(args.scope, args.fiscal_year))
+    print(result.text)
+    for option in result.options:
+        print(f"  - {option}")
+    for i, c in enumerate(result.citations, 1):
+        print(f"  [{i}] {c.place}")
+    for note in result.notes:
+        print(f"  Note: {note}")
+    return 0
+
+
+def cmd_index(_args) -> int:
+    print(f"Passages indexed for semantic search: {_service().build_index()}")
+    return 0
+
+
+def cmd_delete(args) -> int:
+    _service().delete_report(args.report_id)
+    print(f"Report {args.report_id} and everything taken from it were deleted.")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # older Windows terminals cannot print ₹ otherwise
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    parser = argparse.ArgumentParser(prog="arthanetra", description="Read published Indian corporate reports.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    add = lambda name, function, text: _command(commands, name, function, text)  # noqa: E731
+    add("init", cmd_init, "Create the database and administrator password.")
+    start = add("start", cmd_start, "Start the app and the API.")
+    start.add_argument("--no-browser", action="store_true")
+    one = add("import", cmd_import, "Import one PDF from this computer.")
+    one.add_argument("symbol")
+    one.add_argument("file")
+    one.add_argument("--type", default="annual_report",
+                     choices=["annual_report", "annual_results", "quarterly_results"])
+    one.add_argument("--fiscal-year", type=int, help="2025 means FY2024-25")
+    one.add_argument("--source-url")
+    one.add_argument("--corrected", action="store_true", help="This replaces an earlier edition.")
+    many = add("batch", cmd_batch, "Download and import the reports in data/source_manifest.csv.")
+    many.add_argument("symbol", nargs="*")
+    many.add_argument("--retry", action="store_true", help="Try finished rows again.")
+    add("coverage", cmd_coverage, "Show which reports are stored.")
+    ask = add("ask", cmd_ask, "Ask one question.")
+    ask.add_argument("symbol")
+    ask.add_argument("question")
+    ask.add_argument("--scope", choices=["consolidated", "standalone"])
+    ask.add_argument("--fiscal-year", type=int)
+    add("index", cmd_index, "Build missing vectors for semantic search.")
+    remove = add("delete", cmd_delete, "Delete a report and everything taken from it.")
+    remove.add_argument("report_id", type=int)
+    args = parser.parse_args(argv)
+    try:
+        return args.run(args)
+    except ArthanetraError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+
+def _command(commands, name, function, text):
+    parser = commands.add_parser(name, help=text, description=text)
+    parser.set_defaults(run=function)
+    return parser
+
+
+if __name__ == "__main__":
+    sys.exit(main())
