@@ -179,7 +179,7 @@ def _stock(chosen) -> None:
 
 def _prices(core, chosen, stock) -> None:
     last = stock.last
-    signed = lambda v: "Not available" if v is None else f"{v:+.1f}%"  # noqa: E731
+    signed = lambda v: "No data" if v is None else f"{v:+.1f}%"  # noqa: E731
     age = (date.today() - last.day).days
     if age > 7:
         st.warning(f"The latest stored price is {age} days old. Run: python -m arthanetra prices")

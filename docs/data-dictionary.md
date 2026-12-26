@@ -68,6 +68,10 @@ One row is one cell of a financial statement.
 | passages_fts | Full-text index of `passages`, kept in step by triggers |
 | embeddings | One 384-number vector for each passage and model |
 | answer_cache | Saved language-model drafts, by company |
+| prices | Open, high, low, close and volume of each company on each BSE trading day, as published |
+| market_days | Which daily price files were read, and which days were holidays |
+| headlines | News headlines that name the company: title, site, link and time |
+| tones | Tone of each report sentence that was classified, with its method. Deleted with the report |
 | batch_items | Result of each row of the last batch import |
 | audit_log | Imports, deletions, releases and reviews |
 

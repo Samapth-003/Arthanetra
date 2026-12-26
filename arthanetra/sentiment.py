@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session
 
 from .config import Settings
 from .db import Company, Fact, Headline, Passage, Report, Tone, now
-from .errors import InvalidDocument, NotAvailable
+from .errors import BlockedSource, InvalidDocument, NotAvailable
 from .fetch import download
 
 LABELS = ("positive", "neutral", "negative")
@@ -81,7 +81,7 @@ class WordList:
             sign = 1 if word in _GOOD_SET else -1 if word in _BAD_SET else 0
             if not sign:
                 continue
-            near = words[max(0, i - 4):i + 5]
+            near = words[max(0, i - 3):i + 4]
             if word in _RISING | _FALLING and any(w in _UNWANTED for w in near if w != word):
                 sign = -1 if word in _RISING else 1
             elif word in _UNWANTED and any(w in _FALLING for w in near):
@@ -254,6 +254,13 @@ NEWS_URL = ("https://api.gdeltproject.org/api/v2/doc/doc?query={query}&mode=artl
             "&maxrecords=75&timespan=30d&sort=datedesc")
 
 
+def _tidy(title: str) -> str:
+    """GDELT puts spaces around punctuation: "2 , 088" and "H - 1B"."""
+    title = re.sub(r"(?<=\d) , (?=\d{3})", ",", title)
+    title = re.sub(r"\s+([,.;:?!%’')])", r"\1", re.sub(r"(?<=\w) - (?=\w)", "-", title))
+    return re.sub(r"\s+", " ", title).strip()[:300]
+
+
 @lru_cache
 def _search_name(name: str) -> str:
     return re.sub(r"\s*\(.*?\)", "", name).strip()
@@ -271,7 +278,14 @@ def fetch_headlines(session: Session, company: Company, settings: Settings, fetc
     query = quote(f'"{_search_name(company.name)}" sourcelang:english sourcecountry:IN')
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "news.json"
-        fetch(NEWS_URL.format(query=query), path, settings, starts_with=b"{", kind="news list", pause=6.0)
+        for attempt in range(1, 5):
+            try:
+                # GDELT allows one request every five seconds, and is often busy.
+                fetch(NEWS_URL.format(query=query), path, settings, starts_with=b"{", kind="news list", pause=8.0)
+                break
+            except BlockedSource as error:
+                if attempt == 4 or "429" not in str(error):
+                    raise
         try:
             articles = json.loads(path.read_text("utf-8"), strict=False).get("articles", [])
         except (json.JSONDecodeError, AttributeError) as error:
@@ -279,7 +293,7 @@ def fetch_headlines(session: Session, company: Company, settings: Settings, fetc
     session.execute(delete(Headline).where(Headline.company_id == company.id))
     seen: set[str] = set()
     for article in articles:
-        title = re.sub(r"\s+", " ", str(article.get("title", ""))).strip()[:300]
+        title = _tidy(str(article.get("title", "")))
         url = str(article.get("url", ""))
         key = re.sub(r"\W", "", title.lower())
         if not title or urlsplit(url).scheme not in ("http", "https") or key in seen or url in seen \

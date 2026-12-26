@@ -1,4 +1,4 @@
-# Demo script (about four minutes)
+# Demo script (about five minutes)
 
 Prepare: import the Infosys FY2024-25 report, then run `python -m arthanetra start`.
 
@@ -17,6 +17,9 @@ Prepare: import the Infosys FY2024-25 report, then run `python -m arthanetra sta
    Germany was acquired?" Show the quotation and its page.
 6. **Compare (30 seconds).** Compare Infosys with HDFC Bank. Read the reason beside a
    blocked cell: "A bank's income is not the same thing as a company's revenue."
+
+7. **Stock and sentiment (45 seconds).** Scroll to the bottom of the Infosys page. "This
+   describes past prices and the tone of the text. It does not predict anything."
 
 Close with one honest limit: "Scanned pages need a person to check them, so those
 figures wait in the review queue instead of going into the charts."

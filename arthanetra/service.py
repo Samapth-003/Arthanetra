@@ -31,7 +31,7 @@ from .ingest import (
     refresh_status,
 )
 from .llm import make_model
-from .market import StockAnalysis, analyse, stored_prices, update_prices
+from .market import StockAnalysis, analyse, confirmed_changes, stored_prices, update_prices
 from .metrics import BY_KEY, metric_label, metrics_for
 from .numbers import UNITS_PER_CRORE, format_value, to_crore
 from .preview import highlighted_png
@@ -461,7 +461,9 @@ class Arthanetra:
 
     def stock(self, symbol: str) -> StockAnalysis:
         with self.database.session() as session:
-            return analyse(stored_prices(session, get_company(session, symbol).id))
+            company = get_company(session, symbol)
+            return analyse(stored_prices(session, company.id),
+                           confirmed_changes(self.settings.seed_dir, company.symbol))
 
     def key_ratios(self, symbol: str) -> tuple[str, list[Calculation]]:
         """Growth, profitability and debt from the latest annual figures. Returns (period, ratios)."""

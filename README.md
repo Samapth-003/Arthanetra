@@ -4,8 +4,10 @@ ARTHANETRA reads published reports of 91 Indian companies and shows where every
 number came from. It extracts financial statements from PDFs, charts them, answers
 questions with page citations, and says so when it cannot verify an answer.
 
-It covers historical reporting only. It gives no investment advice, share prices or
-predictions.
+Each company page also has a stock analysis, based on past BSE prices, and a sentiment
+analysis of recent headlines and the annual report.
+
+It describes the past only. It gives no investment advice and no predictions.
 
 - [How it was built, phase by phase](docs/guide.md) (start here to learn the code)
 - [Architecture](docs/architecture.md) and [data dictionary](docs/data-dictionary.md)
@@ -61,7 +63,24 @@ python -m arthanetra import INFY "C:\Users\you\Downloads\consolidated.pdf" --fis
 
 **Use the app.** Sign in under **Administrator**, then open **Report library**.
 
-**Try it with no internet.** This makes a small invented report. It is labelled as
+## Add share prices and headlines
+
+```powershell
+python -m arthanetra prices
+python -m arthanetra news INFY TCS
+```
+
+`prices` downloads one official BSE file for each trading day of the last year, for all
+companies together. The first run takes about 15 to 20 minutes. Later runs fetch only the
+missing days. BSE's files have 90 of the 91 companies, because BSE does not list its own shares.
+
+`news` sends the company's name to [GDELT](https://www.gdeltproject.org/), a free public
+news index, and keeps headlines that name the company. If it answers "status 429", it is
+busy: wait a minute and try again.
+
+## Try it with no internet
+
+**Use the sample report.** This makes a small invented report. It is labelled as
 synthetic and never counts as coverage.
 
 ```powershell
@@ -80,6 +99,8 @@ python -m arthanetra import INFY sample-report.pdf
 | `python -m arthanetra batch` | Imports every report in the manifest |
 | `python -m arthanetra batch --retry` | Tries finished rows again |
 | `python -m arthanetra index` | Adds semantic search to reports you already have |
+| `python -m arthanetra prices` | Downloads missing BSE price files |
+| `python -m arthanetra news INFY` | Gets recent headlines about Infosys |
 | `python -m arthanetra delete 3` | Deletes report 3 and everything taken from it |
 
 ## Optional parts
@@ -100,13 +121,17 @@ model as well, add this line to `.env` and restart:
 ARTHANETRA_LLM_BACKEND=transformers
 ```
 
+For better sentiment analysis, add `ARTHANETRA_SENTIMENT_BACKEND=finbert`. This downloads
+FinBERT, about 440 MB, the first time.
+
 **OCR for scanned pages**
 
 ```powershell
 python -m pip install -r requirements-ocr.txt
 ```
 
-Everything runs on your computer. Your documents are never uploaded.
+Everything runs on your computer. Your documents are never uploaded. The app contacts
+other sites only to download reports, prices, headlines and models when you ask for them.
 
 ### Speed and storage
 
@@ -173,6 +198,11 @@ python scripts/evaluate.py
   project. Check a company's type before relying on a comparison.
 - **Narrative answers are quotations.** They can include a sentence that is only loosely
   related. Read the source page.
+- **Sentiment is often wrong.** On a public test set the default method was right 71% of the
+  time and FinBERT 73%, when always answering "neutral" gives 66%.
+- **Prices are from BSE only** and do not include dividends. Bonus issues that
+  change the price by less than a third are not detected by themselves. Add them to
+  `data/share_changes.csv`, as was done for City Union Bank.
 - **For one person on one computer.** It is not built to run as a public website.
 
 ## Project layout

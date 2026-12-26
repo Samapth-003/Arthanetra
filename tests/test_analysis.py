@@ -54,6 +54,20 @@ def test_unexplained_jump_cuts_the_history():
     assert len(result.bars) == 40 and "not compared" in result.notes[0]
 
 
+def test_confirmed_bonus_issue_is_used(app):
+    prices = days([100] * 40 + [75] * 40)
+    assert len(analyse(prices).bars) == 40  # a 25% drop alone could be anything
+    result = analyse(prices, {date(2025, 2, 10): (D("0.75"), "1:3 bonus issue")})
+    assert len(result.bars) == 80 and result.deepest_fall == 0 and "1:3 bonus" in result.notes[0]
+    assert app.stock("CUB").last is None
+    from arthanetra.market import confirmed_changes
+    assert confirmed_changes(app.settings.seed_dir, "CUB")[date(2026, 6, 12)][0] == D("0.75")
+
+
+def test_one_odd_opening_trade_is_ignored():
+    assert not analyse(days([100] * 80, opens={40: 70})).notes
+
+
 def test_large_ordinary_fall_is_kept():
     result = analyse(days([100] * 40 + [73] * 5, opens={40: 90}))  # opened 10% lower, then fell further
     assert not result.notes and result.deepest_fall == -27
@@ -108,7 +122,8 @@ def test_key_ratios_and_price_to_earnings(library):
 @pytest.mark.parametrize("text,label", [
     ("Infosys profit rises on strong demand", "positive"), ("Shares fall as margins weaken", "negative"),
     ("The company will hold its annual meeting in June", "neutral"), ("Costs fell sharply", "positive"),
-    ("Losses increased during the year", "negative"), ("Growth was not strong", "negative"), ("", "neutral")])
+    ("Losses increased during the year", "negative"), ("Growth was not strong", "negative"), ("", "neutral"),
+    ("TCS and Infosys lead losses as Sensex and Nifty fall", "negative")])
 def test_word_list(text, label):
     assert WordList().classify([text])[0][0] == label
 
@@ -144,12 +159,13 @@ def news(*titles):
 def test_headlines_must_name_the_company(app, monkeypatch):
     from arthanetra import service
     original = service.fetch_headlines
-    fake = news("Infosys profit rises", "Infosys profit rises!", "Wipro shares fall", "INFY falls after weak results",
-                "Tech stocks slump")
+    fake = news("Infosys profit rises 1 , 200 %", "Infosys profit rises 1,200%!", "Wipro shares fall",
+                "INFY falls after weak results", "Tech stocks slump")
     monkeypatch.setattr(service, "fetch_headlines", lambda s, c, x: original(s, c, x, fake))
     assert app.update_news("INFY") == 2
     tone = app.news_tone("INFY")
     assert tone.counts == {"positive": 1, "neutral": 0, "negative": 1}
+    assert "Infosys profit rises 1,200%" in [h.title for h, _ in tone.items]
     assert app.news_tone("WIPRO").items == []
     app.update_news("INFY")
     with app.database.session() as session:
@@ -205,3 +221,24 @@ def test_side_by_side_pages_are_read_one_column_at_a_time():
                   60 + row * 14) for column in range(4) for row in range(12) for i in range(5)]
     columns = [line.words[0].text[1] for line in reading_order(words)]
     assert columns == sorted(columns) and len(columns) == 48
+
+
+def test_a_busy_news_site_is_tried_again_but_a_refusal_is_not(app, monkeypatch):
+    from arthanetra import service
+    original, calls = service.fetch_headlines, []
+
+    def fake(answers):
+        def fetch(url, path, settings, **options):
+            calls.append(url)
+            if answers[len(calls) - 1]:
+                raise BlockedSource(answers[len(calls) - 1])
+            news("Infosys gains")(url, path, settings)
+        return fetch
+    monkeypatch.setattr(service, "fetch_headlines",
+                        lambda s, c, x: original(s, c, x, fake(["status 429", "status 429", None])))
+    assert app.update_news("INFY") == 1 and len(calls) == 3
+    calls.clear()
+    monkeypatch.setattr(service, "fetch_headlines", lambda s, c, x: original(s, c, x, fake(["status 403"])))
+    with pytest.raises(BlockedSource):
+        app.update_news("INFY")
+    assert len(calls) == 1 and len(app.news_tone("INFY").items) == 1  # the old headlines are kept

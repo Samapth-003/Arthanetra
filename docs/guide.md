@@ -172,6 +172,57 @@ are flagged and never sent to the model.
 
 ---
 
+## Added later: stock analysis and sentiment analysis
+
+**Read:** `market.py`, `sentiment.py`, and `key_ratios()` in `service.py`
+
+Both are at the bottom of every company page. They describe the past. They do not
+predict a price or say whether to buy.
+
+### Stock analysis
+- **Prices** come from the file BSE publishes for each trading day. One file holds every
+  company, so a year is about 250 downloads, not 250 for each company. Weekends are
+  skipped, holidays are remembered, and an interrupted download continues.
+- **Splits and bonus issues.** On 3 December 2024 Wipro's price went from ₹584 to ₹292.
+  Nobody lost money: each shareholder got one free share for each share held. The files
+  do not adjust for this. `adjusted()` looks for an overnight change to a simple fraction
+  such as 1/2 and scales the older prices. If a big jump has no simple fraction, as in the
+  Tata Motors demerger, it stops comparing instead of guessing. Events you have confirmed go
+  in `data/share_changes.csv`. In the first year of data it found five events in 90 companies,
+  and all five matched public announcements.
+- **Volatility** is the standard deviation of daily log returns multiplied by √252, the
+  usual number of trading days in a year.
+- **Price to earnings** is shown only if the earnings are recent and the number of shares
+  has not changed since.
+- **Ratios** such as return on equity use the same checked figures as the charts.
+
+### Sentiment analysis
+This is text classification with three classes: positive, neutral and negative.
+
+- **Word list** (the default) counts good and bad finance words. It reverses the meaning
+  after "not", and knows that falling costs are good news.
+- **FinBERT** (optional) is a BERT model trained on financial text. Turn it on with
+  `ARTHANETRA_SENTIMENT_BACKEND=finbert`.
+
+Both were tested on 2,388 finance posts that people had labelled, the validation part of
+`zeroshot/twitter-financial-news-sentiment`:
+
+| Method | Correct | Macro F1 |
+|---|---|---|
+| Always answer "neutral" | 1,566 (66%) | 0.26 |
+| Word list | 1,693 (71%) | 0.62 |
+| FinBERT | 1,732 (73%) | 0.67 |
+
+Look at the first row. Most posts are neutral, so a program that does nothing useful
+already gets 66%. This is why **accuracy alone misleads when classes are unbalanced**, and
+why macro F1, which counts each class equally, is the better number here. The posts are
+mostly about American shares. Accuracy on Indian reports was not measured.
+
+**Try it:** compare the two methods on the same company, and read the sentences where they
+disagree.
+
+---
+
 ## Common changes
 
 | I want to | Change |
@@ -181,6 +232,7 @@ are flagged and never sent to the model.
 | Fix a row label that is not found | The pattern of that metric in `metrics.py` |
 | Change the company list | `data/companies.csv`, `data/company_profiles.csv`, and the catalogue test. The test fails on purpose, so the list cannot change by accident |
 | Allow another download site | `ARTHANETRA_APPROVED_HOSTS` in `.env` |
+| Change the sentiment words | `_GOOD` and `_BAD` in `sentiment.py` |
 | Use another language model | `ARTHANETRA_LLM_MODEL`, or a new class with a `write()` method in `llm.py` |
 | Change how strict answers are | The `support` limits in `answer_text()` in `qa.py`. Run the evaluation before and after |
 

@@ -32,6 +32,13 @@ def scrip_codes(seed_dir: Path) -> dict[str, str]:
         return {row["scrip_code"]: row["symbol"] for row in csv.DictReader(handle)}
 
 
+def confirmed_changes(seed_dir: Path, symbol: str) -> dict[date, tuple[Decimal, str]]:
+    """Splits and bonus issues checked by hand: date -> (price factor, description)."""
+    with open(seed_dir / "share_changes.csv", encoding="utf-8", newline="") as handle:
+        return {date.fromisoformat(r["ex_date"]): (Decimal(r["old_shares"]) / Decimal(r["new_shares"]), r["note"])
+                for r in csv.DictReader(handle) if r["symbol"] == symbol}
+
+
 def read_price_file(path: Path, day: date, codes: dict[str, str]) -> dict[str, dict]:
     """Prices of catalogue companies in one daily file, by symbol."""
     found = {}
@@ -123,7 +130,8 @@ class StockAnalysis:
         return bool(self.bars) and (self.bars[-1].day - self.bars[0].day).days >= ONE_YEAR - 7
 
 
-def adjusted(prices: list[Price]) -> tuple[list[Bar], list[str], date | None]:
+def adjusted(prices: list[Price], confirmed: dict[date, tuple[Decimal, str]] | None = None
+             ) -> tuple[list[Bar], list[str], date | None]:
     """Make prices comparable across share splits and bonus issues.
 
     A 1:1 bonus halves the price in one night, although nobody lost money. If the
@@ -137,7 +145,14 @@ def adjusted(prices: list[Price]) -> tuple[list[Bar], list[str], date | None]:
     for i in range(len(prices) - 1, 0, -1):
         factors[i] = factor
         ratio = prices[i].open / prices[i - 1].close
-        if Decimal("0.85") <= ratio <= Decimal("1.25"):
+        if known := (confirmed or {}).get(prices[i].day):
+            last_event = last_event or prices[i].day
+            factor *= known[0]
+            notes.append(f"{known[1]} on {prices[i].day:%d %b %Y}. Earlier prices were scaled to match.")
+            continue
+        closing = prices[i].close / prices[i - 1].close
+        # A single odd opening trade is not an event: the price must still be far away at the close.
+        if any(Decimal("0.85") <= r <= Decimal("1.25") for r in (ratio, closing)):
             continue
         last_event = last_event or prices[i].day
         match = next((s for s in _SPLITS if abs(ratio / s - 1) <= Decimal("0.035")), None)
@@ -168,9 +183,9 @@ def percent_change(now: Decimal, before: Decimal) -> Decimal:
     return 100 * (now - before) / before
 
 
-def analyse(prices: list[Price]) -> StockAnalysis:
+def analyse(prices: list[Price], confirmed: dict[date, tuple[Decimal, str]] | None = None) -> StockAnalysis:
     """Describe the last year of prices, using only days that exist."""
-    bars, notes, event = adjusted(prices)
+    bars, notes, event = adjusted(prices, confirmed)
     if not bars:
         return StockAnalysis()
     last = bars[-1]

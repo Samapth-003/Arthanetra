@@ -48,6 +48,10 @@ flowchart TB
     CHECK -- "failed: use the excerpts" --> OUT
     NUM --> OUT
     DB --> NUM
+    PRICE["BSE daily price files<br/>market.py"] --> DB
+    NEWS["GDELT headlines<br/>sentiment.py"] --> DB
+    SVC -- "company page" --> TONE["Price analysis and tone<br/>market.py, sentiment.py"]
+    DB --> TONE
     DB --> FIND
 ```
 
