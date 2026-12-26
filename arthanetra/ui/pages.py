@@ -147,7 +147,7 @@ def company() -> None:
 def library() -> None:
     st.title("Report library")
     if message := st.session_state.pop("flash", None):
-        st.success(message)
+        (st.warning if "✕" in message or "! " in message else st.success)(message)
     if is_admin():
         listing, adding, reviewing = st.tabs(["Reports", "Add a report", "Review figures"])
         with adding:
@@ -233,7 +233,8 @@ def _add_report() -> None:
     core = service()
     companies = core.companies()
     with st.form("upload", clear_on_submit=False):
-        chosen = st.selectbox("Company", companies, format_func=lambda c: f"{c.name} ({c.symbol})",
+        chosen = st.selectbox("Company", companies, filter_mode="contains",
+                              format_func=lambda c: f"{c.name} ({c.symbol})",
                               index=next(i for i, c in enumerate(companies) if c.symbol == "INFY"))
         left, right = st.columns(2)
         kind = left.selectbox("Type", list(FILING_TYPES), format_func=FILING_TYPES.get)
@@ -394,18 +395,19 @@ def compare() -> None:
     companies = {c.symbol: c for c in core.companies()}
     stored = [r.symbol for r in core.coverage() if r.annual_years or r.quarterly_reports]
     symbols = st.multiselect("Companies", list(companies), max_selections=4, placeholder="Choose 2 to 4",
-                             default=[s for s in st.session_state.get("compare", []) if s in companies],
+                             key="compare", filter_mode="contains",
                              format_func=lambda s: companies[s].name + ("" if s in stored else " (no reports)"))
-    st.session_state["compare"] = symbols
     if len(symbols) < 2:
         st.info("Choose at least two companies to start.")
         return
-    years = sorted({y for s in symbols for y in core.options(s)["years"]}, reverse=True)
+    available = [y for s in symbols for y in core.options(s)["years"]]
+    years = sorted(set(available), reverse=True)
     if not years:
         st.info("None of these companies has checked annual figures yet.")
         return
     left, right = st.columns(2)
-    year = left.selectbox("Fiscal year", years, format_func=fy_label)
+    shared = max(years, key=lambda y: (available.count(y), y))  # the year most of them have
+    year = left.selectbox("Fiscal year", years, index=years.index(shared), format_func=fy_label)
     scope = right.radio("Scope", ["consolidated", "standalone"], format_func=str.capitalize, horizontal=True)
     found, rows = core.compare(symbols, year, scope)
     if not rows:

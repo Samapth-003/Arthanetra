@@ -108,7 +108,23 @@ python -m pip install -r requirements-ocr.txt
 
 Everything runs on your computer. Your documents are never uploaded.
 
-@@MEASURED@@
+### Speed and storage
+
+Measured on Linux with 4 processor cores and 16 GB of memory, without a graphics card.
+
+| Item | Measured |
+|---|---|
+| Core packages | about 580 MB |
+| Core, search, language model and OCR packages (Linux GPU build of PyTorch) | 7.6 GB |
+| Search model | 88 MB |
+| Language model | 2.9 GB, and 4 GB of memory while running |
+| Reading a 350 to 520 page report | 14 to 41 seconds |
+| The same with semantic search added | about 1 to 2 minutes |
+| OCR | about 1 minute a page while other work was running |
+| A number question | under 0.1 second |
+| A narrative question | under 1 second |
+| A language model answer | about 40 seconds |
+| 15 reports | 154 MB of PDFs and 83 MB of database |
 
 ## Tests
 
@@ -145,7 +161,19 @@ python scripts/evaluate.py
 
 ## Known limitations
 
-@@LIMITS@@
+- **New layouts can be missed.** The code was right on every report used to build it, then
+  missed all 12 figures on the first unseen company, Wipro. After those fixes, it found
+  21 of 24 on two more. See [the evaluation](docs/evaluation.md).
+- **Coverage is small.** The manifest has official links for 7 of the 91 companies. The
+  others are in the catalogue but have no reports yet.
+- **Scanned pages need a person.** Many figures read by OCR wait for review.
+- **Insurers and non-bank lenders** have their own metric definitions, but have not been
+  tested on real reports.
+- **Company types** in `data/company_profiles.csv` were assigned while building this
+  project. Check a company's type before relying on a comparison.
+- **Narrative answers are quotations.** They can include a sentence that is only loosely
+  related. Read the source page.
+- **For one person on one computer.** It is not built to run as a public website.
 
 ## Project layout
 

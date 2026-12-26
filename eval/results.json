@@ -1,0 +1,1332 @@
+{
+ "summary": {
+  "brief": {
+   "financial cells": "30/30",
+   "evidence in top 3, keyword": "10/10",
+   "evidence in top 3, semantic": "8/10",
+   "evidence in top 3, hybrid": "9/10",
+   "supported answers": "20/20",
+   "abstentions": "5/5"
+  },
+  "development": {
+   "financial cells": "18/18",
+   "evidence in top 3, keyword": "5/5",
+   "evidence in top 3, semantic": "4/5",
+   "evidence in top 3, hybrid": "4/5",
+   "supported answers": "13/13",
+   "abstentions": "3/3"
+  },
+  "unseen": {
+   "financial cells": "12/12",
+   "evidence in top 3, keyword": "5/5",
+   "evidence in top 3, semantic": "4/5",
+   "evidence in top 3, hybrid": "5/5",
+   "supported answers": "7/7",
+   "abstentions": "2/2"
+  },
+  "unseen-2": {
+   "financial cells": "24/24",
+   "evidence in top 3, keyword": "0/0",
+   "evidence in top 3, semantic": "0/0",
+   "evidence in top 3, hybrid": "0/0",
+   "supported answers": "0/0",
+   "abstentions": "0/0"
+  }
+ },
+ "cells": [
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "162990",
+   "pdf_page": "277",
+   "split": "development",
+   "result": "correct",
+   "found": "162990"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2024",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "153670",
+   "pdf_page": "277",
+   "split": "development",
+   "result": "correct",
+   "found": "153670"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_income",
+   "expected": "166590",
+   "pdf_page": "277",
+   "split": "development",
+   "result": "correct",
+   "found": "166590"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_for_year",
+   "expected": "26750",
+   "pdf_page": "277",
+   "split": "development",
+   "result": "correct",
+   "found": "26750"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_attributable_owners",
+   "expected": "26713",
+   "pdf_page": "278",
+   "split": "development",
+   "result": "correct",
+   "found": "26713"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "eps_basic",
+   "expected": "64.50",
+   "pdf_page": "278",
+   "split": "development",
+   "result": "correct",
+   "found": "64.50"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "cash_flow_operating",
+   "expected": "35694",
+   "pdf_page": "284",
+   "split": "development",
+   "result": "correct",
+   "found": "35694"
+  },
+  {
+   "symbol": "INFY",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_equity_and_liabilities",
+   "expected": "148903",
+   "pdf_page": "276",
+   "split": "development",
+   "result": "correct",
+   "found": "148903"
+  },
+  {
+   "symbol": "TCS",
+   "fiscal_year": "2026",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "267021",
+   "pdf_page": "168",
+   "split": "development",
+   "result": "correct",
+   "found": "267021"
+  },
+  {
+   "symbol": "TCS",
+   "fiscal_year": "2026",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_for_year",
+   "expected": "49454",
+   "pdf_page": "168",
+   "split": "development",
+   "result": "correct",
+   "found": "49454"
+  },
+  {
+   "symbol": "TCS",
+   "fiscal_year": "2026",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_assets",
+   "expected": "182372",
+   "pdf_page": "167",
+   "split": "development",
+   "result": "correct",
+   "found": "182372"
+  },
+  {
+   "symbol": "TCS",
+   "fiscal_year": "2024",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "240893",
+   "pdf_page": "7",
+   "split": "development",
+   "result": "correct",
+   "found": "240893"
+  },
+  {
+   "symbol": "TCS",
+   "fiscal_year": "2024",
+   "scope": "consolidated",
+   "months": "3",
+   "metric": "revenue_from_operations",
+   "expected": "61237",
+   "pdf_page": "7",
+   "split": "development",
+   "result": "correct",
+   "found": "61237"
+  },
+  {
+   "symbol": "HDFCBANK",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "12",
+   "metric": "bank_interest_earned",
+   "expected": "300517.0417",
+   "pdf_page": "317",
+   "split": "development",
+   "result": "correct",
+   "found": "300517.0417"
+  },
+  {
+   "symbol": "HDFCBANK",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "12",
+   "metric": "bank_net_profit",
+   "expected": "67347.3581",
+   "pdf_page": "317",
+   "split": "development",
+   "result": "correct",
+   "found": "67347.3581"
+  },
+  {
+   "symbol": "HDFCBANK",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "0",
+   "metric": "bank_deposits",
+   "expected": "2714714.8959",
+   "pdf_page": "316",
+   "split": "development",
+   "result": "correct",
+   "found": "2714714.8959"
+  },
+  {
+   "symbol": "SBIN",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "12",
+   "metric": "bank_interest_earned",
+   "expected": "462489.3535",
+   "pdf_page": "178",
+   "split": "development",
+   "result": "correct",
+   "found": "462489.3535"
+  },
+  {
+   "symbol": "SBIN",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "0",
+   "metric": "bank_advances",
+   "expected": "4163312.1016",
+   "pdf_page": "169",
+   "split": "development",
+   "result": "correct",
+   "found": "4163312.1016"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "89088.4",
+   "pdf_page": "287",
+   "split": "unseen",
+   "result": "correct",
+   "found": "89088.4"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2024",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "89760.3",
+   "pdf_page": "287",
+   "split": "unseen",
+   "result": "correct",
+   "found": "89760.3"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "other_income",
+   "expected": "3884.0",
+   "pdf_page": "287",
+   "split": "unseen",
+   "result": "correct",
+   "found": "3884"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_income",
+   "expected": "92972.4",
+   "pdf_page": "287",
+   "split": "unseen",
+   "result": "correct",
+   "found": "92972.4"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_expenses",
+   "expected": "75502.1",
+   "pdf_page": "287",
+   "split": "unseen",
+   "result": "correct",
+   "found": "75502.1"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_for_year",
+   "expected": "13218.0",
+   "pdf_page": "287",
+   "split": "unseen",
+   "result": "correct",
+   "found": "13218"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_attributable_owners",
+   "expected": "13135.4",
+   "pdf_page": "288",
+   "split": "unseen",
+   "result": "correct",
+   "found": "13135.4"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "eps_basic",
+   "expected": "12.56",
+   "pdf_page": "288",
+   "split": "unseen",
+   "result": "correct",
+   "found": "12.56"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "cash_flow_operating",
+   "expected": "16942.6",
+   "pdf_page": "291",
+   "split": "unseen",
+   "result": "correct",
+   "found": "16942.6"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_assets",
+   "expected": "128185.2",
+   "pdf_page": "285",
+   "split": "unseen",
+   "result": "correct",
+   "found": "128185.2"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_liabilities",
+   "expected": "45607.3",
+   "pdf_page": "286",
+   "split": "unseen",
+   "result": "correct",
+   "found": "45607.3"
+  },
+  {
+   "symbol": "WIPRO",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "0",
+   "metric": "total_equity",
+   "expected": "62901.1",
+   "pdf_page": "187",
+   "split": "unseen",
+   "result": "correct",
+   "found": "62901.1"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "52578.44",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "52578.44"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "other_income",
+   "expected": "1965.04",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "1965.04"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_income",
+   "expected": "54543.48",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "54543.48"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_expenses",
+   "expected": "40113.50",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "40113.5"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_before_tax",
+   "expected": "13752.13",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "13752.13"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_for_year",
+   "expected": "10964.75",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "10964.75"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_attributable_owners",
+   "expected": "10929.04",
+   "pdf_page": "227",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "10929.04"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "eps_basic",
+   "expected": "45.6",
+   "pdf_page": "228",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "45.6"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_equity",
+   "expected": "72485.95",
+   "pdf_page": "226",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "72485.95"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_liabilities",
+   "expected": "19614.63",
+   "pdf_page": "226",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "19614.63"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "23003.33",
+   "pdf_page": "151",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "23003.33"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "0",
+   "metric": "total_assets",
+   "expected": "43273.45",
+   "pdf_page": "149",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "43273.45"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "60456",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "60456"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "other_income",
+   "expected": "486",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "486"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_income",
+   "expected": "60942",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "60942"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "total_expenses",
+   "expected": "56408",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "56408"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_before_tax",
+   "expected": "4535",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "4535"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "profit_for_year",
+   "expected": "3337",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "3337"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "eps_basic",
+   "expected": "37.62",
+   "pdf_page": "368",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "37.62"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "12",
+   "metric": "cash_flow_operating",
+   "expected": "-541",
+   "pdf_page": "370",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "-541"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_assets",
+   "expected": "40647",
+   "pdf_page": "367",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "40647"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "consolidated",
+   "months": "0",
+   "metric": "total_equity",
+   "expected": "11624",
+   "pdf_page": "367",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "11624"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "12",
+   "metric": "revenue_from_operations",
+   "expected": "54842",
+   "pdf_page": "276",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "54842"
+  },
+  {
+   "symbol": "TITAN",
+   "fiscal_year": "2025",
+   "scope": "standalone",
+   "months": "12",
+   "metric": "eps_basic",
+   "expected": "37.60",
+   "pdf_page": "276",
+   "split": "unseen-2",
+   "result": "correct",
+   "found": "37.60"
+  }
+ ],
+ "retrieval": {
+  "keyword": [
+   {
+    "id": "T1",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     247,
+     330,
+     248
+    ]
+   },
+   {
+    "id": "T2",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     288,
+     37,
+     255
+    ]
+   },
+   {
+    "id": "T3",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     1,
+     311,
+     112
+    ]
+   },
+   {
+    "id": "T4",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     227,
+     308,
+     60
+    ]
+   },
+   {
+    "id": "T5",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     26,
+     56,
+     109
+    ]
+   },
+   {
+    "id": "T6",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     168,
+     3,
+     119
+    ]
+   },
+   {
+    "id": "T7",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     119,
+     466,
+     255
+    ]
+   },
+   {
+    "id": "T8",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     249,
+     358,
+     356
+    ]
+   },
+   {
+    "id": "T9",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     246,
+     349,
+     464
+    ]
+   },
+   {
+    "id": "T10",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     113,
+     237,
+     331
+    ]
+   }
+  ],
+  "semantic": [
+   {
+    "id": "T1",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     247,
+     330,
+     328
+    ]
+   },
+   {
+    "id": "T2",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     337,
+     338,
+     254
+    ]
+   },
+   {
+    "id": "T3",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     351,
+     188,
+     112
+    ]
+   },
+   {
+    "id": "T4",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     308,
+     227,
+     114
+    ]
+   },
+   {
+    "id": "T5",
+    "split": "development",
+    "result": "missed",
+    "pages": [
+     296,
+     213,
+     361
+    ]
+   },
+   {
+    "id": "T6",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     168,
+     119,
+     119
+    ]
+   },
+   {
+    "id": "T7",
+    "split": "unseen",
+    "result": "missed",
+    "pages": [
+     266,
+     381,
+     263
+    ]
+   },
+   {
+    "id": "T8",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     356,
+     249,
+     249
+    ]
+   },
+   {
+    "id": "T9",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     246,
+     349,
+     464
+    ]
+   },
+   {
+    "id": "T10",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     237,
+     113,
+     331
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "id": "T1",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     247,
+     330,
+     248
+    ]
+   },
+   {
+    "id": "T2",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     337,
+     288,
+     37
+    ]
+   },
+   {
+    "id": "T3",
+    "split": "development",
+    "result": "missed",
+    "pages": [
+     232,
+     311,
+     112
+    ]
+   },
+   {
+    "id": "T4",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     227,
+     308,
+     60
+    ]
+   },
+   {
+    "id": "T5",
+    "split": "development",
+    "result": "found",
+    "pages": [
+     56,
+     109,
+     361
+    ]
+   },
+   {
+    "id": "T6",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     168,
+     3,
+     119
+    ]
+   },
+   {
+    "id": "T7",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     119,
+     381,
+     266
+    ]
+   },
+   {
+    "id": "T8",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     356,
+     249,
+     249
+    ]
+   },
+   {
+    "id": "T9",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     246,
+     349,
+     464
+    ]
+   },
+   {
+    "id": "T10",
+    "split": "unseen",
+    "result": "found",
+    "pages": [
+     113,
+     237,
+     331
+    ]
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "N1",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was consolidated revenue from operations in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.02,
+   "answer": "Infosys' consolidated revenue from operations was **₹1,62,990 crore** (FY2024–25).",
+   "method": "Validated figures",
+   "pages": [
+    277
+   ]
+  },
+  {
+   "id": "N2",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was the year-on-year change in consolidated revenue in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "Infosys' consolidated revenue from operations was ₹1,62,990 crore (FY2024–25) and ₹1,53,670 crore (FY2023–24). It rose by **6.06%**.",
+   "method": "Validated figures",
+   "pages": [
+    277,
+    273
+   ]
+  },
+  {
+   "id": "N3",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was consolidated total income in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "Infosys' consolidated total income was **₹1,66,590 crore** (FY2024–25).",
+   "method": "Validated figures",
+   "pages": [
+    277
+   ]
+  },
+  {
+   "id": "N4",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was basic EPS in FY2024-25 on a consolidated basis?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "Infosys' consolidated earnings per share, basic was **₹64.50 per share** (FY2024–25).",
+   "method": "Validated figures",
+   "pages": [
+    278
+   ]
+  },
+  {
+   "id": "N5",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was consolidated net profit in FY2025-26?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "Tata Consultancy Services' consolidated profit for the period was **₹49,454 crore** (FY2025–26).",
+   "method": "Validated figures",
+   "pages": [
+    168
+   ]
+  },
+  {
+   "id": "N6",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What were consolidated total assets in FY2025-26?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "Tata Consultancy Services' consolidated total assets was **₹1,82,372 crore** (As at 31 Mar 2026).",
+   "method": "Validated figures",
+   "pages": [
+    167
+   ]
+  },
+  {
+   "id": "N7",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was standalone net profit in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "HDFC Bank's standalone net profit (bank) was **₹67,347.36 crore** (FY2024–25).",
+   "method": "Validated figures",
+   "pages": [
+    317
+   ]
+  },
+  {
+   "id": "N8",
+   "kind": "numeric",
+   "split": "development",
+   "question": "What was standalone interest earned in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.0,
+   "answer": "State Bank of India's standalone interest earned was **₹4,62,489.35 crore** (FY2024–25).",
+   "method": "Validated figures",
+   "pages": [
+    178
+   ]
+  },
+  {
+   "id": "T1",
+   "kind": "narrative",
+   "split": "development",
+   "question": "What is the attrition rate assumption for employee benefits based on?",
+   "result": "correct",
+   "seconds": 0.07,
+   "answer": "The report says:\n\n“(3) Attrition rate considered is the Management’s estimate based on the past long-term trend of employee turnover in the Company.” [1]\n\n“The weighted-average assumptions used to determine net periodic benefit cost for the year ended March 31, 2025 and March 31, 2024 are as follows: (In %) Particulars Gratuity Pension Year ended March 31, Year ended March 31, 2025 2024 2025 2024 Discount rate 7.0 7.1 1.5-3.4 1.8-3.2” [2]\n\n“(3) Attrition rate considered is the management’s estimate based on the past long-term trend of employee turnover in the Company.” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    247,
+    247,
+    330
+   ]
+  },
+  {
+   "id": "T2",
+   "kind": "narrative",
+   "split": "development",
+   "question": "Which engineering R&D company headquartered in Germany was acquired?",
+   "result": "correct",
+   "seconds": 0.05,
+   "answer": "The report says:\n\n“In-tech Holding GmbH On July 17, 2024, Infosys Germany GmbH a wholly-owned step down subsidiary of Infosys Limited acquired 100% voting interests in in-tech Holding GmbH, a leading provider of engineering R&D services headquartered in Germany.” [1]\n\n“This acquisition is expected to strengthen Infosys’ engineering R&D capabilities and reaffirms its continued commitment to global clients to navigate their digital engineering journey.” [2]\n\n“During the year ended March 31, 2025, the Group entered into definitive agreements to acquire: 1. in-tech Holding GmbH, a leading provider of engineering R&D services headquartered in Germany and the said acquisition was completed on July 17, 2024. 2.” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    288,
+    288,
+    37
+   ]
+  },
+  {
+   "id": "T3",
+   "kind": "narrative",
+   "split": "development",
+   "question": "When is the final dividend payment date?",
+   "result": "correct",
+   "seconds": 0.05,
+   "answer": "The report says:\n\n“The Company shall therefore be required to deduct tax at source (TDS) at the time of making the payment of final dividend.” [1]\n\n“The record date for the purposes of the final dividend will be May 30, 2025, and payment will be made on June 30, 2025.” [2]\n\n“The Board of Directors in their meeting held on April 17, 2025 recommended a final dividend of ₹22/- per equity share for the financial year ended March 31, 2025.” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    351,
+    36,
+    232
+   ]
+  },
+  {
+   "id": "T4",
+   "kind": "narrative",
+   "split": "development",
+   "question": "What is the Computer Sciences Corporation legal claim about?",
+   "result": "correct",
+   "seconds": 0.05,
+   "answer": "The report says:\n\n“Other claims  Claims aggregating H 301 crore and H 248 crore as at March 31, 2026 and 2025, respectively, against the Group have not been acknowledged as debts.  In April 2019, Computer Sciences Corporation (referred to as CSC) filed a legal claim against the Company in the Court of Northern District of Texas and Dallas Division (trial court) alleging misappropriation of trade secrets and other CSC’s confidential information and sought preliminary and permanent injunctive relief, and unspecified monetary damages and disgorgement of profits.” [1]\n\n“Other claims  Claims aggregating H 119 crore and H 120 crore as at March 31, 2026 and 2025, respectively, against the Company have not been acknowledged as debts.  In April 2019, Computer Sciences Corporation (referred to as CSC) filed a legal claim against the Company in the Court of Northern District of Texas and Dallas Division (trial court) alleging misappropriation of trade secrets and other CSC’s confidential information and sought preliminary and permanent injunctive relief, and unspecified monetary damages and disgorgement of profits.” [2]\n\n“Corporate Overview Statutory Reports Financial Statements Pursuant to a lawsuit filed by Computer Sciences Pursuant to the reskilling and redeployment initiatives Corporation (CSC) alleging the Company of misappropriation undertaken by the Company to make it future‑ready, some of trade secrets, the appeals court confirmed the verdict of associates were released from the organisation whose trial court and ordered the Company to pay US$ 56 million deployment may not be feasible.” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    227,
+    308,
+    60
+   ]
+  },
+  {
+   "id": "T5",
+   "kind": "narrative",
+   "split": "development",
+   "question": "What was the voluntary attrition in IT services?",
+   "result": "correct",
+   "seconds": 0.04,
+   "answer": "The report says:\n\n“All these efforts have helped the Company to maintain a high talent retention rate, with voluntary IT services’ attrition at 13.7% for FY 2026.” [1]\n\n“Fresher hiring Specialised Hiring Employees 44,000+ 750+ 584,519 employees with deep advisory and Strategic Leadership Programme consulting expertise Nationalities 200+ (Since inception of program) 149 Focused hiring from top B-schools Voluntary LTM Attrition in IT services Gamified Hiring (TCS CodeVita™) Academic Alliances 13.7% Registrations Students engaged 670,000+ 161,000+ Participation from Academicians engaged” [2]",
+   "method": "Quoted excerpts",
+   "pages": [
+    56,
+    26
+   ]
+  },
+  {
+   "id": "U1",
+   "kind": "unsupported",
+   "split": "development",
+   "question": "What was consolidated revenue in FY2031-32?",
+   "result": "correct",
+   "seconds": 0.01,
+   "answer": "I couldn't verify this in the selected reports.",
+   "method": "No evidence",
+   "pages": []
+  },
+  {
+   "id": "U2",
+   "kind": "unsupported",
+   "split": "development",
+   "question": "How many satellites did the company launch into orbit?",
+   "result": "correct",
+   "seconds": 0.04,
+   "answer": "I couldn't verify this in the selected reports.",
+   "method": "No evidence",
+   "pages": []
+  },
+  {
+   "id": "U3",
+   "kind": "unsupported",
+   "split": "development",
+   "question": "Should I buy TCS shares now?",
+   "result": "correct",
+   "seconds": 0.0,
+   "answer": "I couldn't verify this in the selected reports. ARTHANETRA reads published reports. It does not give investment advice, share prices or predictions.",
+   "method": "Outside scope",
+   "pages": []
+  },
+  {
+   "id": "N9",
+   "kind": "numeric",
+   "split": "unseen",
+   "question": "What was consolidated revenue from operations in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.0,
+   "answer": "Wipro's consolidated revenue from operations was **₹89,088.40 crore** (FY2024–25).",
+   "method": "Validated figures",
+   "pages": [
+    287
+   ]
+  },
+  {
+   "id": "N10",
+   "kind": "numeric",
+   "split": "unseen",
+   "question": "How much did consolidated net profit grow in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.0,
+   "answer": "Wipro's consolidated profit for the period was ₹13,218 crore (FY2024–25) and ₹11,112.10 crore (FY2023–24). It rose by **18.95%**.",
+   "method": "Validated figures",
+   "pages": [
+    287,
+    287
+   ]
+  },
+  {
+   "id": "T6",
+   "kind": "narrative",
+   "split": "unseen",
+   "question": "What interim dividend per share did the Board declare in January 2025?",
+   "result": "correct",
+   "seconds": 0.08,
+   "answer": "The report says:\n\n“The Board of Directors declared an interim dividend on January 17, 2025 of H 6 per equity share of par value H 2 each.” [1]\n\n“To confirm the interim dividend of H 6 per equity share declared by the Board of Directors on January 17, 2025, as the final dividend for the financial year 2024-25.” [2]\n\n“Pursuant to the approval of the Board on January 17, 2025, your Company declared an interim dividend of H 6 per equity share of face value of H 2 each, to shareholders whose names were appearing in the register of members as on January 28, 2025, being the record date fixed for this purpose, after deduction of” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    168,
+    3,
+    119
+   ]
+  },
+  {
+   "id": "T7",
+   "kind": "narrative",
+   "split": "unseen",
+   "question": "Which company did Wipro Information Technology Netherlands BV acquire?",
+   "result": "correct",
+   "seconds": 0.07,
+   "answer": "The report says:\n\n“Acquisitions: a) In December 2024, Wipro IT Services, LLC and Wipro Information Technology Netherlands BV., acquired 100% shareholding in Applied Value Technologies, Inc. and Applied Value Technologies B.V., respectively. b) I n January 2025, Wipro Networks Pte Limited acquired 100% shareholding in Applied Value Technologies Pte Limited. 2.” [1]\n\n“(7) The Capital Markets Company BV incorporated in Netherlands.” [2]\n\n“(C in millions, except share and per share data, unless otherwise stated) Year ended Year ended March 31, 2025 March 31, 2024 Rizing Consulting USA, Inc. 95 17 Wipro Gulf LLC 92 250 Wipro IT Services Austria GmbH 75 62 The Capital Markets Company (UK) Ltd 69 ^ Wipro Information Technology Netherlands BV. 67 649 Rizing Consulting Ireland Limited 63 17 Wipro VLSI Design Services India Private Limited 60 41 Rizing Geospatial LLC 57 20 Wipro Telecom Consulting LLC 56 67 Rizing SDN BHD 55 12 Wipro (Dalian) Limited 54 77 Rizing Germany Gmbh 54 - Rizing Limited 48 - Sales of goods and services to entities controlled by/with significant influence of Promoters Wipro Enterprises (P) Limited I 269 I 214 Wipro GE Healthcare Private Limited 36 35 Purchase of goods and service from subsidiaries/trusts Wipro Technologies GmbH I 6,151 I 7,231 Wipro Insurance Solutions, LLC 4,434 2,714” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    119,
+    381,
+    263
+   ]
+  },
+  {
+   "id": "T8",
+   "kind": "narrative",
+   "split": "unseen",
+   "question": "What was the ratio of the bonus issue of equity shares?",
+   "result": "correct",
+   "seconds": 0.07,
+   "answer": "The report says:\n\n“(C in millions, except share and per share data, unless otherwise stated) Earnings per share and number of share outstanding for the year ended March 31, 2024, have been proportionately adjusted for the bonus issue in the ratio of 1:1 i.e. 1 (one) bonus equity share of H 2 each for every 1 (one) fully paid-up equity shares held (including ADS holders).” [1]\n\n“During the year ended March 31, 2025, the Company concluded bonus issue in the ratio of 1:1 i.e.1 (one) bonus equity share of H 2 each for every 1 (one) fully paid-up equity shares held (including ADS holders) was approved by the shareholders of the Company on November 21, 2024.” [2]\n\n“Earnings per share and number of shares outstanding for the year ended March 31, 2024, have been proportionately adjusted for the bonus issue in the ratio of 1:1 i.e. 1 (one) bonus equity share of I 2 each for every 1 (one) fully paid-up equity shares held (including ADS holders).” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    356,
+    249,
+    249
+   ]
+  },
+  {
+   "id": "T9",
+   "kind": "narrative",
+   "split": "unseen",
+   "question": "What is the attrition rate used for employee benefits based on?",
+   "result": "correct",
+   "seconds": 0.3,
+   "answer": "The report says:\n\n“Attrition rate considered is the management’s estimate, based on previous years’ employee turnover of the Company.” [1]\n\n“The principal assumptions used for the purpose of actuarial valuation of these defined benefit plans are as follows: As at As at March 31, 2025 March 31, 2024 Discount rate 6.48% 7.00% Expected return on plan assets 6.48% 7.00% Expected rate of salary increase 7.63% 7.55% Duration of defined benefit obligations 5.56 years 5.97 years The discount rate is primarily based on the prevailing market yields of government securities for the estimated term of the obligations.” [2]\n\n“The principal assumptions used for the purpose of actuarial valuation of these defined benefit plans are as follows: As at As at March 31, 2025 March 31, 2024 Discount rate 5.75% 6.11% Expected return on plan assets 5.75% 6.11% Expected rate of salary increase 6.40% 6.29% Duration of defined benefit obligations 7.03 years 7.42 years The discount rate is primarily based on the prevailing market yields of government securities for the estimated term of the obligations.” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    246,
+    246,
+    349
+   ]
+  },
+  {
+   "id": "T10",
+   "kind": "narrative",
+   "split": "unseen",
+   "question": "How does the company assess the credit risk of its customers?",
+   "result": "correct",
+   "seconds": 0.07,
+   "answer": "The report says:\n\n“To manage this, we periodically assess the credit rating and financial reliability of customers, considering the financial condition, current economic trends, forwardlooking macroeconomic information, analysis of historical bad debts and aging of accounts receivable.” [1]\n\n“Credit risk arises from the possibility that customers may not be able to settle their obligations as agreed.” [2]\n\n“(C in millions, except share and per share data, unless otherwise stated) Credit risk Credit risk arises from the possibility that customers may not be able to settle their obligations as agreed.” [3]",
+   "method": "Quoted excerpts",
+   "pages": [
+    113,
+    113,
+    331
+   ]
+  },
+  {
+   "id": "U4",
+   "kind": "unsupported",
+   "split": "unseen",
+   "question": "How much did the company spend on cricket team sponsorship?",
+   "result": "correct",
+   "seconds": 0.06,
+   "answer": "I couldn't verify this in the selected reports.",
+   "method": "No evidence",
+   "pages": []
+  },
+  {
+   "id": "U5",
+   "kind": "unsupported",
+   "split": "unseen",
+   "question": "What was the gross NPA ratio in FY2024-25?",
+   "result": "correct",
+   "seconds": 0.06,
+   "answer": "I couldn't verify this in the selected reports.",
+   "method": "No evidence",
+   "pages": []
+  }
+ ]
+}

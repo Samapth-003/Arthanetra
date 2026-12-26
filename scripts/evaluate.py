@@ -114,9 +114,11 @@ def main() -> int:
     supported = [a for a in answers if a["kind"] != "unsupported"]
     unsupported = [a for a in answers if a["kind"] == "unsupported"]
     summary = {}
-    for split in ("all", "development", "unseen"):
+    # The brief's targets cover Infosys, TCS, two banks and Wipro. "unseen-2" is a later, separate test.
+    for split in ("brief", "development", "unseen", "unseen-2"):
         def part(items, wanted=split):
-            return items if wanted == "all" else [i for i in items if i["split"] == wanted]
+            return [i for i in items if i["split"] == wanted
+                    or (wanted == "brief" and i["split"] in ("development", "unseen"))]
         summary[split] = {
             "financial cells": score(part(cells), "correct"),
             **{f"evidence in top 3, {m}": score(part(r), "found") for m, r in retrieval.items()},

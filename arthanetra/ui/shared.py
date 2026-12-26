@@ -87,7 +87,8 @@ def pick_company(label: str = "Company"):
     if wanted not in symbols:
         st.warning("That company is not in the catalogue. Showing Infosys instead.")
         wanted = "INFY"
-    symbol = st.selectbox(label, symbols, index=symbols.index(wanted), format_func=names.get)
+    symbol = st.selectbox(label, symbols, index=symbols.index(wanted), format_func=names.get,
+                          filter_mode="contains")
     if symbol != st.session_state.get("symbol"):
         # A new company starts clean, so nothing said about another one is carried over.
         st.session_state["symbol"] = symbol
