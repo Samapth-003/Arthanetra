@@ -12,6 +12,9 @@ PDFs with a separate tool (`pdftotext`), not with this app.
 - A second unseen test on two more companies gave 21 of 24 figures. The 3 others
   were missing, not wrong.
 - Keyword search did slightly better than semantic search on these questions.
+- The figures and questions were measured again after text in side-by-side columns was
+  fixed. All scores stayed the same. One scanned TCS report was left out of that second
+  run. No test figure or question uses it.
 - The samples are small. Expect new report layouts to have gaps.
 
 ## Results against the targets
@@ -92,14 +95,22 @@ questions are too few to say which method is better in general.
   it works. One draft was cited, checked and shown. Its accuracy over the full
   question set was not measured: **pending**. The scores above do not use it.
 
+## Known fault
+
+- Where a chart sits beside a paragraph, their words can still be mixed in one passage.
+  HDFC Bank's FY2024-25 report has an example on PDF page 204. Open the page before you
+  rely on a quote.
+
 ## Not tested
 
 - The exact `consolidated.pdf` on infosys.com. The site refused the download (status
   403). The same statement was tested in the full annual report filed with BSE: it is
   PDF page 277 there, printed page 304.
 - Insurers and non-bank lenders on real reports.
-- Windows. The app was tested on Linux. The GitHub Actions file includes a Windows
-  run, but it has not run yet, because the project is not on GitHub.
+- The app window on Windows. The automated tests pass on Windows and Linux in GitHub
+  Actions, but real reports and the screens were tried only on Linux.
+- Sentiment on Indian reports or news. See the guide for its accuracy on labelled finance
+  posts.
 
 ## How scoring works
 

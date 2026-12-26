@@ -160,7 +160,7 @@ python -m ruff check .
 ```
 
 The tests draw their own small PDFs, so they need no internet and no models. GitHub
-Actions runs the same tests on Windows and Linux once you push the project.
+Actions runs the same tests on Windows and Linux after every push.
 
 To repeat the evaluation on real reports:
 

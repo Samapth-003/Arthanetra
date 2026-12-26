@@ -58,24 +58,29 @@ uncertainties uncertainty unfavourable volatile volatility warn warned warning w
 weaker weakness worse worst""".split()
 # "Costs fell" is good news and "losses rose" is bad news, so direction words flip.
 _UNWANTED = set("""attrition cost costs debt emission emissions expense expenses loss losses npa npas borrowings
-provisions slippages delinquencies complaints""".split())
+provisions slippages delinquencies complaints tax taxes inflation""".split())
 _RISING = set("""grew grow growing grown growth high higher highest increase increased increases jump jumped jumps rise
 rises rising rose surge surged surges soar soared soars up record""".split())
 _FALLING = set("""cut cuts decline declined declines declining decrease decreased drop dropped drops fall fallen
 falling falls fell low lower lowest down slip slipped slips plunge plunged plunges""".split())
 _NOT = {"not", "no", "never", "without", "nor", "neither", "hardly", "despite"}
 _GOOD_SET, _BAD_SET = set(_GOOD), set(_BAD)
+# Managing risk is ordinary business, so these phrases are left out before counting.
+_ORDINARY = re.compile(
+    r"\b(?:risk[- ](?:management|managed|framework|policy|policies|appetite|governance|culture|adjusted|based|function"
+    r"|profile|assessment|team|group)|(?:manag\w+|mitigat\w+|monitor\w+|navigat\w+)(?: [a-z]+){0,2} "
+    r"(?:risks?|volatil\w+|uncertaint\w+))\b")
 
 
 class WordList:
-    name = "word list v1"
+    name = "word list v2"
 
     def classify(self, texts: list[str]) -> list[tuple[str, float]]:
         return [self._one(t) for t in texts]
 
     @staticmethod
     def _one(text: str) -> tuple[str, float]:
-        words = re.findall(r"[a-z']+", text.lower())
+        words = re.findall(r"[a-z']+", _ORDINARY.sub(" ", text.lower()))
         good = bad = 0
         for i, word in enumerate(words):
             sign = 1 if word in _GOOD_SET else -1 if word in _BAD_SET else 0
@@ -91,7 +96,8 @@ class WordList:
             good, bad = good + (sign > 0), bad + (sign < 0)
         if good == bad:
             return "neutral", 0.0
-        share = abs(good - bad) / (good + bad)
+        # The extra 1 ranks a sentence with several clear words above a sentence with only one.
+        share = abs(good - bad) / (good + bad + 1)
         return ("positive" if good > bad else "negative"), round(share, 3)
 
 
@@ -160,7 +166,8 @@ _RESULTS = re.compile(r"\b(?:revenue|sales|growth|grew|margins?|profits?|demand|
 _RULES = re.compile(
     r"Ind AS|IFRS|pursuant|Companies Act|Regulations?\b|\bshall\b|recogni[sz]ed? (?:in|as|at|when|over)|measured at"
     r"|fair value|amorti[sz]ed|carrying amount|accounting polic|auditor|our audit|hereby|resolution"
-    r"|remuneration|sitting fees|Committee|refer to note|refer note", re.I)
+    r"|remuneration|sitting fees|Committee|refer to note|refer note"
+    r"|temporary difference|statement of profit|balance sheet|provide details", re.I)
 
 
 @dataclass
@@ -192,6 +199,9 @@ def _reads_well(sentence: str) -> bool:
     if not 10 <= len(words) <= 45 or not re.match(r"[A-Z“\"]", sentence) or not re.search(r"[a-z)”%][.!?]$", sentence):
         return False
     if re.search(r"[•*|/]{2}|[•■▪●→]|\(\d+\)|\bC in\b", sentence):
+        return False
+    # A sentence start in mid-sentence ("thus These upgrades") means that two columns were mixed.
+    if re.search(r"\b[a-z]+ (?:The|These|This|Those|In|By|Our|We|It|With|Further|During|As|For|To)\b", sentence):
         return False
     capitals = sum(w[0].isupper() for w in words[1:])
     numbers = sum(any(c.isdigit() for c in w) for w in words)

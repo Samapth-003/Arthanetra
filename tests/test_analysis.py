@@ -64,6 +64,20 @@ def test_confirmed_bonus_issue_is_used(app):
     assert confirmed_changes(app.settings.seed_dir, "CUB")[date(2026, 6, 12)][0] == D("0.75")
 
 
+def test_managing_risk_is_not_bad_news():
+    words = WordList()
+    managed, real = words.classify(["The risk management group is monitoring volatility in interest rates.",
+                                    "Rising credit risk led to losses."])
+    assert managed[0] == "neutral" and real[0] == "negative"
+    assert words.classify(["Demand will be supported by tax cuts."])[0][0] == "positive"
+
+
+def test_mixed_columns_are_not_quoted():
+    from arthanetra.sentiment import _reads_well
+    assert not _reads_well("This initiative thus These upgrades attract hundreds driven sustainable growth and income.")
+    assert _reads_well("This initiative attracts hundreds of visitors and supports sustainable development and income.")
+
+
 def test_one_odd_opening_trade_is_ignored():
     assert not analyse(days([100] * 80, opens={40: 70})).notes
 
