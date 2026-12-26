@@ -1,0 +1,8 @@
+# Optional: semantic search and the local language model. About 1 GB on
+# Windows, where pip installs the CPU build of PyTorch. On Linux, pip installs
+# the much larger GPU build unless you use PyTorch's CPU package index.
+-r requirements.txt
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+transformers==5.27.1
+torch==2.16.0

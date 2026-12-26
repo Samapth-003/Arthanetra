@@ -1,0 +1,76 @@
+# Architecture
+
+```mermaid
+flowchart TB
+    subgraph Entry["Three ways in"]
+        UI["Streamlit app<br/>arthanetra/ui"]
+        API["FastAPI<br/>api.py"]
+        CLI["Command line<br/>cli.py"]
+    end
+    SVC["Service layer<br/>service.py"]
+    UI --> SVC
+    API --> SVC
+    CLI --> SVC
+
+    subgraph Import["Importing a report"]
+        FETCH["Approved HTTPS sites only<br/>fetch.py"]
+        READ["PDF reader in a separate process<br/>extraction/reader.py, worker.py"]
+        OCR["PaddleOCR, optional<br/>extraction/ocr.py"]
+        STAT["Statement finder<br/>extraction/statements.py, metrics.py"]
+        VERIFY["Issuer and accounting checks<br/>extraction/verify.py"]
+        CHUNK["Passages and vectors<br/>retrieval/chunk.py, embed.py"]
+    end
+    SVC --> FETCH --> READ
+    SVC --> READ
+    READ -- "pages with no usable text" --> OCR --> STAT
+    READ --> STAT --> VERIFY
+    READ --> CHUNK
+
+    DB[("SQLite<br/>db.py")]
+    PDF[("PDF files<br/>var/pdfs")]
+    VERIFY --> DB
+    CHUNK --> DB
+    READ --> PDF
+
+    subgraph Answer["Answering a question"]
+        ROUTE["Question router<br/>qa.py"]
+        NUM["Validated figures and Decimal arithmetic<br/>records.py, calculations.py"]
+        FIND["Keyword search, plus FAISS if installed<br/>retrieval/search.py"]
+        LLM["Local model, optional<br/>llm.py"]
+        CHECK["Citation check<br/>qa.check_draft"]
+    end
+    SVC --> ROUTE
+    ROUTE -- "a number" --> NUM
+    ROUTE -- "an explanation" --> FIND
+    FIND --> LLM --> CHECK
+    FIND -- "quoted excerpts" --> OUT["Answer with page citations"]
+    CHECK -- "passed" --> OUT
+    CHECK -- "failed: use the excerpts" --> OUT
+    NUM --> OUT
+    DB --> NUM
+    DB --> FIND
+```
+
+## Why it is built this way
+
+- **One service layer.** The app, the API and the command line call the same
+  functions, so a rule such as the 91-company list is enforced once.
+- **Numbers never come from a language model.** Numeric questions read validated
+  rows from the database, and Python does the arithmetic with `Decimal`.
+- **The PDF reader is a separate process.** A damaged file can hang or crash a
+  reader. A separate process can be stopped after a time limit.
+- **Company first, search second.** Every search is limited to the reports of one
+  company before anything is ranked. The FAISS index is built in memory from only
+  those passages, so another company's text cannot appear.
+- **Everything hangs off the report.** Figures, passages and vectors are deleted by
+  the database when their report is deleted. Saved model answers for that company
+  are cleared at the same time.
+- **Uncertain means not used.** A figure that fails a check waits in the review
+  queue. Charts, answers and exports use only validated or corrected figures.
+
+## Security limits
+
+The app listens only on `127.0.0.1`. Reading needs no sign-in, because only
+someone using this computer can reach it. Adding, reviewing and deleting need the
+administrator password. This is not enough protection for a public server: that
+would also need HTTPS, user accounts and rate limits.

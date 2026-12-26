@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import signal
 import subprocess
 import sys
 import time
@@ -42,6 +43,8 @@ def cmd_start(args) -> int:
     print(f"\nOpen the app:  http://{settings.host}:{settings.ui_port}")
     print(f"API documents: http://{settings.host}:{settings.api_port}/docs")
     print("Press Ctrl+C to stop.\n")
+    # Treat "terminate" like Ctrl+C, so the two servers are never left running.
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     processes = [subprocess.Popen(c, cwd=PROJECT_ROOT) for c in (api, interface)]
     try:
         while all(p.poll() is None for p in processes):

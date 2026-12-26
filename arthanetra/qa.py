@@ -91,7 +91,8 @@ _YEAR = re.compile(
     r"(?:\bFY\s?'?|\bfiscal(?: year)? )?(?<!\d)(20\d\d|(?<=FY)\d\d|(?<=FY )\d\d)\s?[-–/]\s?(\d{2}|20\d\d)\b"
     r"|\b(?:FY|fiscal(?: year)? )\s?'?(20\d\d|\d\d)\b|\b(20[0-3]\d)\b", re.I)
 _CHANGE = re.compile(r"\b(?:growth|grow|grew|grown|change[ds]?|increase[ds]?|decrease[ds]?|yoy|year[- ]on[- ]year"
-                     r"|year[- ]over[- ]year|rise|rose|fell|fall|decline[ds]?|compare[ds]?|difference|versus|vs)\b", re.I)
+                     r"|year[- ]over[- ]year|rise|rose|fell|fall|decline[ds]?|compare[ds]?"
+                     r"|difference|versus|vs)\b", re.I)
 _EXPLAIN = re.compile(r"\b(?:why|reasons?|explain|explained|driven|drivers?|because|due to|how did management"
                       r"|management say|policy|policies|risks?|describe|strategy|comment|note on)\b", re.I)
 _CAUSE = re.compile(r"\b(?:why|reasons?|cause[ds]?|drivers?|drove|driven)\b", re.I)
@@ -239,8 +240,7 @@ def answer_number(session: Session, company: Company, question: str, metric: str
     changing = bool(_CHANGE.search(question)) or len(wanted) == 2
     if not wanted:
         if len(by_year) > (2 if changing else 1):
-            return _clarify("Which fiscal year do you mean?", [fy_label(y) 
-                                                            for y in sorted(by_year, reverse=True)])
+            return _clarify("Which fiscal year do you mean?", [fy_label(y) for y in sorted(by_year, reverse=True)])
         wanted = [max(by_year)] if by_year else []
     missing = [fy_label(y) for y in wanted if y not in by_year]
     if missing or not wanted:
@@ -506,11 +506,12 @@ def _excerpts(question: str, hits: list[Hit], terms: list[str], weights: dict[st
                   method="Quoted excerpts")
 
 
-def check_draft(draft: str, excerpts: list[str]) -> str | None:
+def check_draft(draft: str, excerpts: list[str], needed: float = 0.6) -> str | None:
     """Return the reason a model draft is unsafe, or None when it passes."""
     if "NOT FOUND" in draft.upper():
         return "the model found no answer"
-    sentences = [s for s in re.split(r"(?<=\])\s*[.]?\s+|(?<=\])\.?$|\n+", draft.strip()) if s and s.strip(" .")]
+    draft = re.sub(r"([.!?])\s*((?:\[\d+\]\s*)+)", r" \2\1 ", draft.strip())  # "text. [1]" -> "text [1]."
+    sentences = [s for s in re.split(r"(?<=[.!?\]])\s+(?=[A-Z“\"(])|\n+", draft) if s.strip(" .")]
     if not sentences:
         return "empty draft"
     for sentence in sentences:
@@ -526,9 +527,27 @@ def check_draft(draft: str, excerpts: list[str]) -> str | None:
             return "a figure is not in the cited excerpt"
         words = {_stem(w) for w in re.findall(r"[a-z]{4,}", body.lower()) if w not in STOPWORDS}
         known = {_stem(w) for w in re.findall(r"[a-z]{4,}", source.lower())}
-        if words and len(words & known) / len(words) < 0.6:
+        if words and len(words & known) / len(words) < needed:
             return "a sentence is not supported by its excerpt"
     return None
+
+
+def add_citations(draft: str, excerpts: list[str]) -> str:
+    """Small models often forget the [1] markers. Add one to a sentence only when
+    a single excerpt contains all of its figures and nearly all of its words."""
+    draft = re.sub(r"([.!?])\s*((?:\[\d+\]\s*)+)", r" \2\1 ", draft.strip())  # "text. [1]" -> "text [1]."
+    cited = []
+    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z“\"(])|\n+", draft):
+        sentence = re.sub(r"\s+([.!?])$", r"\1", sentence.strip())
+        if sentence and not re.search(r"\[\d+\]", sentence):
+            body = sentence.rstrip(".")
+            for number, excerpt in enumerate(excerpts, 1):
+                if check_draft(f"{body} [1]", [excerpt], needed=0.85) is None:
+                    sentence = f"{body} [{number}]."
+                    break
+        if sentence:
+            cited.append(sentence)
+    return " ".join(cited)
 
 
 def _drafted(session, company, question, hits, model, reports) -> Answer | None:
@@ -546,7 +565,7 @@ def _drafted(session, company, question, hits, model, reports) -> Answer | None:
         draft = json.loads(cached.answer_json)["draft"]
     else:
         try:
-            draft = model.write(question, excerpts)
+            draft = add_citations(model.write(question, excerpts), excerpts)
         except NotAvailable:
             return None
         session.add(AnswerCache(company_id=company.id, cache_key=key,

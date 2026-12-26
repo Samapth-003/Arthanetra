@@ -1,0 +1,17 @@
+id,symbol,fiscal_year,kind,question,must_contain,pages,split
+N1,INFY,,numeric,What was consolidated revenue from operations in FY2024-25?,"₹1,62,990 crore",277,development
+N2,INFY,,numeric,What was the year-on-year change in consolidated revenue in FY2024-25?,6.06%,277,development
+N3,INFY,,numeric,What was consolidated total income in FY2024-25?,"₹1,66,590 crore",277,development
+N4,INFY,,numeric,What was basic EPS in FY2024-25 on a consolidated basis?,₹64.50,278,development
+N5,TCS,,numeric,What was consolidated net profit in FY2025-26?,"₹49,454 crore",168,development
+N6,TCS,,numeric,What were consolidated total assets in FY2025-26?,"₹1,82,372 crore",167,development
+N7,HDFCBANK,,numeric,What was standalone net profit in FY2024-25?,"₹67,347.36 crore",317,development
+N8,SBIN,,numeric,What was standalone interest earned in FY2024-25?,"₹4,62,489.35 crore",178,development
+T1,INFY,2025,narrative,What is the attrition rate assumption for employee benefits based on?,turnover,247|330,development
+T2,INFY,2025,narrative,Which engineering R&D company headquartered in Germany was acquired?,in-tech,37|50|52|73|254|255|285|288,development
+T3,INFY,2025,narrative,When is the final dividend payment date?,"June 30, 2025",1|36|111|351|368,development
+T4,TCS,2026,narrative,What is the Computer Sciences Corporation legal claim about?,trade secrets,60|114|227|228|308,development
+T5,TCS,2026,narrative,What was the voluntary attrition in IT services?,13.7%,26|56,development
+U1,INFY,,unsupported,What was consolidated revenue in FY2031-32?,,,development
+U2,INFY,2025,unsupported,How many satellites did the company launch into orbit?,,,development
+U3,TCS,,unsupported,Should I buy TCS shares now?,,,development

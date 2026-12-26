@@ -275,7 +275,8 @@ def _review() -> None:
     st.write(f"{len(queue)} figures are waiting. They are not used in answers or charts until you decide.")
     fact = st.selectbox("Figure", queue, format_func=lambda f: (
         f"{f.report.company.symbol}, {metric_label(f.metric_key)}, "
-        f"{period_label(f.period_end, max(f.months, 0)) if f.period_end else 'period unknown'}, {f.scope}: {f.raw_text}"))
+        f"{period_label(f.period_end, max(f.months, 0)) if f.period_end else 'period unknown'}, {f.scope}: "
+        f"{f.raw_text}"))
     st.warning(fact.review_note)
     left, right = st.columns([1, 1])
     with right:

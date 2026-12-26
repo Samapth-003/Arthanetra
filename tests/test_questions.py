@@ -2,7 +2,7 @@
 
 import pytest
 
-from arthanetra.qa import NOT_VERIFIED, Filters, check_draft, years_in
+from arthanetra.qa import NOT_VERIFIED, Filters, add_citations, check_draft, years_in
 from tests.conftest import NOTES, add
 from tests.factory import INCOME, Report, Statement, standard
 
@@ -133,3 +133,20 @@ def test_draft_rules(draft, ok):
 
 def test_a_bank_question_does_not_become_company_revenue(library):
     assert library.ask("HDFCBANK", "What was the net interest income in FY2025?").kind == "not_verified"
+
+
+@pytest.mark.parametrize("draft,expected", [
+    ("Revenue rose to 500 crore because of exports.", "Revenue rose to 500 crore because of exports [2]."),
+    ("Revenue rose to 500 crore because of exports. [2]", "Revenue rose to 500 crore because of exports [2]."),
+    ("Revenue rose to 900 crore because of exports.", "Revenue rose to 900 crore because of exports."),
+    ("The chairman resigned after an investigation.", "The chairman resigned after an investigation."),
+])
+def test_missing_citations_are_added_only_with_support(draft, expected):
+    excerpts = ["Employees attended training.", "Revenue rose to 500 crore because of strong exports."]
+    assert add_citations(draft, excerpts) == expected
+    assert (check_draft(expected, excerpts) is None) == ("[2]" in expected)
+
+
+def test_one_citation_does_not_cover_another_sentence():
+    excerpt = "Revenue rose to 500 crore because of strong exports in the year."
+    assert check_draft("Exports resigned. Revenue rose to 500 crore because of strong exports [1].", [excerpt])
