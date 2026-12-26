@@ -88,6 +88,9 @@ def detect_currency(text: str, unit: str | None) -> str | None:
         return "USD"
     if re.search(r"₹|`|\bRs\b\.?|\bINR\b|rupees", text, re.I):
         return "INR"
+    # Some fonts store the rupee sign as a stray letter, such as "(C in millions".
+    if re.search(r"\(\s?[A-Z] in (?:million|crore|lakh|thousand)", text):
+        return "INR"
     # Crore and lakh are only used for rupee amounts in these reports.
     return "INR" if unit in {"crore", "lakh"} else None
 

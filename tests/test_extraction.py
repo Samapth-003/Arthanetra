@@ -158,3 +158,20 @@ def test_page_size_and_time_limits(tmp_path):
             add(service, standard())
         assert service.counts()["reports"] == 0
         service.close()
+
+
+def test_plural_title_and_stray_rupee_letter(extract):
+    """Found with the Wipro report: "Statements of ..." and a rupee sign stored as "C"."""
+    facts = extract(Report(statements=[Statement(
+        "Consolidated Statements of Profit and Loss", INCOME, "(C in millions, except per share data)")]))
+    revenue = pick(facts, "revenue_from_operations")
+    assert (revenue.value, revenue.currency, revenue.problems) == (D(120), "INR", [])
+
+
+def test_dollar_translation_column_is_ignored(extract):
+    rows = [(label, before, now, "14.5") for label, now, before in INCOME]
+    facts = extract(Report(statements=[Statement(
+        "Consolidated Statement of Profit and Loss", rows,
+        "(Rs. in crore) Convenience translation of the last column",
+        ("March 31, 2024", "March 31, 2025", "March 31, 2025"))]))
+    assert pick(facts, "revenue_from_operations").value == D(1200)

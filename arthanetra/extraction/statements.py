@@ -71,7 +71,7 @@ def fiscal_year_of(end: date | None, months: int) -> int | None:
 
 # ---------------------------------------------------------------- titles
 
-_PREFIX = (r"(?:annexure[a-z0-9]{0,2}|statementof|statement|extractsof|extractof|extractfrom|summary|summarised"
+_PREFIX = (r"(?:annexure[a-z0-9]{0,2}|statements?of|statements?|extractsof|extractof|extractfrom|summary|summarised"
            r"|condensed|interim|audited|unaudited|reviewed|abridged|consolidated|standalone|the|of)*")
 _TITLES = {
     "balance_sheet": re.compile(rf"^{_PREFIX}(?:balancesheets?|assetsandliabilities)(?P<rest>.*)$"),
@@ -227,6 +227,7 @@ class Column:
     months: int | None = None
     x0: float = 0.0  # extent of the header text over this column
     x1: float = 0.0
+    translated: bool = False  # repeats a period in another currency
 
 
 def _is_amount(word: Word) -> bool:
@@ -537,6 +538,11 @@ def _read_block(block, metrics, scopes, carry_by_statement, annual) -> list[Fact
     for column in dated:
         if column.months is None:
             column.months = title_span if title_span else (12 if annual else None)
+    if re.search(r"convenience|translation|usdollar|us\$", compact(caption)):
+        # Some reports repeat the last year in US dollars. It is not a new figure.
+        for index, column in enumerate(dated):
+            column.translated = any(c.period_end == column.period_end and c.months == column.months
+                                    for c in dated[:index])
     carry_by_statement[statement] = _Carry(page.index, scope, basis, unit, currency, dated)
 
     facts: list[FactCandidate] = []
@@ -563,6 +569,8 @@ def _read_block(block, metrics, scopes, carry_by_statement, annual) -> list[Fact
             continue
         done.add(metric.key)
         for index, (number, words, problem) in cells.items():
+            if dated[index].translated:
+                continue
             facts.append(_make_fact(metric, used_label, title_text, statement, scope, basis,
                                     dated[index], unit, currency, number, words, problem, page,
                                     min((w.x0 for w in label_words), default=line.x0)))
