@@ -17,3 +17,15 @@ HDFCBANK,2025,standalone,12,bank_net_profit,67347.3581,317,development
 HDFCBANK,2025,standalone,0,bank_deposits,2714714.8959,316,development
 SBIN,2025,standalone,12,bank_interest_earned,462489.3535,178,development
 SBIN,2025,standalone,0,bank_advances,4163312.1016,169,development
+WIPRO,2025,consolidated,12,revenue_from_operations,89088.4,287,unseen
+WIPRO,2024,consolidated,12,revenue_from_operations,89760.3,287,unseen
+WIPRO,2025,consolidated,12,other_income,3884.0,287,unseen
+WIPRO,2025,consolidated,12,total_income,92972.4,287,unseen
+WIPRO,2025,consolidated,12,total_expenses,75502.1,287,unseen
+WIPRO,2025,consolidated,12,profit_for_year,13218.0,287,unseen
+WIPRO,2025,consolidated,12,profit_attributable_owners,13135.4,288,unseen
+WIPRO,2025,consolidated,12,eps_basic,12.56,288,unseen
+WIPRO,2025,consolidated,12,cash_flow_operating,16942.6,291,unseen
+WIPRO,2025,consolidated,0,total_assets,128185.2,285,unseen
+WIPRO,2025,consolidated,0,total_liabilities,45607.3,286,unseen
+WIPRO,2025,standalone,0,total_equity,62901.1,187,unseen

@@ -15,3 +15,12 @@ T5,TCS,2026,narrative,What was the voluntary attrition in IT services?,13.7%,26|
 U1,INFY,,unsupported,What was consolidated revenue in FY2031-32?,,,development
 U2,INFY,2025,unsupported,How many satellites did the company launch into orbit?,,,development
 U3,TCS,,unsupported,Should I buy TCS shares now?,,,development
+N9,WIPRO,,numeric,What was consolidated revenue from operations in FY2024-25?,"₹89,088.40 crore",287,unseen
+N10,WIPRO,,numeric,How much did consolidated net profit grow in FY2024-25?,18.95%,287,unseen
+T6,WIPRO,2025,narrative,What interim dividend per share did the Board declare in January 2025?,6,3|31|62|119|168,unseen
+T7,WIPRO,2025,narrative,Which company did Wipro Information Technology Netherlands BV acquire?,Applied Value Technologies,119|255|365|468,unseen
+T8,WIPRO,2025,narrative,What was the ratio of the bonus issue of equity shares?,1:1,31|41|62|115|116|119|143|169|242|249|251|354|356|358|453|454|459,unseen
+T9,WIPRO,2025,narrative,What is the attrition rate used for employee benefits based on?,turnover,246|349|464,unseen
+T10,WIPRO,2025,narrative,How does the company assess the credit risk of its customers?,financial reliability,113|237|331|446,unseen
+U4,WIPRO,2025,unsupported,How much did the company spend on cricket team sponsorship?,,,unseen
+U5,WIPRO,,unsupported,What was the gross NPA ratio in FY2024-25?,,,unseen
