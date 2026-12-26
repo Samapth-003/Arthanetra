@@ -73,7 +73,7 @@ only if its confidence is high **and** it takes part in a check that adds up.
 
 ### Accounting checks
 Statements contain built-in checks. Total assets must equal equity plus
-liabilities. Income minus expenses must equal profit before tax. The allowed
+liabilities. Revenue plus other income must equal total income. The allowed
 difference depends on how the report rounds its numbers.
 
 ### Quarantine
@@ -164,8 +164,11 @@ are flagged and never sent to the model.
 - **Evaluation** asks "how often is it right on real reports?" The expected answers
   were read from the PDFs separately from the app.
 - **Wipro was held back.** The code was finished and saved before the Wipro report
-  was opened. Testing on data you used while building gives scores that are too
-  good. This is the same reason you split training and test data.
+  was opened. It then missed every figure on Wipro, although it was right on every
+  report used in development. That is overfitting, and only held-back data shows it.
+- **Once you fix something because of a test, that test is no longer unseen.** So
+  after the Wipro fixes, two more companies were used for a new unseen test.
+  This is the same reason you split training, validation and test data.
 
 ---
 

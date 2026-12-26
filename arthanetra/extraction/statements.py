@@ -733,6 +733,10 @@ def run_checks(facts: list[FactCandidate]) -> Counter:
                     # Two independent readings agree, so OCR figures are supported.
                     if fact.problems == ["Read by OCR."] and fact.confidence >= 0.95:
                         fact.problems = []
+            elif "total_current_liabilities" in left and "total_liabilities" in group:
+                # A third group, such as liabilities held for sale, can sit between
+                # the parts. The printed total is checked by the next rule instead.
+                continue
             else:
                 outcome["failed"] += 1
                 for fact in used:

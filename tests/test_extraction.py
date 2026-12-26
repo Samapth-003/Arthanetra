@@ -175,3 +175,21 @@ def test_dollar_translation_column_is_ignored(extract):
         "(Rs. in crore) Convenience translation of the last column",
         ("March 31, 2024", "March 31, 2025", "March 31, 2025"))]))
     assert pick(facts, "revenue_from_operations").value == D(1200)
+
+
+def test_profit_labels_with_brackets_and_minority_interests(extract):
+    """Found with the Titan and Sun Pharma reports."""
+    facts = extract(Report(statements=[Statement("Consolidated Statement of Profit and Loss", [
+        *INCOME[:5], ("(XII) Profit for the year before non-controlling interests (IX+X+XI)", "300", "200"),
+        ("(XIII) Non-controlling interests", "20", "10"),
+        ("(XIV) Profit for the year attributable to owners of the parent company (XII-XIII)", "280", "190")])]))
+    assert pick(facts, "profit_for_year").value == D(300)
+    assert pick(facts, "profit_attributable_owners").value == D(280)
+
+
+def test_liabilities_held_for_sale_do_not_fail_the_check(extract):
+    rows = [("Total equity", "1,200", "1,000"), ("Total non-current liabilities", "300", "300"),
+            ("Total current liabilities", "490", "490"), ("Total liabilities", "800", "800"),
+            ("Total equity and liabilities", "2,000", "1,800")]
+    facts = extract(Report(statements=[Statement("Consolidated Balance Sheet", rows, span="As at")]))
+    assert not any(f.problems for f in facts)

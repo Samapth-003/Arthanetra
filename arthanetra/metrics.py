@@ -45,7 +45,6 @@ def _m(key, label, profiles, statement, pattern, section=None, not_section=None,
 IND_AS = "industrial nbfc insurer"
 ALL = "industrial nbfc insurer bank"
 _NUM = r"(?:[ivx]{1,5}|[a-z]|\d{1,2})?"  # optional row number such as "I" or "1"
-_ATTR = r"(?:profit|netprofit).*attributable|^profitfortheyearattributable"
 _NOT_OCI = r"comprehensive"
 
 METRICS: list[Metric] = [
@@ -61,15 +60,16 @@ METRICS: list[Metric] = [
     _m("total_expenses", "Total expenses", IND_AS, "profit_loss",
        _NUM + r"totalexpenses?(?:iv)?", description="All expenses before tax."),
     _m("profit_before_tax", "Profit before tax", IND_AS, "profit_loss",
-       _NUM + r"(?:profit|loss|profitloss)beforetax(?:es)?(?:[ivx]{1,5}|\d{0,4})?",
+       _NUM + r"(?:profit|loss|profitloss)beforetax(?:es)?(?:[ivx]{1,12}|\d{0,4})?",
        description="Profit after exceptional items and before tax."),
     _m("profit_for_year", "Profit for the period", IND_AS, "profit_loss",
        _NUM + r"(?:net)?(?:profit|loss|profitloss)(?:aftertax)?forthe(?:year|period|yearperiod|periodyear)"
-       r"(?:[ivx]{1,5}|\d{0,4})?",
+       r"(?:beforenoncontrollinginterests?)?(?:[ivx]{1,12}|\d{0,4})?",
        description="Total profit after tax, including the minority shareholders' part."),
     _m("profit_attributable_owners", "Profit attributable to owners", IND_AS, "profit_loss",
        r"(?:(?:owners|shareholders|equityholders|equityshareholders)ofthe(?:company|parent|parentcompany"
-       r"|holdingcompany)|attributabletoownersofthe(?:company|parent))",
+       r"|holdingcompany)|attributabletoownersofthe(?:company|parent)"
+       rf"|{_NUM}profitfortheyearattributabletoownersofthe(?:company|parent)(?:company)?[ivx]{{0,12}})",
        section=r"profit.*attributable", not_section=_NOT_OCI,
        description="The part of profit that belongs to the parent company's shareholders."),
     _m("eps_basic", "Earnings per share, basic", ALL, "profit_loss",
