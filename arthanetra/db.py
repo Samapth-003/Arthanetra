@@ -191,6 +191,51 @@ class BatchItem(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
+class Price(Base):
+    """One trading day on BSE, exactly as published. Not adjusted for share splits."""
+
+    __tablename__ = "prices"
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    open: Mapped[Decimal] = mapped_column(ExactDecimal)
+    high: Mapped[Decimal] = mapped_column(ExactDecimal)
+    low: Mapped[Decimal] = mapped_column(ExactDecimal)
+    close: Mapped[Decimal] = mapped_column(ExactDecimal)
+    volume: Mapped[int] = mapped_column(Integer)
+
+
+class MarketDay(Base):
+    """Which daily price files were read, so an interrupted download can continue."""
+
+    __tablename__ = "market_days"
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    status: Mapped[str] = mapped_column(String(10))  # stored | closed
+
+
+class Tone(Base):
+    """The tone of one sentence of a report. Deleted with its passage."""
+
+    __tablename__ = "tones"
+    passage_id: Mapped[int] = mapped_column(ForeignKey("passages.id", ondelete="CASCADE"), primary_key=True)
+    position: Mapped[int] = mapped_column(Integer, primary_key=True)
+    model: Mapped[str] = mapped_column(String(120), primary_key=True)
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id", ondelete="CASCADE"), index=True)
+    sentence: Mapped[str] = mapped_column(Text)
+    label: Mapped[str] = mapped_column(String(10))  # positive | neutral | negative
+    score: Mapped[float] = mapped_column(Float)
+
+
+class Headline(Base):
+    __tablename__ = "headlines"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
+    url: Mapped[str] = mapped_column(Text)
+    title: Mapped[str] = mapped_column(Text)
+    site: Mapped[str] = mapped_column(String(120))
+    published_at: Mapped[datetime] = mapped_column(DateTime)
+    __table_args__ = (UniqueConstraint("company_id", "url"),)
+
+
 class AuditEntry(Base):
     __tablename__ = "audit_log"
     id: Mapped[int] = mapped_column(primary_key=True)

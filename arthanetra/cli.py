@@ -110,6 +110,22 @@ def cmd_index(_args) -> int:
     return 0
 
 
+def cmd_prices(args) -> int:
+    stored = 0
+    for day, status in _service().update_prices(args.days):
+        stored += status == "stored"
+        print(f"{day}  {status}", flush=True)
+    print(f"Trading days added: {stored}")
+    return 0
+
+
+def cmd_news(args) -> int:
+    service = _service()
+    for symbol in args.symbol:
+        print(f"{symbol.upper()}: {service.update_news(symbol)} headlines from the last 30 days")
+    return 0
+
+
 def cmd_delete(args) -> int:
     _service().delete_report(args.report_id)
     print(f"Report {args.report_id} and everything taken from it were deleted.")
@@ -144,6 +160,10 @@ def main(argv: list[str] | None = None) -> int:
     ask.add_argument("--scope", choices=["consolidated", "standalone"])
     ask.add_argument("--fiscal-year", type=int)
     add("index", cmd_index, "Build missing vectors for semantic search.")
+    prices = add("prices", cmd_prices, "Download BSE's daily price files that are missing.")
+    prices.add_argument("--days", type=int, default=380, help="How many days back to go. The default is 380.")
+    news = add("news", cmd_news, "Get recent headlines for one or more companies from GDELT.")
+    news.add_argument("symbol", nargs="+")
     remove = add("delete", cmd_delete, "Delete a report and everything taken from it.")
     remove.add_argument("report_id", type=int)
     args = parser.parse_args(argv)

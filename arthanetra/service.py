@@ -11,10 +11,10 @@ from pathlib import Path
 from sqlalchemy import func, select
 
 from .batch import read_manifest, run_batch
-from .calculations import Calculation, growth
+from .calculations import Calculation, growth, ratio
 from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
-from .db import BatchItem, Company, Database, Fact, FactHistory, Passage, Report
+from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, Passage, Report
 from .errors import InvalidDocument, NotFound
 from .fetch import download
 from .ingest import (
@@ -31,12 +31,14 @@ from .ingest import (
     refresh_status,
 )
 from .llm import make_model
+from .market import StockAnalysis, analyse, stored_prices, update_prices
 from .metrics import BY_KEY, metric_label, metrics_for
 from .numbers import UNITS_PER_CRORE, format_value, to_crore
 from .preview import highlighted_png
 from .qa import Answer, Filters, answer
 from .records import Point, calculate, calculated_for, metric_months, period_label, series, trusted_facts
 from .retrieval.embed import Embedder
+from .sentiment import LABELS, ReportTone, fetch_headlines, make_classifier, tone_of_report
 
 
 @dataclass
@@ -78,8 +80,16 @@ class CompanyView:
     calculated: dict[str, dict[date, Calculation]] = field(default_factory=dict)
 
 
+@dataclass
+class NewsTone:
+    model: str
+    counts: dict[str, int]
+    items: list[tuple[Headline, str]]  # newest first, with a label
+
+
 class Arthanetra:
-    def __init__(self, settings: Settings | None = None, embedder=None, ocr_factory=None, model=None):
+    def __init__(self, settings: Settings | None = None, embedder=None, ocr_factory=None, model=None,
+                 classifier=None):
         self.settings = settings or get_settings()
         self.settings.ensure_dirs()
         self.database = Database(self.settings.db_path)
@@ -90,6 +100,7 @@ class Arthanetra:
             embedder = Embedder(self.settings)
         self.embedder = embedder
         self.model = model if model is not None else make_model(self.settings)
+        self.classifier = classifier or make_classifier(self.settings)
         self.importer = Importer(self.settings, self.database, embedder, ocr_factory)
 
     # ------------------------------------------------------------ companies
@@ -442,6 +453,124 @@ class Arthanetra:
         with self.database.session() as session:
             return answer(session, get_company(session, symbol), question, filters or Filters(),
                           self.embedder, self.model)
+
+    # ------------------------------------------------------------ share price and tone
+
+    def update_prices(self, days: int = 380):
+        return update_prices(self.database, self.settings, days)
+
+    def stock(self, symbol: str) -> StockAnalysis:
+        with self.database.session() as session:
+            return analyse(stored_prices(session, get_company(session, symbol).id))
+
+    def key_ratios(self, symbol: str) -> tuple[str, list[Calculation]]:
+        """Growth, profitability and debt from the latest annual figures. Returns (period, ratios)."""
+        with self.database.session() as session:
+            company = get_company(session, symbol)
+            facts = trusted_facts(session, company)
+        profit_key = "bank_net_profit" if company.profile == "bank" else "profit_for_year"
+        scope = next((s for s in ("consolidated", "standalone")
+                      if any(f.metric_key == profit_key and f.scope == s and f.months == 12 for f in facts)), None)
+        if scope is None:
+            return "", []
+        end = max(f.period_end for f in facts
+                  if f.metric_key == profit_key and f.scope == scope and f.months == 12)
+
+        def at(key: str, years_back: int = 0) -> Fact | None:
+            return next((p.fact for p in series(facts, key, scope, metric_months(key, 12))
+                         if (p.period_end.year, p.period_end.month) == (end.year - years_back, end.month)), None)
+
+        def value(fact: Fact | None) -> Decimal | None:
+            return fact.value if fact else None
+
+        result = []
+
+        def add(calculation: Calculation, name: str, *used: Fact | None) -> None:
+            calculation.name, calculation.fact_ids = name, [f.id for f in used if f]
+            if calculation.result is not None or all(used):
+                result.append(calculation)
+
+        now_label, then_label = period_label(end, 12), fy_label(end.year - 1)
+        sales = {"bank": "bank_interest_earned", "insurer": "total_income"}.get(
+            company.profile, "revenue_from_operations")
+        for key in (sales, profit_key):
+            add(growth(value(at(key)), value(at(key, 1)), "crore", now_label, then_label),
+                f"{metric_label(key)}, growth", at(key), at(key, 1))
+        profit, equity = at(profit_key), at("total_equity")
+        if company.profile == "industrial":
+            add(ratio("", "Profit for the period", value(profit), "Revenue from operations", value(at(sales))),
+                "Net margin", profit, at(sales))
+            add(ratio("", "Cash flow from operating activities", value(at("cash_flow_operating")),
+                      "Profit for the period", value(profit)),
+                "Cash generated for each ₹100 of profit", at("cash_flow_operating"), profit)
+        add(ratio("", "Profit for the period", value(profit), "Total equity", value(equity)),
+            "Return on equity", profit, equity)
+        if company.profile == "industrial":
+            debt = [f for f in (at("borrowings_non_current"), at("borrowings_current")) if f and f.value is not None]
+            if debt:
+                add(ratio("", "Borrowings", sum((f.value for f in debt), Decimal(0)), "Total equity", value(equity),
+                          percent=False), "Borrowings to equity", *debt, equity)
+        if company.profile == "bank":
+            npa = at("bank_gross_npa_pct")
+            if npa and npa.value is not None:
+                result.append(Calculation("Gross NPA ratio", "As reported", {}, npa.value,
+                                          f"{npa.value:f}%", fact_ids=[npa.id]))
+        return f"{now_label}, {scope}", result
+
+    def price_to_earnings(self, symbol: str, stock: StockAnalysis) -> Calculation | None:
+        """Latest price divided by the last reported yearly earnings per share."""
+        if stock.last is None:
+            return None
+        with self.database.session() as session:
+            facts = trusted_facts(session, get_company(session, symbol), "eps_basic")
+        points = (series(facts, "eps_basic", "consolidated", 12) or series(facts, "eps_basic", "standalone", 12))
+        if not points or points[-1].fact.value is None:
+            return Calculation("Price to earnings", "", {}, None, "Not available",
+                               "No checked yearly earnings per share is stored.")
+        point = points[-1]
+        result = ratio("Price to earnings", f"Price on {stock.last.day:%d %b %Y}", stock.last.close,
+                       f"Basic earnings per share, {point.scope}, {point.label}", point.fact.value, "per_share",
+                       percent=False)
+        result.fact_ids = [point.fact.id]
+        why = None
+        if (stock.last.day - point.period_end).days > 548:
+            why = f"The latest stored earnings are for {point.label}, which is too old to compare with today's price."
+        elif stock.last_event and stock.last_event > point.period_end:
+            why = "The number of shares changed after these earnings were reported."
+        elif stock.bars[0].day > point.period_end:
+            why = "Prices are not stored back to the end of that year, so a share split could be missed."
+        if why:
+            result.result, result.text, result.reason_unavailable = None, "Not available", why
+        return result
+
+    def report_tone(self, symbol: str) -> ReportTone | None:
+        """Tone of the business commentary in the latest usable annual report."""
+        with self.database.session() as session:
+            company = get_company(session, symbol)
+            report = session.scalar(select(Report).where(
+                Report.company_id == company.id, Report.filing_type == "annual_report",
+                Report.status.in_(("ready", "needs_review")), Report.superseded.is_(False))
+                .order_by(Report.period_end.desc(), Report.id.desc()).limit(1))
+            if report is None:
+                return None
+            return tone_of_report(session, report, self.classifier, self.settings.sentiment_max_sentences)
+
+    def update_news(self, symbol: str) -> int:
+        """Ask the GDELT news index for recent headlines. Sends only the company's name."""
+        with self.database.session() as session:
+            company = get_company(session, symbol)
+            count = fetch_headlines(session, company, self.settings)
+            audit(session, "news", f"{company.symbol}: {count} headlines")
+            return count
+
+    def news_tone(self, symbol: str) -> NewsTone:
+        with self.database.session() as session:
+            company = get_company(session, symbol)
+            headlines = list(session.scalars(select(Headline).where(
+                Headline.company_id == company.id).order_by(Headline.published_at.desc(), Headline.id)))
+        labels = [label for label, _ in self.classifier.classify([h.title for h in headlines])] if headlines else []
+        return NewsTone(self.classifier.name, {k: labels.count(k) for k in LABELS},
+                        list(zip(headlines, labels, strict=True)))
 
     def counts(self) -> dict[str, int]:
         with self.database.session() as session:

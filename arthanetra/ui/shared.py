@@ -21,6 +21,7 @@ NAVY, TEAL, INK, MUTED, GRID = "#0b1f3a", "#0f766e", "#10243e", "#51617a", "#dbe
 STATUS = {"ready": "✓ Ready", "needs_review": "! Needs review", "quarantined": "✕ Quarantined",
           "failed": "✕ Failed", "validated": "✓ Checked", "corrected": "✓ Corrected",
           "rejected": "✕ Rejected"}
+TONES = {"positive": "▲ Positive", "neutral": "● Neutral", "negative": "▼ Negative"}
 METHODS = {"direct_text": "PDF text", "embedded_ocr": "Scanner's own OCR", "paddle_ocr": "PaddleOCR"}
 
 CSS = f"""
@@ -130,6 +131,38 @@ def trend_chart(points: list[Point], ends: list[date], months: int) -> go.Figure
         yaxis={"visible": False, "rangemode": "tozero", "zeroline": True, "zerolinecolor": GRID},
         xaxis={"type": "category", "showline": True, "linecolor": GRID, "tickfont": {"color": INK}},
         hoverlabel={"bgcolor": NAVY, "font": {"color": "white"}})
+    return figure
+
+
+def price_chart(bars) -> go.Figure:
+    figure = go.Figure(go.Scatter(
+        x=[b.day for b in bars], y=[float(b.close) for b in bars], mode="lines", line={"color": TEAL, "width": 2},
+        hovertemplate="%{x|%d %b %Y}<br>₹%{y:,.2f}<extra></extra>"))
+    figure.update_layout(
+        title={"text": "Closing price<br><sup>₹ per share</sup>", "x": 0, "font": {"color": NAVY, "size": 15}},
+        height=300, margin={"l": 4, "r": 4, "t": 62, "b": 4}, paper_bgcolor="white", plot_bgcolor="white",
+        font={"color": MUTED}, showlegend=False, hovermode="x",
+        yaxis={"gridcolor": GRID, "zeroline": False, "nticks": 5, "automargin": True},
+        xaxis={"showgrid": False, "showspikes": True, "spikecolor": MUTED, "spikethickness": 1, "linecolor": GRID,
+               "showline": True, "tickformat": "%b %Y", "nticks": 6},
+        hoverlabel={"bgcolor": NAVY, "font": {"color": "white"}})
+    return figure
+
+
+def tone_chart(counts: dict[str, int]) -> go.Figure:
+    """Share of positive, neutral and negative wording. Labels carry the names, not only the colours."""
+    total = sum(counts.values()) or 1
+    colours = {"positive": TEAL, "neutral": "#c3ccd8", "negative": "#c2410c"}
+    names = [TONES[k] for k in counts]
+    figure = go.Figure(go.Bar(
+        y=names, x=list(counts.values()), orientation="h", width=0.55,
+        marker={"color": [colours[k] for k in counts], "cornerradius": 4},
+        text=[f"{n} ({100 * n / total:.0f}%)" for n in counts.values()], textposition="outside",
+        textfont={"color": INK, "size": 13}, cliponaxis=False, hoverinfo="skip"))
+    figure.update_layout(
+        height=140, margin={"l": 4, "r": 80, "t": 4, "b": 4}, paper_bgcolor="white", plot_bgcolor="white",
+        showlegend=False, xaxis={"visible": False, "rangemode": "tozero"},
+        yaxis={"autorange": "reversed", "tickfont": {"color": INK, "size": 13}, "automargin": True})
     return figure
 
 

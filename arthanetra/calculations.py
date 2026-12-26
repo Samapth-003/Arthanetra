@@ -67,3 +67,17 @@ def add_up(name: str, parts: dict[str, Decimal | None], signs: dict[str, int] | 
         return Calculation(name, formula, inputs, None, "Not available", "A part is not reported.")
     total = sum((v * signs.get(k, 1) for k, v in parts.items()), Decimal(0))
     return Calculation(name, formula, inputs, total, format_value(total, "crore"))
+
+
+def ratio(name: str, top_label: str, top: Decimal | None, bottom_label: str, bottom: Decimal | None,
+          unit: str = "crore", percent: bool = True, top_unit: str | None = None) -> Calculation:
+    """top / bottom, as a percentage or as a plain multiple."""
+    inputs = {top_label: format_value(top, top_unit or unit), bottom_label: format_value(bottom, unit)}
+    formula = f"{'100 × ' if percent else ''}{top_label} ÷ {bottom_label}"
+    if top is None or bottom is None:
+        return Calculation(name, formula, inputs, None, "Not available", "One of the two values is not reported.")
+    if bottom <= 0:
+        return Calculation(name, formula, inputs, None, "Not available",
+                           f"{bottom_label} is not positive, so this has no meaning.")
+    result = top / bottom * (100 if percent else 1)
+    return Calculation(name, formula, inputs, result, f"{round_percent(result):f}{'%' if percent else ' times'}")

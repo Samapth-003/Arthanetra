@@ -7,23 +7,27 @@ from decimal import Decimal, InvalidOperation
 
 import streamlit as st
 
+from arthanetra.errors import ArthanetraError
 from arthanetra.export import LIMITATIONS, view_csv, view_html
 from arthanetra.ingest import FILING_TYPES, fy_label
 from arthanetra.metrics import BY_KEY, metric_label
-from arthanetra.numbers import format_value
+from arthanetra.numbers import format_value, indian_group
 from arthanetra.qa import NOT_VERIFIED, Filters
 from arthanetra.records import metric_months, period_label
 from arthanetra.service import ImportRequest
 from arthanetra.ui.shared import (
     METHODS,
     STATUS,
+    TONES,
     attempt,
     esc,
     is_admin,
     pick_company,
+    price_chart,
     profile_name,
     service,
     show_evidence,
+    tone_chart,
     trend_chart,
 )
 
@@ -82,6 +86,12 @@ def company() -> None:
     chosen = pick_company()
     st.title(chosen.name)
     st.caption(f"{chosen.symbol} · {profile_name(chosen.profile)}")
+    _figures(chosen)
+    _stock(chosen)
+    _sentiment(chosen)
+
+
+def _figures(chosen) -> None:
     options = service().options(chosen.symbol)
     if not options["scopes"]:
         _no_figures(chosen.symbol)
@@ -142,6 +152,109 @@ def company() -> None:
                 f"Status: {STATUS[fact.review_status]}.")
     if st.button("Show the source page", type="primary"):
         show_evidence("fact", fact.id)
+
+
+def _stock(chosen) -> None:
+    core = service()
+    st.divider()
+    st.header("Stock analysis")
+    st.caption("What past prices and published figures show. This is not a prediction, and not advice to buy or sell.")
+    stock = core.stock(chosen.symbol)
+    if stock.last is None:
+        if chosen.symbol == "BSE":
+            st.info("BSE does not list its own shares, so its price files have no BSE share price.")
+        else:
+            st.info("No share prices are stored yet. To download BSE's daily price files, run this in the "
+                    "terminal: python -m arthanetra prices")
+    else:
+        _prices(core, chosen, stock)
+    period, ratios = core.key_ratios(chosen.symbol)
+    if ratios:
+        st.subheader("Key ratios")
+        st.caption(f"Calculated from {period}.")
+        st.dataframe([{"Ratio": c.name, "Value": c.text if c.result is not None else "Not available",
+                       "How it is worked out": c.reason_unavailable or c.formula} for c in ratios],
+                     hide_index=True, width="stretch")
+
+
+def _prices(core, chosen, stock) -> None:
+    last = stock.last
+    signed = lambda v: "Not available" if v is None else f"{v:+.1f}%"  # noqa: E731
+    age = (date.today() - last.day).days
+    if age > 7:
+        st.warning(f"The latest stored price is {age} days old. Run: python -m arthanetra prices")
+    st.plotly_chart(price_chart(stock.bars), config={"displayModeBar": False}, key="price-chart")
+    for note in stock.notes:
+        st.info(note)
+    for column, (name, value) in zip(st.columns(len(stock.returns)), stock.returns.items(), strict=True):
+        column.metric(f"Change over {name}", signed(value))
+    span = "52-week" if stock.full_year else f"Since {stock.bars[0].day:%d %b %Y},"
+    earnings = core.price_to_earnings(chosen.symbol, stock)
+    rupees = lambda v: format_value(v.quantize(Decimal("0.01")), "per_share").removesuffix(" per share")  # noqa: E731
+    table = [
+        ("Last closing price", rupees(last.close), f"{last.day:%d %b %Y}"),
+        (f"{span} high", rupees(stock.high.high), f"{stock.high.day:%d %b %Y}"),
+        (f"{span} low", rupees(stock.low.low), f"{stock.low.day:%d %b %Y}"),
+        ("Yearly volatility", signed(stock.volatility).lstrip("+"),
+         "How much daily prices moved up and down, scaled to one year"),
+        ("Deepest fall", signed(stock.deepest_fall), f"From {stock.fall_from:%d %b %Y} to {stock.fall_to:%d %b %Y}"),
+        ("Average daily volume on BSE", f"{indian_group(Decimal(stock.average_volume))} shares",
+         "Last three months. NSE volume is not included"),
+    ]
+    if earnings:
+        table.append(("Price to earnings", earnings.text, earnings.reason_unavailable or earnings.formula))
+    st.dataframe([{"Measure": a, "Value": b, "Details": c} for a, b, c in table], hide_index=True, width="stretch")
+    st.caption("Source: BSE daily price files. Dividends are not included in the changes.")
+
+
+def _tone_row(counts: dict[str, int]) -> None:
+    key = "tone-" + "-".join(str(v) for v in counts.values())
+    st.plotly_chart(tone_chart(counts), config={"displayModeBar": False}, key=key)
+
+
+def _sentiment(chosen) -> None:
+    core = service()
+    st.divider()
+    st.header("Sentiment analysis")
+    st.caption("Whether the wording is positive, neutral or negative. A computer judges each sentence and often gets "
+               "it wrong. Good wording does not mean a good investment.")
+    st.subheader("Recent news")
+    if is_admin() and st.button("Get recent headlines"):
+        with st.spinner("Asking the GDELT news index"):
+            if attempt(lambda: core.update_news(chosen.symbol)):
+                st.rerun()
+    news = core.news_tone(chosen.symbol)
+    if news.items:
+        _tone_row(news.counts)
+        st.dataframe([{"Date": h.published_at.date(), "Tone": TONES[label], "Headline": h.title, "Site": h.site,
+                       "Link": h.url} for h, label in news.items], hide_index=True, width="stretch",
+                     height=min(420, 38 * (len(news.items) + 1)),
+                     column_config={"Link": st.column_config.LinkColumn(display_text="Open")})
+        st.caption("Only headlines that name the company are kept. Source: GDELT.")
+    else:
+        st.info("No headlines are stored for this company. An administrator can get them with the button in this "
+                "section. Only the company name is sent to GDELT, a public news index.")
+    st.subheader("Annual report")
+    with st.spinner("Reading the tone of the report"):
+        try:
+            tone = core.report_tone(chosen.symbol)
+        except ArthanetraError as error:
+            st.error(str(error))
+            return
+    if tone is None or not tone.total:
+        st.info("No annual report with business commentary is stored for this company yet.")
+        return
+    st.write(f"{tone.total} sentences about the business in {tone.report.title}.")
+    _tone_row(tone.counts)
+    for title, items in (("Most positive sentences", tone.positive), ("Most negative sentences", tone.negative)):
+        if items:
+            st.markdown(f"**{title}**")
+        for item in items:
+            left, right = st.columns([5, 1])
+            left.markdown(f"“{esc(item.text)}”  \nPDF page {item.page_index}")
+            if right.button("Show page", key=f"tone-{item.passage_id}-{item.label}-{hash(item.text)}"):
+                show_evidence("passage", item.passage_id)
+    st.caption(f"Companies write their own reports, so they usually sound positive. Method: {tone.model}.")
 
 
 def library() -> None:

@@ -46,7 +46,7 @@ def _is_prose(lines: list[Line]) -> bool:
 def reading_order(words: list[Word], depth: int = 0) -> list[Line]:
     """Lines in the order a person reads them, one column after another."""
     lines = group_lines(words)
-    if depth >= 2 or len(words) < 40:
+    if depth >= 5 or len(words) < 40:
         return lines
     left, right = min(w.x0 for w in words), max(w.x1 for w in words)
     best = None

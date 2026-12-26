@@ -1,4 +1,4 @@
-"""Downloads a report from an approved public HTTPS site.
+"""Downloads a file from an approved public HTTPS site.
 
 Only hosts in the allowlist can be contacted, and every redirect is checked
 again. If a site refuses, the app reports it. It never tries to get around it.
@@ -39,16 +39,18 @@ def check_url(url: str, settings: Settings) -> str:
     return host
 
 
-def download(url: str, target: Path, settings: Settings,
-             transport: httpx.BaseTransport | None = None) -> None:
+def download(url: str, target: Path, settings: Settings, transport: httpx.BaseTransport | None = None,
+             starts_with: bytes = b"%PDF-", kind: str = "PDF", pause: float | None = None) -> None:
+    """Save one file. `starts_with` must appear near its beginning, so an error page is never kept."""
+    pause = settings.download_pause_seconds if pause is None else pause
     limit = settings.max_pdf_mb * 1024 * 1024
     context = ssl.create_default_context()  # uses the operating system's certificates
     with httpx.Client(timeout=settings.download_timeout_seconds, follow_redirects=False,
                       transport=transport, verify=context,
-                      headers={"User-Agent": USER_AGENT, "Accept": "application/pdf"}) as client:
+                      headers={"User-Agent": USER_AGENT, "Accept": "*/*"}) as client:
         for _ in range(4):
             host = check_url(url, settings)
-            wait = _last_request.get(host, 0) + settings.download_pause_seconds - time.monotonic()
+            wait = _last_request.get(host, 0) + pause - time.monotonic()
             if wait > 0 and transport is None:
                 time.sleep(wait)
             _last_request[host] = time.monotonic()
@@ -58,14 +60,14 @@ def download(url: str, target: Path, settings: Settings,
                         url = urljoin(url, response.headers.get("location", ""))
                         continue
                     if response.status_code != 200:
-                        raise BlockedSource(
-                            f"{host} answered with status {response.status_code}. Download the PDF "
-                            "in your browser and upload it instead.")
+                        advice = ("Download the PDF in your browser and upload it instead." if kind == "PDF"
+                                  else "The site is busy or refuses automatic requests. Try again later.")
+                        raise BlockedSource(f"{host} answered with status {response.status_code}. {advice}")
                     received = 0
                     with open(target, "wb") as handle:
                         for block in response.iter_bytes():
-                            if received == 0 and b"%PDF-" not in block[:1024]:
-                                raise InvalidDocument("The address did not return a PDF.")
+                            if received == 0 and starts_with not in block[:1024]:
+                                raise InvalidDocument(f"The address did not return a {kind}.")
                             received += len(block)
                             if received > limit:
                                 raise InvalidDocument(

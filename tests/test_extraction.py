@@ -153,7 +153,7 @@ def test_page_size_and_time_limits(tmp_path):
     from arthanetra.service import Arthanetra
     for changes, message in (({"max_pages": 2}, "limit is 2"), ({"parser_timeout_seconds": 0}, "too long"),
                              ({"max_pdf_mb": 0}, "larger than")):
-        service = Arthanetra(make_settings(tmp_path / message[:4], **changes))
+        service = Arthanetra(make_settings(tmp_path / message.replace(" ", "-"), **changes))
         with pytest.raises(InvalidDocument, match=message):
             add(service, standard())
         assert service.counts()["reports"] == 0

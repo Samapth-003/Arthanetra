@@ -147,6 +147,35 @@ def create_app(settings: Settings | None = None, service: Arthanetra | None = No
     def summary(symbol: str, service: Core, scope: Scope = "consolidated", months: int = 12):
         return Response(view_html(service.company_view(symbol, scope, months)), media_type="text/html")
 
+    @app.get("/companies/{symbol}/stock")
+    def stock(symbol: str, service: Core):
+        found = service.stock(symbol)
+        period, ratios = service.key_ratios(symbol)
+        number = lambda v: None if v is None else format(v.quantize(Decimal("0.01")), "f")  # noqa: E731
+        bar = lambda b, v: b and {"day": b.day, "price": number(v)}  # noqa: E731
+        return {"symbol": service.company(symbol).symbol, "last": bar(found.last, found.last and found.last.close),
+                "from": found.bars[0].day if found.bars else None,
+                "change_percent": {k: number(v) for k, v in found.returns.items()},
+                "high": bar(found.high, found.high and found.high.high),
+                "low": bar(found.low, found.low and found.low.low),
+                "yearly_volatility_percent": number(found.volatility),
+                "deepest_fall_percent": number(found.deepest_fall), "notes": found.notes,
+                "ratios_period": period, "ratios": [
+                    {"name": c.name, "value": c.text, "formula": c.formula, "reason": c.reason_unavailable,
+                     "fact_ids": c.fact_ids} for c in ratios],
+                "limits": "Describes the past. Not a prediction or investment advice."}
+
+    @app.get("/companies/{symbol}/sentiment")
+    def sentiment(symbol: str, service: Core):
+        tone, news = service.report_tone(symbol), service.news_tone(symbol)
+        return {"symbol": service.company(symbol).symbol, "method": news.model,
+                "news": {"counts": news.counts, "headlines": [
+                    {"title": h.title, "tone": label, "url": h.url, "site": h.site, "published_at": h.published_at}
+                    for h, label in news.items]},
+                "report": tone and {"report_id": tone.report.id, "title": tone.report.title, "counts": tone.counts,
+                                    "positive": [vars(i) for i in tone.positive],
+                                    "negative": [vars(i) for i in tone.negative]}}
+
     @app.get("/compare")
     def compare(service: Core, symbols: Annotated[list[str], Query()], fiscal_year: int,
                 scope: Scope = "consolidated"):
@@ -201,6 +230,10 @@ def create_app(settings: Settings | None = None, service: Arthanetra | None = No
         return report_json(service.import_url(body.url, ImportRequest(
             body.symbol, body.filing_type, body.fiscal_year, published_on=body.published_on,
             corrected_edition=body.corrected_edition)))
+
+    @app.post("/admin/news/{symbol}", dependencies=[Admin])
+    def update_news(symbol: str, service: Core):
+        return {"headlines": service.update_news(symbol)}
 
     @app.delete("/admin/reports/{report_id}", dependencies=[Admin], status_code=204)
     def delete(report_id: int, service: Core):
