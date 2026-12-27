@@ -202,29 +202,37 @@ class Arthanetra:
         """
         with self.database.session() as session:
             corrected = set(session.scalars(select(Fact.report_id).join(FactHistory, Fact.id == FactHistory.fact_id)))
-            todo = [(r.id, r.title, r.checksum, ImportRequest(
-                r.company.symbol, r.filing_type, r.fiscal_year, r.period_end, r.published_on, r.source_url,
-                r.source_file, bool(r.supersedes_id)))
-                for r in session.scalars(select(Report).order_by(Report.id))
-                if not symbols or r.company.symbol in symbols]
-        for report_id, title, checksum, request in todo:
-            if report_id in corrected:
-                yield title, "left as it is, because it has corrections that you made"
+            # A corrected edition replaces the first one, so the editions of a period are read together.
+            periods: dict[tuple, list] = {}
+            for r in session.scalars(select(Report).order_by(Report.id)):
+                if not symbols or r.company.symbol in symbols:
+                    periods.setdefault((r.company_id, r.filing_type, r.period_end or r.id), []).append(
+                        (r.id, r.title, r.checksum, ImportRequest(
+                            r.company.symbol, r.filing_type, r.fiscal_year, r.period_end, r.published_on,
+                            r.source_url, r.source_file, bool(r.supersedes_id))))
+        folder = self.settings.var_dir / "reread"  # a PDF stays here if you stop the command half way
+        folder.mkdir(exist_ok=True)
+        for editions in periods.values():
+            if any(report_id in corrected for report_id, *_ in editions):
+                for _, title, *_ in editions:
+                    yield title, "left as it is, because it has corrections that you made"
                 continue
-            with tempfile.TemporaryDirectory() as folder:
-                copy = Path(shutil.copy(self.settings.pdf_dir / f"{checksum}.pdf", folder))
+            copies = [Path(shutil.copy(self.settings.pdf_dir / f"{checksum}.pdf", folder))
+                      for _, _, checksum, _ in editions]
+            for report_id, *_ in editions:
                 self.delete_report(report_id)
+            for (_, title, _, request), copy in zip(editions, copies, strict=True):
                 try:
                     report = self.import_file(copy, request)
                 except ArthanetraError as error:
-                    kept = Path(shutil.copy(copy, self.settings.var_dir))
-                    yield title, f"failed: {error} The PDF was kept as {kept}"
+                    yield title, f"failed: {error} The PDF was kept as {copy}"
                     continue
-            with self.database.session() as session:
-                for item in session.scalars(select(BatchItem).where(BatchItem.source_url == request.source_url)):
-                    item.status = "imported" if report.status == "ready" else report.status
-                    item.detail, item.report_id = report.status_note, report.id
-            yield title, f"{report.status}. {report.status_note}".strip()
+                copy.unlink()
+                with self.database.session() as session:
+                    for item in session.scalars(select(BatchItem).where(BatchItem.source_url == request.source_url)):
+                        item.status = "imported" if report.status == "ready" else report.status
+                        item.detail, item.report_id = report.status_note, report.id
+                yield title, f"{report.status}. {report.status_note}".strip()
 
     def batch(self, symbols: set[str] | None = None, retry: bool = False):
         manifest = read_manifest(self.settings.seed_dir / "source_manifest.csv")

@@ -169,6 +169,16 @@ def test_reread_replaces_figures_but_keeps_corrected_reports(app):
     assert (app.settings.pdf_dir / f"{fresh.checksum}.pdf").exists() and app.reports("TCS")[0].id == second.id
 
 
+def test_reread_keeps_a_corrected_edition_in_place_of_the_first(app):
+    add(app, standard())
+    newer = add(app, standard(notes=NOTES), corrected_edition=True)
+    assert newer.supersedes_id
+    assert [text.split(".")[0] for _, text in app.reread()] == ["ready", "ready"]
+    first, second = sorted(app.reports("INFY"), key=lambda r: r.id)
+    assert first.superseded and second.supersedes_id == first.id and not second.superseded
+    assert not list((app.settings.var_dir / "reread").iterdir())
+
+
 def test_batch_records_each_result_and_resumes(app):
     good, wrong = build(standard()), build(standard("Tata Consultancy Services Limited"))
     calls = []
