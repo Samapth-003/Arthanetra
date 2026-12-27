@@ -13,7 +13,7 @@ from sqlalchemy import select
 
 from .db import BatchItem, Database, Report, now
 from .errors import ArthanetraError, DuplicateReport
-from .fetch import download
+from .fetch import download_report
 from .ingest import Importer, ImportRequest
 
 IN_LIBRARY = {"imported", "needs_review"}
@@ -43,7 +43,7 @@ def read_manifest(path: Path) -> list[ManifestRow]:
 
 def run_batch(importer: Importer, database: Database, rows: list[ManifestRow],
               symbols: set[str] | None = None, retry: bool = False,
-              fetch=download) -> Iterator[BatchItem]:
+              fetch=download_report) -> Iterator[BatchItem]:
     """Import each row and record its result before moving to the next."""
     for row in rows:
         if symbols and row.symbol not in symbols:
@@ -65,7 +65,12 @@ def run_batch(importer: Importer, database: Database, rows: list[ManifestRow],
 
 def _import_one(importer, database, row, fetch) -> tuple[str, str, int | None]:
     if not row.automatic:
-        return "failed", f"Upload by hand: {row.note}", None
+        return "failed", f"This site refuses automatic downloads. {row.note}", None
+    with database.session() as session:
+        stored = session.scalar(select(Report.id).where(
+            Report.source_url == row.url, Report.status.in_(("ready", "needs_review"))).limit(1))
+    if stored:
+        return "duplicate", "Its figures are in the library already.", stored
     try:
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "report.pdf"

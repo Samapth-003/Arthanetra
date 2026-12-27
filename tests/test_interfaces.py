@@ -157,7 +157,7 @@ def test_scans_are_read_and_doubtful_cells_are_held_back(tmp_path, damage, confi
     report = service.import_bytes(as_scan(pdf), ImportRequest("INFY"))
     assert report.ocr_pages == 2
     facts = [f for f in service.report_facts(report.id) if f.fiscal_year == 2025 and f.metric_key == "total_income"]
-    assert facts and facts[0].method == "paddle_ocr"
+    assert facts and facts[0].method == "ocr"
     assert (facts[0].review_status == "validated") is trusted
     service.close()
 
@@ -172,8 +172,7 @@ def test_scans_without_ocr_are_reported_not_ignored(app):
 # ---------------------------------------------------------------- interface
 
 @pytest.mark.parametrize("page,expected", [
-    ("overview", "of 91 companies"), ("company", "All figures"), ("library", "INFY Annual report"),
-    ("ask", "Infosys"), ("compare", "two to four"), ("export", "Preview")])
+    ("home", "Infosys"), ("company", "Stock analysis"), ("ask", "Infosys")])
 def test_every_page_opens(library, monkeypatch, page, expected):
     from streamlit.testing.v1 import AppTest
 

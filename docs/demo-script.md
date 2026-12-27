@@ -1,25 +1,19 @@
-# Demo script (about five minutes)
+# Demo script (about four minutes)
 
-Prepare: import the Infosys FY2024-25 report, then run `python -m arthanetra start`.
+Prepare: run `python -m arthanetra start` once before the demo, so that the prices are there.
 
-1. **Overview (30 seconds).** Search for "infosys". Say: "All 91 companies are in the
-   list, but coverage counts only the reports that are really stored."
-2. **Company (60 seconds).** Choose Infosys and Consolidated. Point at revenue from
-   operations and total income: "These rows are easy to mix up, so they are stored
-   as different metrics." Under **Check a figure**, choose FY2024-25 revenue and
-   click **Show the source page**. The number is highlighted on the original page.
-3. **Ask ARTHANETRA (60 seconds).** Ask: "How did consolidated revenue change in
-   FY2024-25?" Open the formula: "Python did this arithmetic, not a language model."
-4. **Knowing its limits (30 seconds).** Ask: "What was consolidated revenue in
-   FY2031-32?" It says it could not verify this. Then ask: "Should I buy this share?"
-   It refuses, because the project covers published reports only.
-5. **Narrative (30 seconds).** Ask: "Which engineering R&D company headquartered in
-   Germany was acquired?" Show the quotation and its page.
-6. **Compare (30 seconds).** Compare Infosys with HDFC Bank. Read the reason beside a
-   blocked cell: "A bank's income is not the same thing as a company's revenue."
+1. **All companies (40 seconds).** "Nothing was uploaded. The app read these figures from the
+   companies' official filings." Point at the line with the number of companies that went up
+   and down. Click **Profit change** to sort. Switch from **Quarterly** to **Yearly**.
+2. **One company (80 seconds).** Click a company. Read the sentence at the top aloud. "Green went up,
+   red went down, grey changed by 2% or less." On the cards, the grey bar is the earlier period.
+   Choose another quarter, then compare it with the quarter before instead of last year.
+3. **Where a number comes from (30 seconds).** In the table, click a link in the column
+   **Source**. The official filing opens at that page.
+4. **Stock and sentiment (40 seconds).** Scroll down. "This describes past prices and the tone of
+   the text. It does not predict anything."
+5. **Ask (40 seconds).** Ask: "How did revenue change year on year?" Then ask: "Should I buy this
+   share?" It refuses.
 
-7. **Stock and sentiment (45 seconds).** Scroll to the bottom of the Infosys page. "This
-   describes past prices and the tone of the text. It does not predict anything."
-
-Close with one honest limit: "Scanned pages need a person to check them, so those
-figures wait in the review queue instead of going into the charts."
+Close with one honest limit: "When a figure fails a check, the app leaves it out instead of
+guessing. So there are gaps."

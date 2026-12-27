@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import tempfile
 from dataclasses import dataclass, field
@@ -11,19 +12,22 @@ from pathlib import Path
 
 from sqlalchemy import func, select
 
+from . import starter
 from .batch import read_manifest, run_batch
 from .calculations import Calculation, growth, ratio
 from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
-from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, Passage, Report
+from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, MarketDay, Passage, Report
 from .errors import ArthanetraError, InvalidDocument, NotFound
-from .fetch import download
+from .feeds import import_filings, new_filings
+from .fetch import download, download_report
 from .ingest import (
     FILING_TYPES,
     Importer,
     ImportRequest,
     add_history,
     audit,
+    checksum_of,
     clear_answers,
     fy_label,
     get_report,
@@ -32,12 +36,22 @@ from .ingest import (
     refresh_status,
 )
 from .llm import make_model
-from .market import StockAnalysis, analyse, confirmed_changes, stored_prices, update_prices
+from .market import StockAnalysis, analyse, confirmed_changes, missing_days, stored_prices, update_prices
 from .metrics import BY_KEY, metric_label, metrics_for
 from .numbers import UNITS_PER_CRORE, format_value, to_crore
+from .picture import PROFIT, SALES, History, Summary, summary
 from .preview import highlighted_png
 from .qa import Answer, Filters, answer
-from .records import Point, calculate, calculated_for, metric_months, period_label, series, trusted_facts
+from .records import (
+    Point,
+    all_trusted_facts,
+    calculate,
+    calculated_for,
+    metric_months,
+    period_label,
+    series,
+    trusted_facts,
+)
 from .retrieval.embed import Embedder
 from .sentiment import LABELS, ReportTone, fetch_headlines, make_classifier, search_name, tone_of_report
 
@@ -237,6 +251,14 @@ class Arthanetra:
                         item.detail, item.report_id = report.status_note, report.id
                 yield title, f"{report.status}. {report.status_note}".strip()
 
+    def fetch_new_results(self):
+        """Look in BSE's feed for results that were filed today, and read them. Yields (filing, status)."""
+        return import_filings(self.importer, self.database, new_filings(self.settings))
+
+    def load_starter(self) -> int:
+        """Add the figures that come with the app, if they are not stored yet."""
+        return starter.load(self.database, self.settings.seed_dir / "starter")
+
     def batch(self, symbols: set[str] | None = None, retry: bool = False):
         manifest = read_manifest(self.settings.seed_dir / "source_manifest.csv")
         for symbol in {r.symbol for r in manifest} | (symbols or set()):
@@ -276,7 +298,41 @@ class Arthanetra:
         report = self.report(report_id)
         if not 1 <= page <= report.page_count:
             raise NotFound(f"This report has {report.page_count} pages.")
-        return highlighted_png(pdf_path(self.settings, report), page, boxes or [], dpi)
+        return highlighted_png(self.stored_pdf(report), page, boxes or [], dpi)
+
+    def stored_pdf(self, report: Report) -> Path:
+        """The PDF of a report. It is downloaded from its source the first time that it is needed."""
+        path = pdf_path(self.settings, report)
+        if not path.exists():
+            if not report.source_url:
+                raise NotFound("The PDF of this report is not on this computer.")
+            with tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "report.pdf"
+                download_report(report.source_url, target, self.settings)
+                if checksum_of(target) != report.checksum:
+                    raise InvalidDocument("The file at the source is no longer the one that was read.")
+                shutil.move(target, path)
+        return path
+
+    def _latest_annual(self, session, company_id: int) -> Report | None:
+        return session.scalar(select(Report).where(
+            Report.company_id == company_id, Report.filing_type == "annual_report",
+            Report.status.in_(("ready", "needs_review")), Report.superseded.is_(False))
+            .order_by(Report.period_end.desc(), Report.id.desc()).limit(1))
+
+    def has_text(self, symbol: str) -> bool:
+        """True when the words of the latest annual report are stored, so that they can be searched."""
+        with self.database.session() as session:
+            report = self._latest_annual(session, get_company(session, symbol).id)
+            return report is None or session.scalar(
+                select(Passage.id).where(Passage.report_id == report.id).limit(1)) is not None
+
+    def fetch_text(self, symbol: str) -> None:
+        """Download the latest annual report and store its words for searching."""
+        with self.database.session() as session:
+            report = self._latest_annual(session, get_company(session, symbol).id)
+        if report:
+            self.importer.add_text(report.id, self.stored_pdf(report))
 
     def evidence_image(self, kind: str, item_id: int, dpi: int = 110) -> bytes:
         if kind == "fact":
@@ -366,6 +422,30 @@ class Arthanetra:
         with self.database.session() as session:
             return list(session.scalars(select(FactHistory).where(
                 FactHistory.fact_id == fact_id).order_by(FactHistory.id)))
+
+    # ------------------------------------------------------------ one period against another
+
+    def company_history(self, symbol: str) -> History:
+        with self.database.session() as session:
+            company = get_company(session, symbol)
+            return History(company, trusted_facts(session, company))
+
+    def summaries(self, months: int, against_year_ago: bool = True) -> list[Summary]:
+        """The latest quarter or year of every company, in the order of their names."""
+        with self.database.session() as session:
+            companies = search_companies(session, "")
+            facts: dict[int, list[Fact]] = {}
+            for fact in all_trusted_facts(session, {*SALES.values(), *PROFIT.values()}):
+                facts.setdefault(fact.company_id, []).append(fact)
+        return [summary(History(c, facts.get(c.id, [])), months, against_year_ago) for c in companies]
+
+    def version(self) -> tuple:
+        """Changes whenever new figures, prices or headlines are stored, so that pages know when to reload."""
+        with self.database.session() as session:
+            return tuple(session.execute(select(
+                select(func.count(Fact.id)).scalar_subquery(), select(func.max(Report.id)).scalar_subquery(),
+                select(func.count(MarketDay.day)).scalar_subquery(),
+                select(func.max(Headline.id)).scalar_subquery())).one())
 
     # ------------------------------------------------------------ figures
 
@@ -497,10 +577,24 @@ class Arthanetra:
             return answer(session, get_company(session, symbol), question, filters or Filters(),
                           self.embedder, self.model)
 
+    def main_scope(self, symbol: str, question: str) -> str | None:
+        """The whole group, unless the question says something else or there are no group figures."""
+        if re.search(r"(?i)standalone|consolidated|parent|group", question):
+            return None
+        scopes = self.options(symbol)["scopes"]
+        return next((s for s in ("consolidated", "standalone") if s in scopes), None)
+
     # ------------------------------------------------------------ share price and tone
 
     def update_prices(self, days: int = 380):
         return update_prices(self.database, self.settings, days)
+
+    def missing_price_days(self) -> int:
+        return len(missing_days(self.database))
+
+    def last_price_day(self) -> date | None:
+        with self.database.session() as session:
+            return session.scalar(select(func.max(MarketDay.day)).where(MarketDay.status == "stored"))
 
     def stock(self, symbol: str) -> StockAnalysis:
         with self.database.session() as session:
@@ -594,10 +688,7 @@ class Arthanetra:
         """Tone of the business commentary in the latest usable annual report."""
         with self.database.session() as session:
             company = get_company(session, symbol)
-            report = session.scalar(select(Report).where(
-                Report.company_id == company.id, Report.filing_type == "annual_report",
-                Report.status.in_(("ready", "needs_review")), Report.superseded.is_(False))
-                .order_by(Report.period_end.desc(), Report.id.desc()).limit(1))
+            report = self._latest_annual(session, company.id)
             if report is None:
                 return None
             return tone_of_report(session, report, self.classifier, self.settings.sentiment_max_sentences)

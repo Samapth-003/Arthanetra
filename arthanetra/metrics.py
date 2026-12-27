@@ -77,6 +77,8 @@ _NOT_OCI = r"comprehensive"
 _NOT_EPS = r"(?!.*(?:weighted|numberof|excluding|beforeexceptional|adjusted))"
 _PART_EPS = (r"weightedaverage|^(?!.*discontinued(?:and)?continuing|.*(?<!dis)continuing(?:and)?discontinued)"
              r".*continu(?:ing|ed)operation")
+_REFERENCE = r"(?:[ivx]{1,12}|\d{0,4})?"  # the row's own number, or the rows it adds up
+_RESULTS_ONLY = r"(?!)"  # matches nothing
 
 METRICS: list[Metric] = [
     # Profit and loss: companies reporting under Ind AS
@@ -110,6 +112,18 @@ METRICS: list[Metric] = [
     _m("eps_diluted", "Earnings per share, diluted", ALL, "profit_loss", rf"{_NOT_EPS}.*diluted.*",
        section=r"earnings?per|^(?:[a-z]|\d)?eps", not_section=_PART_EPS, kind="per_share",
        description="Profit per share after counting shares that could still be issued."),
+    _m("finance_costs", "Interest cost", "industrial nbfc", "profit_loss",
+       _NUM + r"financ(?:e|ing)costs?(?:net)?" + _REFERENCE,
+       description="Interest and other costs of borrowing."),
+    _m("depreciation", "Depreciation", "industrial nbfc", "profit_loss",
+       _NUM + r"depreciation(?:and|depletion|impairment|amorti[sz]ation|expenses?|net)*" + _REFERENCE,
+       description="The yearly wear of buildings, machines and software, counted as a cost."),
+    _m("tax_expense", "Tax", IND_AS, "profit_loss",
+       _NUM + r"(?:total(?:income)?tax(?:expenses?)?|(?:income)?taxexpenses?)(?:net)?" + _REFERENCE,
+       description="Income tax for the period."),
+    # A row that is read only from quarterly results (extraction/results.py)
+    _m("bank_profit_before_tax", "Profit before tax (bank)", "bank", "profit_loss", _RESULTS_ONLY,
+       description="Profit after provisions and before tax."),
     # Balance sheet: companies reporting under Ind AS
     _m("total_assets", "Total assets", IND_AS, "balance_sheet", _NUM + r"totalassets",
        description="Everything the company owns or is owed."),

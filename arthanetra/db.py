@@ -115,7 +115,7 @@ class Fact(Base):
     x1: Mapped[float] = mapped_column(Float)
     y1: Mapped[float] = mapped_column(Float)
     label_x0: Mapped[float] = mapped_column(Float)
-    method: Mapped[str] = mapped_column(String(20))  # direct_text | embedded_ocr | paddle_ocr
+    method: Mapped[str] = mapped_column(String(20))  # direct_text | embedded_ocr | ocr
     confidence: Mapped[float] = mapped_column(Float, default=1.0)
     is_comparative: Mapped[bool] = mapped_column(Boolean, default=False)
     restated: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -223,6 +223,16 @@ class Tone(Base):
     sentence: Mapped[str] = mapped_column(Text)
     label: Mapped[str] = mapped_column(String(10))  # positive | neutral | negative
     score: Mapped[float] = mapped_column(Float)
+
+
+class ToneSummary(Base):
+    """What the page shows about the tone of a report, so that it needs no PDF."""
+
+    __tablename__ = "tone_summaries"
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id", ondelete="CASCADE"), primary_key=True)
+    model: Mapped[str] = mapped_column(String(120), primary_key=True)
+    counts: Mapped[str] = mapped_column(Text)  # JSON: {"positive": 120, ...}
+    examples: Mapped[str] = mapped_column(Text)  # JSON: {"positive": [[sentence, page], ...], ...}
 
 
 class Headline(Base):

@@ -1,477 +1,409 @@
-"""The six pages of the interface."""
+"""The three pages: all companies, one company, and questions."""
 
 from __future__ import annotations
 
-from datetime import date
-from decimal import Decimal, InvalidOperation
+import html
+from collections import Counter
+from decimal import Decimal
 
+import pandas as pd
 import streamlit as st
 
+from arthanetra.changes import DOWN, FLAT, NEUTRAL, SIGNS, UP, WORDS_ONLY, short_label
+from arthanetra.changes import tiny_label as tiny
 from arthanetra.errors import ArthanetraError
-from arthanetra.export import LIMITATIONS, view_csv, view_html
-from arthanetra.ingest import FILING_TYPES, fy_label
-from arthanetra.metrics import BY_KEY, metric_label
-from arthanetra.numbers import format_value, indian_group
+from arthanetra.extraction.results import shift
+from arthanetra.picture import CARDS, COSTS, PROFIT, QUARTER, SALES, YEAR, History, Picture, name_of
 from arthanetra.qa import NOT_VERIFIED, Filters
-from arthanetra.records import metric_months, period_label
-from arthanetra.service import ImportRequest
 from arthanetra.ui.shared import (
-    METHODS,
-    STATUS,
-    TONES,
-    attempt,
+    KEY,
+    WORDS,
+    cards,
     esc,
-    is_admin,
+    figures_table,
+    percent_change_chip,
     pick_company,
     price_chart,
     profile_name,
+    sequence_chart,
     service,
     show_evidence,
-    tone_chart,
-    trend_chart,
+    shown,
+    tone_bar,
+    updater,
+    year_on_year_chart,
 )
 
-HEADLINE = {
-    "industrial": ["revenue_from_operations", "profit_for_year", "cash_flow_operating", "eps_basic"],
-    "nbfc": ["revenue_from_operations", "profit_for_year", "total_assets", "eps_basic"],
-    "insurer": ["total_income", "profit_for_year", "total_assets", "eps_basic"],
-    "bank": ["bank_interest_earned", "bank_net_profit", "bank_advances", "bank_gross_npa_pct"],
-}
+PLAIN = {"displayModeBar": False}
+VIEWS = {QUARTER: "Quarterly", YEAR: "Yearly"}
+SIGN = " "  # the first column of the list: up, down or little changed
 
 
-def overview() -> None:
-    st.title("Overview")
-    rows = service().coverage()
-    stored = [r for r in rows if r.annual_years or r.quarterly_reports]
-    expected = service().expected_years()
-    st.write(f"{len(stored)} of {len(rows)} companies have imported reports. A company being listed here "
-             "does not mean that its reports are available.")
-    left, right = st.columns([2, 1])
-    query = left.text_input("Search by name or symbol", placeholder="Infosys or INFY")
-    status = right.selectbox("Status", ["All", "Complete", "Partial", "Needs review", "No reports"])
-    shown = [r for r in service().coverage(query) if status == "All" or r.status == status]
-    if not shown:
-        st.info("No company matches. Try a shorter name or choose All.")
-        return
-    st.dataframe(
-        [{"Company": r.name, "Symbol": r.symbol, "Type": profile_name(r.profile), "Status": r.status,
-          "Annual reports": ", ".join(f"FY{y % 100:02d}" for y in r.annual_years) or "None",
-          "Missing years": ", ".join(f"FY{y % 100:02d}" for y in r.missing_years) or "None",
-          "Quarterly reports": r.quarterly_reports} for r in shown],
-        hide_index=True, width="stretch", height=min(560, 38 * (len(shown) + 1)))
-    st.caption(f"Missing years are counted from FY{expected[0] % 100:02d} to FY{expected[-1] % 100:02d}, "
-               "the last five completed fiscal years. FY25 means April 2024 to March 2025.")
+@st.cache_data(show_spinner="Reading the figures", max_entries=8)
+def _summaries(_version: tuple, months: int, year_ago: bool):
+    return service().summaries(months, year_ago)
 
 
-def _scope_and_length(options: dict, key: str) -> tuple[str, int]:
-    left, right = st.columns(2)
-    scope = left.radio("Scope", options["scopes"], format_func=str.capitalize, horizontal=True,
-                       key=f"{key}-scope", help="Consolidated covers the whole group. "
-                       "Standalone covers only the parent company.")
-    names = {12: "Full year", 9: "Nine months", 6: "Six months", 3: "Quarter", 15: "Fifteen months"}
-    months = right.radio("Period length", options["months"], horizontal=True, key=f"{key}-months",
-                         format_func=lambda m: names.get(m, f"{m} months"))
-    return scope, months
+@st.cache_data(show_spinner=False, max_entries=200)
+def _year_change(_version: tuple, symbol: str) -> Decimal | None:
+    return service().stock(symbol).returns.get("1 year")
 
 
-def _no_figures(symbol: str) -> None:
-    st.info("No checked figures are stored for this company yet. An administrator can add its report "
-            "in the Report library.")
-    waiting = len(service().review_queue(symbol))
-    if waiting:
-        st.warning(f"{waiting} figures for this company are waiting for review.")
+@st.cache_data(show_spinner="Reading the figures", max_entries=30)
+def _history(_version: tuple, symbol: str) -> History:
+    return service().company_history(symbol)
+
+
+# ---------------------------------------------------------------- all companies
+
+
+def home() -> None:
+    st.title("All companies")
+    core = service()
+    version = core.version()
+    left, middle, right = st.columns([1, 1.3, 1.3], vertical_alignment="bottom")
+    months = left.segmented_control("Results", list(VIEWS), format_func=VIEWS.get, default=QUARTER, required=True)
+    year_ago = True
+    if months == QUARTER:
+        year_ago = middle.segmented_control("Compared with", [True, False], default=True, required=True,
+                                            format_func={True: "Same quarter last year", False: "Quarter before"}.get)
+    kind = right.selectbox("Type", ["All", "industrial", "bank", "nbfc", "insurer"],
+                           format_func=lambda k: "All types" if k == "All" else profile_name(k))
+    rows = sorted((r for r in _summaries(version, months, year_ago) if kind in ("All", r.company.profile)),
+                  key=lambda r: r.company.name.lower())
+    known = [r for r in rows if r.profit and r.profit.change]
+    count = Counter(r.profit.change.direction for r in known)
+    st.html(f'<p style="font-size:1.05rem;margin:.4rem 0 .2rem">Net profit of {len(known)} companies: '
+            f'<b style="color:{WORDS[UP]}">▲ {count[UP]} up</b>, '
+            f'<b style="color:{WORDS[DOWN]}">▼ {count[DOWN]} down</b>, '
+            f'<b style="color:{WORDS[FLAT]}">● {count[FLAT]} little changed</b></p>{KEY}')
+    table = pd.DataFrame([_line(core, version, r, months) for r in rows])
+    changes = ["Sales change", "Profit change", "Share price, 1 year"]
+    styled = table.style.format({c: _change_text for c in changes} | {c: _amount for c in ("Sales", "Net profit")},
+                                na_rep="–").map(_change_colour, subset=changes).map(_sign_colour, subset=[SIGN])
+    picked = st.dataframe(
+        styled, hide_index=True, width="stretch", height=min(640, 36 * (len(table) + 1) + 3), on_select="rerun",
+        selection_mode="single-cell", placeholder="–", key=f"companies-{months}-{year_ago}-{kind}",
+        column_config={c: st.column_config.NumberColumn(alignment="right") for c in ("Sales", "Net profit", *changes)}
+        | {SIGN: st.column_config.TextColumn("", width=36, pinned=True, help="Net profit: up, down or little changed"),
+           "Company": st.column_config.TextColumn(width=235, pinned=True)})
+    # A click on a heading also marks the first cell of the table, so the first column opens nothing.
+    if picked.selection.cells and picked.selection.cells[0][1] != SIGN:
+        st.session_state["view"] = months
+        st.switch_page(COMPANY, query_params={"company": rows[picked.selection.cells[0][0]].company.symbol})
+    st.caption("Click a company to open it. Click a heading to sort. Sales and profit are in ₹ crore. "
+               "Sales means total income for a bank and premium for an insurer.")
+    _status()
+
+
+def _line(core, version, row, months: int) -> dict:
+    def value(item) -> float | None:
+        return float(item.now.value) if item else None
+
+    direction = row.profit.change.direction if row.profit and row.profit.change else None
+    return {SIGN: SIGNS.get(direction, ""), "Company": row.company.name,
+            "Period": tiny(row.now, months) if row.now else "No results yet",
+            "Sales": value(row.sales), "Sales change": _change_number(row.sales),
+            "Net profit": value(row.profit), "Profit change": _change_number(row.profit),
+            "Share price, 1 year": _as_float(_year_change(version, row.company.symbol))}
+
+
+def _sign_colour(sign: str) -> str:
+    return next((f"color: {WORDS[d]}" for d, s in SIGNS.items() if s == sign), "")
+
+
+def _as_float(value: Decimal | None) -> float | None:
+    return None if value is None else float(value)
+
+
+def _change_number(item) -> float | None:
+    """A number, so that the column can be sorted. "Now a loss" and the like get places beyond the percentages."""
+    if item is None or item.change is None:
+        return None
+    if item.change.percent is None:
+        return next(place for place, text in WORDS_ONLY.items() if text == item.change.text)
+    return float(item.change.percent)
+
+
+def _direction(value: float) -> str:
+    if abs(round(value, 1)) <= NEUTRAL or WORDS_ONLY.get(value) == "Loss about the same":
+        return FLAT
+    return UP if value > 0 else DOWN
+
+
+def _change_text(value: float) -> str:
+    return f"{SIGNS[_direction(value)]} {WORDS_ONLY[value] if value in WORDS_ONLY else f'{value:+,.1f}%'}"
+
+
+def _amount(value: float) -> str:
+    return shown(Decimal(str(value)), "crore")
+
+
+def _change_colour(value: float) -> str:
+    return "" if pd.isna(value) else f"color: {WORDS[_direction(value)]}; font-weight: 600"
+
+
+@st.fragment(run_every=20)
+def _status() -> None:
+    """What the app is fetching by itself."""
+    if text := updater().text:
+        st.caption(text)
+
+
+# ---------------------------------------------------------------- one company
 
 
 def company() -> None:
-    chosen = pick_company()
+    chosen = pick_company("Search a company")
     st.title(chosen.name)
-    st.caption(f"{chosen.symbol} · {profile_name(chosen.profile)}")
-    _figures(chosen)
+    history = _history(service().version(), chosen.symbol)
+    if any(history.scopes(m) for m in VIEWS):
+        _results(history)
+    else:
+        st.info(_why_nothing(chosen))
     _stock(chosen)
     _sentiment(chosen)
+    st.caption("Everything here describes the past, from company filings, BSE prices and news headlines. "
+               "It is not a prediction, and not advice to buy or sell.")
+    _status()
 
 
-def _figures(chosen) -> None:
-    options = service().options(chosen.symbol)
-    if not options["scopes"]:
-        _no_figures(chosen.symbol)
-        return
-    scope, months = _scope_and_length(options, chosen.symbol)
-    view = service().company_view(chosen.symbol, scope, months)
-    if not view.rows:
-        st.info(f"There are no {scope} figures for this period length.")
-        return
-    if any(p.fact.report.is_synthetic for v in view.rows.values() for p in v):
-        st.warning("Some figures below come from synthetic test data, not from a real report.")
-    # Leave a visible place for each year that is missing between two known years.
-    ends = view.periods
-    if months == 12 and all(e.month == 3 for e in ends):
-        ends = [date(y, 3, 31) for y in range(ends[0].year, ends[-1].year + 1)]
-    charts = [k for k in HEADLINE[chosen.profile] if k in view.rows]
-    for start in range(0, len(charts), 2):
-        for column, key in zip(st.columns(2), charts[start:start + 2], strict=False):
-            column.plotly_chart(trend_chart(view.rows[key], ends, metric_months(key, months)),
-                                config={"displayModeBar": False}, key=f"chart-{key}")
+def _why_nothing(chosen) -> str:
+    if chosen.symbol == "BSE":
+        return "BSE files its own results only on NSE's website, which this app cannot read yet."
+    return "No results of this company are stored yet. They appear here when the app finds them."
 
-    st.subheader("All figures")
-    st.caption("Money in ₹ crore. “No figure” means that none was found or checked. It does not mean zero.")
-    table = []
-    for key, points in view.rows.items():
-        by_end = {p.period_end: p for p in points}
-        table.append({"Item": metric_label(key), **{
-            period_label(e, months): (format_value(by_end[e].fact.value, by_end[e].fact.unit)
-                                      + (" †" if by_end[e].others else "")) if e in by_end else "No figure"
-            for e in reversed(ends)}})
-    for key, values in view.calculated.items():
-        table.append({"Item": metric_label(key), **{
-            period_label(e, months): values[e].text if e in values else "No figure" for e in reversed(ends)}})
-    st.dataframe(table, hide_index=True, width="stretch", height=min(640, 38 * (len(table) + 1)))
 
-    differing = [(k, p) for k, v in view.rows.items() for p in v if p.others]
-    if differing:
-        with st.expander(f"† {len(differing)} figures differ between reports"):
-            for key, p in differing:
-                others = "; ".join(f"{format_value(o.value, o.unit)} in {o.report.title}" for o in p.others)
-                st.markdown(f"**{metric_label(key)}, {p.label}:** {format_value(p.fact.value, p.fact.unit)} in "
-                            f"{p.fact.report.title}; {others}.")
-            st.caption("A later report may restate or regroup an earlier year. The table shows the figure "
-                       "from the report written for that year.")
+def _results(history: History) -> None:
+    first, second, third, fourth = st.columns([1, 1.35, 1.35, 1], vertical_alignment="bottom")
+    symbol = history.company.symbol
+    views = [m for m in VIEWS if history.scopes(m)]
+    start = st.session_state.get("view", QUARTER)
+    months = first.segmented_control("Results", views, format_func=VIEWS.get, required=True,
+                                     default=start if start in views else views[0], key=f"view-{symbol}")
+    st.session_state["view"] = months
+    scopes = history.scopes(months)
+    names = {"consolidated": "Whole group", "standalone": "Parent only"}
+    scope = scopes[0]
+    if len(scopes) > 1:
+        scope = fourth.selectbox("Covers", scopes, format_func=names.get, key=f"scope-{symbol}-{months}")
+    periods = history.periods(scope, months)
+    now = second.selectbox("Quarter" if months == QUARTER else "Financial year", periods,
+                           format_func=lambda d: short_label(d, months), key=f"now-{symbol}-{months}-{scope}")
+    choices = history.earlier(scope, months, now)
+    if not choices:
+        third.selectbox("Compared with", ["No earlier figures"], disabled=True, key=f"none-{symbol}-{months}")
+        before = shift(now, -12)
+    else:
+        before = third.selectbox("Compared with", choices, format_func=lambda d: short_label(d, months),
+                                 key=f"before-{symbol}-{months}-{scope}-{now}")
+    view = history.picture(scope, months, now, before)
+    now_label, before_label = tiny(now, months), tiny(before, months)
+    profile = history.company.profile
+    st.html(f'<p style="font-size:1.08rem;margin:.3rem 0 .1rem">{_sentence(view, before_label)}</p>{KEY}')
+    chosen = [item for key in CARDS[profile] if (item := view.item(key))]
+    st.html(cards(chosen, now_label, before_label))
+    _charts(history, view)
+    st.subheader(f"{now_label} against {before_label}")
+    st.html(figures_table(view.items, now_label, before_label, {SALES[profile], PROFIT[profile]}))
+    notes = []
+    if any(f and f.worked_out.startswith("Worked out") for i in view.items for f in (i.now, i.before)):
+        notes.append("* One of the two is worked out from the half-year or full-year total, because the filing does "
+                     "not print that quarter by itself.")
+    if any(i.key in COSTS for i in view.items):
+        notes.append("For costs, tax and bad loans, green only means a higher number. It is not good news.")
+    st.caption("  \n".join(notes))
 
-    st.subheader("Check a figure")
-    left, right = st.columns(2)
-    key = left.selectbox("Item", list(view.rows), format_func=metric_label)
-    points = view.rows[key]
-    point = right.selectbox("Period", points[::-1], format_func=lambda p: p.label)
-    st.write(BY_KEY[key].description)
-    change = service().growth_of(points).get(point.period_end)
-    if change:
-        st.markdown(f"Change from one year earlier: **{change.text}**. "
-                    + (change.reason_unavailable or f"Formula: {change.formula}"))
-    fact = point.fact
-    st.markdown(f"Reported as “{esc(fact.raw_text)}” in {fact.report.title}, PDF page {fact.page_index}. "
-                f"Status: {STATUS[fact.review_status]}.")
-    if st.button("Show the source page", type="primary"):
-        show_evidence("fact", fact.id)
+
+def _sentence(view: Picture, before_label: str) -> str:
+    """"Revenue went up 8.2% and net profit went down 3.1% against Q2 FY26." """
+    parts = []
+    for key in (SALES[view.company.profile], PROFIT[view.company.profile]):
+        item = view.item(key)
+        if not item or not item.change:
+            continue
+        moved = item.change
+        said = {UP: "went up", DOWN: "went down", FLAT: "hardly changed"}[moved.direction]
+        if moved.percent is None:
+            detail = f": {moved.text.lower()}"
+        else:
+            detail = f" ({abs(moved.percent):.1f}%)" if moved.direction == FLAT else f" {abs(moved.percent):,.1f}%"
+        parts.append(f'{item.name} <b style="color:{WORDS[moved.direction]}">{html.escape(said + detail)}</b>')
+    if not parts:
+        return "There is no earlier period to compare with."
+    return " and ".join([parts[0], *(p[0].lower() + p[1:] for p in parts[1:])]) + f" against {before_label}."
+
+
+def _charts(history: History, view: Picture) -> None:
+    profile = history.company.profile
+    draw = _by_year if view.months == YEAR else _by_quarter if view.before == shift(view.now, -12) else _in_order
+    for column, key in zip(st.columns(2), (SALES[profile], PROFIT[profile]), strict=True):
+        figure = draw(history, view, key)
+        if figure:
+            column.plotly_chart(figure, config=PLAIN, key=f"chart-{key}")
+
+
+def _by_quarter(history: History, view: Picture, key: str):
+    """The last four quarters, each beside the same quarter of the year before."""
+    groups = []
+    for back in (-9, -6, -3, 0):
+        end = shift(view.now, back)
+        pair = history.picture(view.scope, QUARTER, end, shift(end, -12)).item(key)
+        if pair and (pair.before or not back):
+            groups.append((tiny(end, QUARTER), pair.before, pair.now, pair.change))
+    if not groups:
+        return None
+    return year_on_year_chart(f"{name_of(key)}, quarter by quarter", groups)
+
+
+def _in_order(history: History, view: Picture, key: str):
+    """The latest quarters one after another."""
+    return _sequence(history, view, key, QUARTER, 3, f"{name_of(key)}, quarter after quarter")
+
+
+def _by_year(history: History, view: Picture, key: str):
+    return _sequence(history, view, key, YEAR, 12, f"{name_of(key)} by year")
+
+
+def _sequence(history: History, view: Picture, key: str, months: int, step: int, title: str):
+    row = history.table(view.scope, months).get(key, {})
+    points = []
+    for end in sorted(d for d in row if d <= view.now)[-6:]:
+        pair = history.picture(view.scope, months, end, shift(end, -step)).item(key)
+        points.append((end, row[end], pair.change if pair else None))
+    return sequence_chart(title, points, months) if points else None
+
+
+# ---------------------------------------------------------------- share price
 
 
 def _stock(chosen) -> None:
     core = service()
     st.divider()
     st.header("Stock analysis")
-    st.caption("What past prices and published figures show. This is not a prediction, and not advice to buy or sell.")
     stock = core.stock(chosen.symbol)
-    if stock.last is None:
-        if chosen.symbol == "BSE":
-            st.info("BSE does not list its own shares, so its price files have no BSE share price.")
-        else:
-            st.info("No share prices are stored yet. To download BSE's daily price files, run this in the "
-                    "terminal: python -m arthanetra prices")
-    else:
-        _prices(core, chosen, stock)
-    period, ratios = core.key_ratios(chosen.symbol)
-    if ratios:
-        st.subheader("Key ratios")
-        st.caption(f"Calculated from {period}.")
-        st.dataframe([{"Ratio": c.name, "Value": c.text if c.result is not None else "Not available",
-                       "How it is worked out": c.reason_unavailable or c.formula} for c in ratios],
-                     hide_index=True, width="stretch")
-
-
-def _prices(core, chosen, stock) -> None:
+    if stock.last is None or len(stock.bars) < 20 and service().missing_price_days():
+        st.info("BSE does not list its own shares, so its price files have no BSE share price."
+                if chosen.symbol == "BSE" else "Share prices are being fetched. They appear here in a few minutes.")
+        return
     last = stock.last
-    signed = lambda v: "No data" if v is None else f"{v:+.1f}%"  # noqa: E731
-    age = (date.today() - last.day).days
-    if age > 7:
-        st.warning(f"The latest stored price is {age} days old. Run: python -m arthanetra prices")
-    st.plotly_chart(price_chart(stock.bars), config={"displayModeBar": False}, key="price-chart")
-    for note in stock.notes:
-        st.info(note)
-    for column, (name, value) in zip(st.columns(len(stock.returns)), stock.returns.items(), strict=True):
-        column.metric(f"Change over {name}", signed(value))
-    span = "52-week" if stock.full_year else f"Since {stock.bars[0].day:%d %b %Y},"
+    moves = "".join(f'<div><div class="key">{name}</div>{percent_change_chip(value)}</div>'
+                    for name, value in stock.returns.items())
     earnings = core.price_to_earnings(chosen.symbol, stock)
-    rupees = lambda v: format_value(v.quantize(Decimal("0.01")), "per_share").removesuffix(" per share")  # noqa: E731
-    table = [
-        ("Last closing price", rupees(last.close), f"{last.day:%d %b %Y}"),
-        (f"{span} high", rupees(stock.high.high), f"{stock.high.day:%d %b %Y}"),
-        (f"{span} low", rupees(stock.low.low), f"{stock.low.day:%d %b %Y}"),
-        ("Yearly volatility", signed(stock.volatility).lstrip("+"),
-         "How much daily prices moved up and down, scaled to one year"),
-        ("Deepest fall", signed(stock.deepest_fall), f"From {stock.fall_from:%d %b %Y} to {stock.fall_to:%d %b %Y}"),
-        ("Average daily volume on BSE", f"{indian_group(Decimal(stock.average_volume))} shares",
-         "Last three months. NSE volume is not included"),
-    ]
-    if earnings:
-        table.append(("Price to earnings", earnings.text, earnings.reason_unavailable or earnings.formula))
-    st.dataframe([{"Measure": a, "Value": b, "Details": c} for a, b, c in table], hide_index=True, width="stretch")
-    st.caption("Source: BSE daily price files. Dividends are not included in the changes.")
+    span = "Lowest and highest " + ("in a year" if stock.full_year else f"since {stock.bars[0].day:%d %b %Y}")
+    facts = [f"{span}: ₹{shown(stock.low.low, 'per_share')} to ₹{shown(stock.high.high, 'per_share')}"]
+    if earnings and earnings.result is not None:
+        facts.append(f"Price is {earnings.result:.1f} times the last full year's earnings per share")
+    st.html(f'<div style="display:flex;flex-wrap:wrap;gap:1.6rem;align-items:flex-end">'
+            f'<div><div class="key">Closing price, {last.day:%d %b %Y}</div>'
+            f'<div style="font-size:1.6rem;font-weight:650">₹{shown(last.close, "per_share")}</div></div>{moves}</div>'
+            f'<div class="key" style="margin-top:.5rem">{html.escape(". ".join(facts))}.</div>')
+    st.plotly_chart(price_chart(stock.bars), config=PLAIN, key="price-chart")
+    for note in stock.notes:
+        st.caption(note)
 
 
-def _tone_row(counts: dict[str, int]) -> None:
-    key = "tone-" + "-".join(str(v) for v in counts.values())
-    st.plotly_chart(tone_chart(counts), config={"displayModeBar": False}, key=key)
+# ---------------------------------------------------------------- sentiment
 
 
 def _sentiment(chosen) -> None:
     core = service()
     st.divider()
     st.header("Sentiment analysis")
-    st.caption("Whether the wording is positive, neutral or negative. A computer judges each sentence and gets about "
-               "one in five wrong. Good wording does not mean a good investment.")
-    st.subheader("Recent news")
-    if is_admin() and st.button("Get recent headlines"):
-        with st.spinner("Asking the GDELT news index"):
-            if attempt(lambda: core.update_news(chosen.symbol)):
-                st.rerun()
-    news = core.news_tone(chosen.symbol)
-    if news.items:
-        _tone_row(news.counts)
-        st.dataframe([{"Date": h.published_at.date(), "Tone": TONES[label], "Headline": h.title, "Site": h.site,
-                       "Link": h.url} for h, label in news.items], hide_index=True, width="stretch",
-                     height=min(420, 38 * (len(news.items) + 1)),
-                     column_config={"Link": st.column_config.LinkColumn(display_text="Open")})
-        st.caption("Only headlines that name the company are kept. Source: GDELT.")
-    else:
-        st.info("No headlines are stored for this company. An administrator can get them with the button in this "
-                "section. Only the company name is sent to GDELT, a public news index.")
-    st.subheader("Annual report")
-    with st.spinner("Reading the tone of the report"):
+    left, right = st.columns(2, gap="large")
+    with left:
+        st.subheader("News, last 30 days")
+        coming = updater().want_news(chosen.symbol)
+        st.fragment(_news, run_every=4 if coming else None)(chosen.symbol, coming)
+    with right:
+        st.subheader("Annual report")
         try:
             tone = core.report_tone(chosen.symbol)
         except ArthanetraError as error:
-            st.error(str(error))
-            return
-    if tone is None or not tone.total:
-        st.info("No annual report with business commentary is stored for this company yet.")
+            st.caption(str(error))
+            tone = None
+        if tone is None or not tone.total:
+            st.caption("No annual report with comments about the business is stored for this company.")
+        else:
+            st.html(tone_bar(tone.counts))
+            st.caption(f"{tone.total} sentences about the business, {tiny(tone.report.period_end, YEAR)}. "
+                       "Companies write their own reports, so they usually sound positive.")
+            with st.expander("Read the strongest sentences"):
+                for sign, items in (("▲", tone.positive), ("▼", tone.negative)):
+                    for item in items:
+                        place = f"page {item.page_index}"
+                        if tone.report.source_url:
+                            place = f"[{place}]({tone.report.source_url}#page={item.page_index})"
+                        st.markdown(f"{sign} {esc(item.text)} ({place})")
+    st.caption("A computer judges the wording of each sentence, and about one in five is wrong.")
+
+
+def _news(symbol: str, was_coming: bool) -> None:
+    core, coming = service(), updater().want_news(symbol)
+    if was_coming and not coming:
+        st.rerun()
+    news = core.news_tone(symbol)
+    if not news.items:
+        st.caption("Looking for recent headlines." if coming else updater().news_problem(symbol)
+                   or "No headline of the last 30 days names this company.")
         return
-    st.write(f"{tone.total} sentences about the business in {tone.report.title}.")
-    _tone_row(tone.counts)
-    for title, items in (("Most positive sentences", tone.positive), ("Most negative sentences", tone.negative)):
-        if items:
-            st.markdown(f"**{title}**")
-        for item in items:
-            left, right = st.columns([5, 1])
-            left.markdown(f"“{esc(item.text)}”  \nPDF page {item.page_index}")
-            if right.button("Show page", key=f"tone-{item.passage_id}-{item.label}-{hash(item.text)}"):
-                show_evidence("passage", item.passage_id)
-    st.caption(f"Companies write their own reports, so they usually sound positive. Method: {tone.model}.")
+    if len(news.items) >= 5:  # a percentage of one or two headlines would mislead
+        st.html(tone_bar(news.counts))
+    look = {"positive": ("▲", WORDS[UP]), "neutral": ("●", WORDS[FLAT]), "negative": ("▼", WORDS[DOWN])}
+    lines = [f'<li style="margin:.35rem 0;list-style:none"><b style="color:{look[label][1]}">{look[label][0]}</b> '
+             f'<a href="{html.escape(h.url, quote=True)}" target="_blank" rel="noopener nofollow" '
+             f'style="color:inherit">{html.escape(h.title)}</a> '
+             f'<span class="key">{html.escape(h.site)}, {h.published_at:%d %b}</span></li>'
+             for h, label in news.items]
+    st.html(f'<ul style="padding:0;margin:.5rem 0 0">{"".join(lines[:5])}</ul>')
+    if len(lines) > 5:
+        with st.expander(f"{len(lines) - 5} more headlines"):
+            st.html(f'<ul style="padding:0;margin:0">{"".join(lines[5:])}</ul>')
 
 
-def library() -> None:
-    st.title("Report library")
-    if message := st.session_state.pop("flash", None):
-        (st.warning if "✕" in message or "! " in message else st.success)(message)
-    if is_admin():
-        listing, adding, reviewing = st.tabs(["Reports", "Add a report", "Review figures"])
-        with adding:
-            _add_report()
-        with reviewing:
-            _review()
-    else:
-        listing = st.container()
-        st.caption("Sign in as administrator, in the sidebar, to add, review or remove reports.")
-    with listing:
-        _reports()
-
-
-def _reports() -> None:
-    core = service()
-    every = core.reports()
-    if not every:
-        st.info("The library is empty. Sign in as administrator in the sidebar, then add a report.")
-        return
-    a, b, c = st.columns(3)
-    symbols = sorted({r.company.symbol for r in every})
-    symbol = a.selectbox("Company", ["All", *symbols], key="lib-company")
-    kind = b.selectbox("Type", ["All", *FILING_TYPES], format_func=lambda k: FILING_TYPES.get(k, k))
-    status = c.selectbox("Status", ["All", "ready", "needs_review", "quarantined"],
-                         format_func=lambda s: STATUS.get(s, s))
-    found = [r for r in every if symbol in ("All", r.company.symbol) and kind in ("All", r.filing_type)
-             and status in ("All", r.status)]
-    if not found:
-        st.info("No report matches these filters.")
-        return
-    st.dataframe([{"No.": r.id, "Report": r.title + (" (synthetic)" if r.is_synthetic else "")
-                   + (" (replaced)" if r.superseded else ""), "Status": STATUS[r.status], "Pages": r.page_count,
-                   "Period end": r.period_end, "Imported": r.imported_at.date()} for r in found],
-                 hide_index=True, width="stretch")
-    report = st.selectbox("Inspect a report", found, format_func=lambda r: f"{r.id}. {r.title}")
-    if report.status_note:
-        st.warning(report.status_note)
-    left, right = st.columns([1, 1])
-    with left:
-        facts = core.report_facts(report.id)
-        st.table({
-            "Reporting standard": report.reporting_standard,
-            "Published": report.published_on.strftime("%d %b %Y") if report.published_on else "Not known",
-            "Source file": report.source_file or "Downloaded",
-            "Figures read": str(len(facts)),
-            "Pages read by OCR": str(report.ocr_pages),
-            "Checksum (SHA-256)": report.checksum[:16] + "…",
-        })
-        if report.source_url:
-            st.link_button("Open the original document", report.source_url)
-        if is_admin():
-            _manage(report)
-    with right:
-        first = facts[0].page_index if facts else 1
-        page = st.number_input("PDF page", 1, report.page_count, first, key=f"page-{report.id}")
-        with st.spinner("Drawing the page"):
-            boxes = [(f.x0, f.y0, f.x1, f.y1) for f in facts if f.page_index == page]
-            st.image(core.page_image(report.id, page, boxes, dpi=90), width="stretch",
-                     caption="Highlighted cells are the figures that were read from this page.")
-
-
-def _manage(report) -> None:
-    core = service()
-    if report.status == "quarantined":
-        with st.form(f"release-{report.id}"):
-            st.markdown("**Release from quarantine**")
-            reason = st.text_input("Reason")
-            corrected = st.checkbox("This replaces an earlier edition for the same period")
-            if st.form_submit_button("Release") and attempt(
-                    lambda: core.release_report(report.id, reason, corrected), "The report was released."):
-                st.rerun()
-    with st.expander("Delete this report"):
-        st.write("This removes the PDF, its figures, passages, search vectors and saved answers. "
-                 "It cannot be undone.")
-        sure = st.checkbox("I want to delete it", key=f"sure-{report.id}")
-        if st.button("Delete report", disabled=not sure, key=f"delete-{report.id}") and attempt(
-                lambda: core.delete_report(report.id), f"{report.title} was deleted."):
-            st.session_state["chat"] = []
-            st.rerun()
-
-
-def _add_report() -> None:
-    core = service()
-    companies = core.companies()
-    with st.form("upload", clear_on_submit=False):
-        chosen = st.selectbox("Company", companies, filter_mode="contains",
-                              format_func=lambda c: f"{c.name} ({c.symbol})",
-                              index=next(i for i, c in enumerate(companies) if c.symbol == "INFY"))
-        left, right = st.columns(2)
-        kind = left.selectbox("Type", list(FILING_TYPES), format_func=FILING_TYPES.get)
-        years = [None, *range(date.today().year + 1, 2009, -1)]
-        year = right.selectbox("Fiscal year", years,
-                               format_func=lambda y: "Read it from the document" if y is None else fy_label(y))
-        file = st.file_uploader("PDF from this computer", type="pdf")
-        url = st.text_input("Or a link to the PDF on an approved site",
-                            help="Approved: " + ", ".join(sorted(core.settings.host_allowlist)))
-        corrected = st.checkbox("This replaces an earlier edition for the same period")
-        submitted = st.form_submit_button("Add report", type="primary")
-    if submitted:
-        if bool(file) == bool(url.strip()):
-            st.error("Choose a PDF or paste a link, but not both.")
-            return
-        request = ImportRequest(chosen.symbol, kind, year, file_name=file.name if file else None,
-                                corrected_edition=corrected)
-        with st.spinner("Reading the report. A 400-page report takes about half a minute."):
-            def run():
-                report = (core.import_bytes(file.getvalue(), request) if file
-                          else core.import_url(url.strip(), request))
-                st.session_state["flash"] = f"{report.title}: {STATUS[report.status]}. {report.status_note}"
-            if attempt(run):
-                st.rerun()
-    st.caption("PDFs stay on this computer. Nothing is sent to another service.")
-    items = core.batch_status()
-    if items:
-        st.subheader("Last batch import")
-        st.dataframe([{"Company": i.symbol, "Result": i.status.replace("_", " "), "Detail": i.detail,
-                       "Source": i.source_url} for i in items], hide_index=True, width="stretch")
-
-
-def _review() -> None:
-    core = service()
-    queue = core.review_queue()
-    if not queue:
-        st.success("No figures are waiting for review.")
-        return
-    st.write(f"{len(queue)} figures are waiting. They are not used in answers or charts until you decide.")
-    fact = st.selectbox("Figure", queue, format_func=lambda f: (
-        f"{f.report.company.symbol}, {metric_label(f.metric_key)}, "
-        f"{period_label(f.period_end, max(f.months, 0)) if f.period_end else 'period unknown'}, {f.scope}: "
-        f"{f.raw_text}"))
-    st.warning(fact.review_note)
-    left, right = st.columns([1, 1])
-    with right:
-        st.image(core.evidence_image("fact", fact.id), width="stretch",
-                 caption=f"PDF page {fact.page_index}. Read by: {METHODS[fact.method]}.")
-    with left, st.form(f"review-{fact.id}"):
-        action = st.radio("Decision", ["approve", "correct", "reject"], format_func={
-            "approve": "The figure is right", "correct": "Correct it", "reject": "Do not use it"}.get)
-        st.caption("The next four fields are used only when you correct the figure.")
-        value = st.text_input("Number as printed", value="" if fact.raw_value is None else f"{fact.raw_value:f}")
-        units = ["crore", "lakh", "million", "thousand", "rupee"]
-        unit = st.selectbox("Unit", units, index=units.index(fact.original_unit)
-                            if fact.original_unit in units else 0, disabled=fact.unit in ("per_share", "percent"))
-        scopes = ["consolidated", "standalone"]
-        scope = st.selectbox("Scope", scopes, index=scopes.index(fact.scope) if fact.scope in scopes else 0)
-        end = st.date_input("Period end", value=fact.period_end or fact.report.period_end)
-        reason = st.text_input("Reason (kept in the history)")
-        if st.form_submit_button("Save decision", type="primary"):
-            def run():
-                extra = {}
-                if action == "correct":
-                    try:
-                        printed = Decimal(value.replace(",", "")) if value.strip() else None
-                    except InvalidOperation:
-                        from arthanetra.errors import InvalidDocument
-                        raise InvalidDocument("The number is not valid.") from None
-                    extra = {"printed_value": printed, "unit": unit, "scope": scope, "period_end": end}
-                core.review(fact.id, action, reason, **extra)
-            if attempt(run, "The decision was saved."):
-                st.rerun()
-    history = core.history(fact.id)
-    if history:
-        st.dataframe([{"When": h.changed_at, "Action": h.action, "From": str(h.old_value),
-                       "To": str(h.new_value), "Reason": h.reason} for h in history], hide_index=True)
-
+# ---------------------------------------------------------------- questions
 
 EXAMPLES = {
-    "bank": ["What was the net profit?", "How did deposits change?", "What does the report say about credit risk?"],
-    "other": ["What was the revenue from operations?", "How did revenue change year on year?",
-              "What does the report say about cybersecurity risk?"],
+    "bank": ["What was the net profit?", "How did net profit change in the latest quarter?",
+             "What does the report say about digital banking?"],
+    "insurer": ["What was the gross premium?", "How did gross premium change in the latest quarter?",
+                "What does the report say about customers?"],
+    "other": ["What was the revenue from operations?", "How did net profit change in the latest quarter?",
+              "What does the report say about demand?"],
 }
 
 
 def ask() -> None:
-    st.title("Ask ARTHANETRA")
+    st.title("Ask about a company")
     chosen = pick_company()
     core = service()
-    options = core.options(chosen.symbol)
-    left, right = st.columns(2)
-    scope = left.selectbox("Scope", [None, "consolidated", "standalone"], key="ask-scope",
-                           format_func=lambda s: s.capitalize() if s else "Ask me if it matters")
-    years = sorted({r.fiscal_year for r in core.reports(chosen.symbol) if r.fiscal_year}
-                   | set(options["years"]), reverse=True)
-    year = right.selectbox("Fiscal year", [None, *years], key="ask-year",
-                           format_func=lambda y: fy_label(y) if y else "Ask me if it matters")
     chat = st.session_state.setdefault("chat", [])
-    st.caption("Try one of these:")
     asked = None
-    examples = EXAMPLES["bank" if chosen.profile == "bank" else "other"]
+    examples = EXAMPLES.get(chosen.profile, EXAMPLES["other"])
     for column, example in zip(st.columns(len(examples)), examples, strict=True):
         if column.button(example, width="stretch"):
             asked = example
-    with st.form("question", clear_on_submit=True):
-        typed = st.text_input("Your question", max_chars=500,
-                              placeholder="How did consolidated revenue change in FY2024-25?")
-        if st.form_submit_button("Ask", type="primary"):
+    with st.form("question", clear_on_submit=True, border=False):
+        left, right = st.columns([5, 1], vertical_alignment="bottom")
+        typed = left.text_input("Your question", max_chars=500, placeholder="How did revenue change in FY2025-26?")
+        if right.form_submit_button("Ask", type="primary", width="stretch"):
             asked = typed
     if asked and asked.strip():
+        try:
+            if not core.has_text(chosen.symbol):
+                with st.spinner(f"Getting the annual report of {chosen.name}. This takes about a minute, once."):
+                    core.fetch_text(chosen.symbol)
+        except ArthanetraError as error:
+            st.warning(f"The annual report could not be fetched, so only figures can be answered. {error}")
         with st.spinner("Checking the reports"):
             try:
-                result = core.ask(chosen.symbol, asked, Filters(scope, year))
-                chat.insert(0, (chosen.symbol, asked, result))
+                usual = Filters(core.main_scope(chosen.symbol, asked), latest=True)
+                chat.insert(0, (chosen.symbol, asked, core.ask(chosen.symbol, asked, usual)))
             except Exception as error:  # noqa: BLE001 (show a message instead of a stack trace)
                 st.error(f"The question could not be answered: {error}")
     mine = [(n, q, a) for n, (s, q, a) in enumerate(chat) if s == chosen.symbol]
     if not mine:
-        st.info(f"Answers use only the stored reports of {chosen.name}. Every answer links to its page.")
-        return
-    if st.button("Clear chat"):
-        st.session_state["chat"] = []
-        st.rerun()
+        st.caption(f"Answers come only from the annual reports of {chosen.name}, with a link to the page.")
     for number, question, result in mine:
         _show_answer(len(chat) - number, question, result)
 
@@ -486,86 +418,16 @@ def _show_answer(number: int, question: str, result) -> None:
         else:
             st.markdown(esc(result.text))
         if result.options:
-            st.write("Add one of these to your question, or set it above: " + ", ".join(result.options) + ".")
+            st.write("Add one of these to your question: " + ", ".join(result.options) + ".")
         for note in result.notes:
             st.caption(note)
-        if result.calculation:
-            with st.expander("Formula and inputs"):
-                st.markdown(esc(result.calculation.formula))
-                st.table(result.calculation.inputs)
         for i, citation in enumerate(result.citations, 1):
-            left, right = st.columns([4, 1])
-            left.markdown(f"[{i}] {esc(citation.place)}  \n:gray[{esc(citation.excerpt[:180])}]")
-            if right.button("Show page", key=f"cite-{number}-{i}"):
+            left, right = st.columns([5, 1], vertical_alignment="center")
+            left.markdown(f"[{i}] {esc(citation.place)}")
+            if right.button("Show page", key=f"cite-{number}-{i}", width="stretch"):
                 show_evidence(citation.kind, citation.id)
-        st.caption(f"Method: {result.method}")
 
 
-def compare() -> None:
-    st.title("Compare")
-    st.write("Put two to four companies side by side. Items with different definitions are not compared.")
-    core = service()
-    companies = {c.symbol: c for c in core.companies()}
-    stored = [r.symbol for r in core.coverage() if r.annual_years or r.quarterly_reports]
-    symbols = st.multiselect("Companies", list(companies), max_selections=4, placeholder="Choose 2 to 4",
-                             key="compare", filter_mode="contains",
-                             format_func=lambda s: companies[s].name + ("" if s in stored else " (no reports)"))
-    if len(symbols) < 2:
-        st.info("Choose at least two companies to start.")
-        return
-    available = [y for s in symbols for y in core.options(s)["years"]]
-    years = sorted(set(available), reverse=True)
-    if not years:
-        st.info("None of these companies has checked annual figures yet.")
-        return
-    left, right = st.columns(2)
-    shared = max(years, key=lambda y: (available.count(y), y))  # the year most of them have
-    year = left.selectbox("Fiscal year", years, index=years.index(shared), format_func=fy_label)
-    scope = right.radio("Scope", ["consolidated", "standalone"], format_func=str.capitalize, horizontal=True)
-    found, rows = core.compare(symbols, year, scope)
-    if not rows:
-        st.info(f"There are no {scope} figures for {fy_label(year)}.")
-        return
-    st.dataframe([{"Item": r.label, **{companies[c.symbol].name: c.shown for c in r.cells}} for r in rows],
-                 hide_index=True, width="stretch", height=min(640, 38 * (len(rows) + 1)))
-    reasons = {}
-    for row in rows:
-        for cell in row.cells:
-            if cell.reason:
-                reasons.setdefault(f"{companies[cell.symbol].name}: {cell.reason}", []).append(row.label)
-    if reasons:
-        with st.expander("Why some cells are empty or marked", expanded=len({c.profile for c in found}) > 1):
-            for reason, labels in reasons.items():
-                st.markdown(f"**{reason}**  \n{', '.join(labels)}")
-    st.caption("This shows what each company reported. It is not a ranking or a recommendation.")
-    cited = {f"{r.label}, {companies[c.symbol].name}": c.fact for r in rows for c in r.cells
-             if c.fact and c.value is not None}
-    if cited:
-        pick = st.selectbox("Check a figure", list(cited))
-        if st.button("Show the source page", type="primary"):
-            show_evidence("fact", cited[pick].id)
-
-
-def export() -> None:
-    st.title("Export")
-    chosen = pick_company()
-    options = service().options(chosen.symbol)
-    if not options["scopes"]:
-        _no_figures(chosen.symbol)
-        return
-    scope, months = _scope_and_length(options, f"export-{chosen.symbol}")
-    view = service().company_view(chosen.symbol, scope, months)
-    if not view.rows:
-        st.info(f"There are no {scope} figures for this period length.")
-        return
-    name = f"arthanetra-{chosen.symbol.replace('&', 'and')}-{scope}"
-    left, right = st.columns(2)
-    left.download_button("Download CSV", view_csv(view).encode("utf-8"), f"{name}.csv", "text/csv",
-                         type="primary", width="stretch")
-    page = view_html(view)
-    right.download_button("Download printable summary", page.encode("utf-8"), f"{name}.html", "text/html",
-                          width="stretch")
-    st.caption("Open the summary in a browser and press Ctrl+P to print it or save it as a PDF.")
-    st.write(LIMITATIONS)
-    st.subheader("Preview")
-    st.iframe(page, height=620)
+HOME = st.Page(home, title="All companies", icon=":material/list:", default=True)
+COMPANY = st.Page(company, title="Company", icon=":material/domain:", url_path="company")
+ASK = st.Page(ask, title="Ask", icon=":material/search:", url_path="ask")

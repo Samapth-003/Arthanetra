@@ -28,7 +28,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from .config import Settings
-from .db import Company, Fact, Headline, Passage, Report, Tone, now
+from .db import Company, Fact, Headline, Passage, Report, Tone, ToneSummary, now
 from .errors import BlockedSource, InvalidDocument, NotAvailable
 from .fetch import download
 
@@ -239,10 +239,7 @@ _RULES = re.compile(
 class ToneItem:
     text: str
     label: str
-    score: float
-    passage_id: int
     page_index: int
-    printed_page: str | None
 
 
 @dataclass
@@ -296,7 +293,11 @@ def report_sentences(session: Session, report_id: int, limit: int) -> list[tuple
 
 
 def tone_of_report(session: Session, report: Report, classifier: Classifier, limit: int) -> ReportTone:
-    """Classify once, then read the stored result."""
+    """Classify once, then read the stored summary."""
+    if known := session.get(ToneSummary, (report.id, classifier.name)):
+        examples = json.loads(known.examples)
+        return ReportTone(report, known.model, json.loads(known.counts), *(
+            [ToneItem(text, label, page) for text, page in examples[label]] for label in ("positive", "negative")))
     rows = select(Tone).where(Tone.report_id == report.id, Tone.model == classifier.name)
     if session.scalar(select(func.count()).select_from(rows.subquery())) == 0:
         chosen = report_sentences(session, report.id, limit)
@@ -317,11 +318,16 @@ def tone_of_report(session: Session, report: Report, classifier: Classifier, lim
         ranked = sorted((t for t in stored if t.label == label == word_label(t.sentence)),
                         key=lambda t: (not _RESULTS.search(t.sentence), -t.score, -len(t.sentence)))
         best = list({pages[t.passage_id].page_index: t for t in reversed(ranked)}.values())[::-1][:3]
-        return [ToneItem(t.sentence, t.label, t.score, t.passage_id, pages[t.passage_id].page_index,
-                         pages[t.passage_id].printed_page) for t in best]
+        return [ToneItem(t.sentence, t.label, pages[t.passage_id].page_index) for t in best]
 
-    return ReportTone(report, classifier.name, {k: counts[k] for k in LABELS}, examples("positive"),
+    tone = ReportTone(report, classifier.name, {k: counts[k] for k in LABELS}, examples("positive"),
                       examples("negative"))
+    if stored:
+        examples_json = json.dumps({"positive": [[i.text, i.page_index] for i in tone.positive],
+                                    "negative": [[i.text, i.page_index] for i in tone.negative]}, ensure_ascii=False)
+        session.add(ToneSummary(report_id=report.id, model=tone.model, counts=json.dumps(tone.counts),
+                                examples=examples_json))
+    return tone
 
 
 # ---------------------------------------------------------------- headlines
@@ -347,6 +353,12 @@ def _about(title: str, company: Company) -> bool:
     folded = f" {re.sub(r'[^a-z0-9&]+', ' ', title.lower())} "
     name = re.sub(r"[^a-z0-9&]+", " ", search_name(company.name).lower()).strip()
     return f" {name} " in folded or bool(re.search(rf"(?<![\w&-]){re.escape(company.symbol)}(?![\w&-])", title))
+
+
+# Trading tips are other people's advice, and crime stories say nothing about the business.
+_NOT_BUSINESS = re.compile(
+    r"\b(stocks?|shares?) to (buy|sell|watch|trade)|\b(target price|price target|stop[- ]loss|top (stock )?picks?"
+    r"|buy or sell|should you (buy|sell)|techie|road rage|murder|assault(ed)?|rape|suicide)\b", re.I)
 
 
 def fetch_headlines(session: Session, company: Company, settings: Settings, fetch=download) -> int:
@@ -375,7 +387,7 @@ def fetch_headlines(session: Session, company: Company, settings: Settings, fetc
         url = str(article.get("url", ""))
         key = re.sub(r"\W", "", title.lower())
         if not title or urlsplit(url).scheme not in ("http", "https") or key in seen or url in seen \
-                or not _about(title, company):
+                or not _about(title, company) or _NOT_BUSINESS.search(title):
             continue
         try:
             published = datetime.strptime(article["seendate"], "%Y%m%dT%H%M%SZ")

@@ -1,0 +1,3196 @@
+{
+ "ba7a247f982e7f6065d804322f70b042bcdc481d6ae83ec437c40782e290fb4d": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 21,
+   "neutral": 375,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Digital platforms are expected to remain a key growth driver, with an expanding subscriber base, strong engagement metrics and leadership in digital reach, positioning the network to capitalise on evolving media consumption habits.",
+     76
+    ],
+    [
+     "Public capital expenditure has been increased to ` 12.2 lakh crore in FY 2026-27, underscoring the government’s continued focus on infrastructure-led growth.",
+     167
+    ],
+    [
+     "Strong GDP growth momentum, rapid digitalisation and tech adoption, infrastructure expansion, manufacturing push under ‘Make in India’, and rising domestic consumption have emerged as the key enablers of India’s growth story.",
+     48
+    ]
+   ],
+   "negative": [
+    [
+     "Growth is expected to moderate to 4% in 2027 due to structural challenges, including weakness in the housing sector, slowing productivity growth, declining labour force, and moderating investment returns.",
+     166
+    ],
+    [
+     "Disclosure-related risks may increase borrowing costs if sustainability reporting does not meet investor expectations.",
+     86
+    ],
+    [
+     "It also threatens long-term business continuity through higher maintenance costs, supply-chain disruptions, and reduced asset viability in coastal areas.",
+     84
+    ]
+   ]
+  }
+ },
+ "739f23a1c692009859a1f4432b8d9eb800f1d98af232cc550c168b93471963eb": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 369,
+   "negative": 9
+  },
+  "examples": {
+   "positive": [
+    [
+     "APSEZ has built a strong and competitive marine services business through targeted acquisitions, continuous fleet expansion and entry into high-growth maritime markets.",
+     72
+    ],
+    [
+     "Further, our diversification across high-growth, government-priority infrastructure segments will enable demand stability and sustained volume growth across cyclicality.",
+     49
+    ],
+    [
+     "It balances east-west operations in India, targets high-growth Logistics and Marine opportunities, and picks investments with strong Return on Capital Employed (ROCE).",
+     210
+    ]
+   ],
+   "negative": [
+    [
+     "Capitals at Risk Risk Description Concentration in select geographies poses risks of adverse developments in the regional market, including regulatory changes, shifting Strategy at Risk weather patterns, low demand or supply chain constraints.",
+     50
+    ],
+    [
+     "Impact on Value Decline in capital efficiency and shareholders' returns due to higher debt and execution costs.",
+     51
+    ],
+    [
+     "World trade growth is expected to slow to 2.6% in 2026, primarily due to the realignment of international tariffs.",
+     206
+    ]
+   ]
+  }
+ },
+ "6b0522319ffeacfac24e47c75771b62ef6f80b9a0cdbf6ce63b890677c7b4da3": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 21,
+   "neutral": 344,
+   "negative": 15
+  },
+  "examples": {
+   "positive": [
+    [
+     "China is projected to grow by 4.4% in 2026, supported by domestic stimulus measures and easing trade pressures, while India is expected to remain among the fastest-growing major economies, driven by resilient domestic demand, infrastructure investments, and manufacturing expansion.",
+     168
+    ],
+    [
+     "Profit Before Tax decreased to ` 983.25 crore in FY 2025-26, as against ` 1,182.48 crore in the previous year.",
+     158
+    ],
+    [
+     "Over the past decade, India’s power sector has witnessed strong expansion driven by rising demand, infrastructure development, and strong policy support for both conventional and renewable energy sources.",
+     88
+    ]
+   ],
+   "negative": [
+    [
+     "Responsibility Impact Chief Commercial Price hikes in imported coal, domestic Controller supply gaps, or higher alternate fuel costs may disrupt production, compress margins, and weaken revenue and Risk Appetite competitiveness, ultimately affecting shareholder value.",
+     50
+    ],
+    [
+     "This marginal decline is primarily on account of lower merchant rates, lower tariff realisation and lower volumes partly offset by capacity expansion.",
+     172
+    ],
+    [
+     "These developments collectively contributed to a moderation in global growth expectations and reinforced concerns around economic resilience, energy security, and supply chain diversification.",
+     168
+    ]
+   ]
+  }
+ },
+ "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 23,
+   "neutral": 370,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "India continued to demonstrate strong macroeconomic resilience in FY26, with real GDP growth estimated at approximately 7.6%, maintaining its position among the fastest-growing major economies globally.",
+     39
+    ],
+    [
+     "This growth was driven by higher commission income across credit, insurance, mutual funds, IPOs and wealth management products.",
+     45
+    ],
+    [
+     "India’s asset and wealth management industry continues to demonstrate strong structural growth, supported by a resilient macroeconomic environment, rising financialisation of savings and increasing participation in capital markets.",
+     41
+    ]
+   ],
+   "negative": [
+    [
+     "This income declined by 16.9% Y‑o‑Y due to lower orders in cash delivery segment.",
+     44
+    ],
+    [
+     "Consequently, free cash flow for the year was negative, funded through higher net borrowings.",
+     57
+    ]
+   ]
+  }
+ },
+ "3a0accbe0987bdb0ec001f6660cb583fe3404862971945a6ae03b673587e286f": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 19,
+   "neutral": 150,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "Shareholders wealth has increased at a compounded average annual growth rate (“CAGR”) of 40% over the last 5 years as compared to 16% CAGR for the Nifty 50 index.",
+     15
+    ],
+    [
+     "Healthcare Delivery Market size (` Trillion) (` 6.9-7.1 ~10-11% (` 7.5-7.9 trillion) trillion) FY 26E FY27P Source: Crisil Intelligence Growth is expected to be supported by increasing demand for healthcare services, expansion in hospital capacity and higher realisation levels.",
+     103
+    ],
+    [
+     "The profit after tax for the year for the group increased by 33% to ` 20,027 million compared to ` 15,051 million in the previous year.",
+     64
+    ]
+   ],
+   "negative": [
+    [
+     "However, global trade disruptions, commodity price volatility, geopolitical developments and fluctuations in capital flows may continue to influence the near-term economic outlook.",
+     101
+    ]
+   ]
+  }
+ },
+ "eacf5fb175f55d95a4aae9e88f6d15ab36e9f089b349c051c79446e0d453f2d7": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 54,
+   "neutral": 188,
+   "negative": 11
+  },
+  "examples": {
+   "positive": [
+    [
+     "Domestic spare parts revenue (including service products) grew by 8% to ` 3,782 crores from ` 3,500 crores in previous year, which is again a new all-time high.",
+     64
+    ],
+    [
+     "In Power Solutions Business, your Company has registered 10% growth, achieving all time high sales of 36,351 engines, driven primarily by improved performance in industrial and agricultural segments.",
+     25
+    ],
+    [
+     "Power Solutions Business FY26 witnessed steady growth for the industrial and power solutions engine market, supported by strong infrastructure execution, rising construction and industrial activity, resilient agricultural demand and increasing requirements for reliable backup power across commercial, manufacturing and datacentre applications.",
+     60
+    ]
+   ],
+   "negative": [
+    [
+     "Quarterly Performance Snapshot — Indian CV Industry, FY26 Global growth is projected to recover modestly to 3.2% in CY2027, with inflation expected to resume its decline, offering gradual relief on input and energy costs.",
+     58
+    ],
+    [
+     "Growth and losses due to unexpected Profitability contingencies and sudden external shocks could have severe repercussions, threatening the business’s sustainability.",
+     78
+    ],
+    [
+     "The IMF projects global real GDP growth at 3.1% in CY2026, slowing from 3.4% in CY2025 and remaining well below the pre-pandemic average of 3.7%, with slowdown and inflationary pressures particularly pronounced in emerging market and developing economies.",
+     57
+    ]
+   ]
+  }
+ },
+ "b7977d2419ed2e211d0ad53270165cc4205cafff7982b6b74fed6502fa25aacb": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 25,
+   "neutral": 364,
+   "negative": 11
+  },
+  "examples": {
+   "positive": [
+    [
+     "Driven by robust demand from factory expansions and government projects, this segment has evolved into a sustained growth engine.",
+     15
+    ],
+    [
+     "At a consolidated level, a steady improvement was delivered, with growth visible across all key financial parameters.",
+     19
+    ],
+    [
+     "High-frequency indicators were mixed towards the end of the year, with moderation in PMIs and power demand, even as broader domestic activity remained supported by consumption, investment and credit conditions.",
+     24
+    ]
+   ],
+   "negative": [
+    [
+     "Revenue and profitability remained under pressure due to uncertain market conditions.",
+     31
+    ],
+    [
+     "While elevated tariffs, volatile capital flows and recurring geopolitical friction created significant uncertainty, global growth ultimately proved more resilient than initially feared, supported in part by technologyled investment.",
+     17
+    ],
+    [
+     "Free medicines and local treatment helped lower out-of-pocket costs and prevent loss of daily wages due to illness.",
+     128
+    ]
+   ]
+  }
+ },
+ "8baf4e558fa7c39a7e9547c96f052513370a130e3327771e5ad2797f8e4f6895": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 28,
+   "neutral": 365,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "Within this group, India stands out, with growth projected at around 6.5% in 2026, supported by strong domestic demand and robust services exports, making it the fastest-growing major economy.",
+     118
+    ],
+    [
+     "The year was marked by robust growth in deposits and advances, supported by higher earnings and continued scale-up of the distribution network.",
+     126
+    ],
+    [
+     "The Bancassurance business delivered strong growth in FY 2025-26, supported by improved product mix, ticket sizes, and focused execution.",
+     142
+    ]
+   ],
+   "negative": [
+    [
+     "While merchandise trade balance faced headwinds from the US tariff, higher crude oil prices, weak global demand and supply disruptions, services exports, especially in IT and business services, and remittances continued to provide strong support to the external current account.",
+     119
+    ],
+    [
+     "In a severe scenario with significant disruption to global energy supplies or trade routes, growth could even drop to 2%, approaching recessionary conditions.",
+     118
+    ],
+    [
+     "Excessively conservative underwriting can result in missed opportunities and lower growth, while overly complex processes can increase operating costs and reduce efficiency.",
+     65
+    ]
+   ]
+  }
+ },
+ "979af812b14b5e65debef4cc97ab1e02d9e38e9b46e68cfb6e2a1364d02e3a9d": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 41,
+   "neutral": 355,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "This strategy has translated into strong momentum across key acquisition metrics, with premium NTB acquisitions growing 25% y–o–y and continued traction in our salary franchise, reflected in 38% y–o–y growth in premium salary uploads during the year.",
+     135
+    ],
+    [
+     "The Indian banking sector continues to demonstrate strong, broad-based momentum, with credit growth of scheduled commercial banks accelerating to 14% in fiscal 2026 vs 11% in fiscal 2025 and healthy non-food credit expansion driven by sustained deployment across segments.",
+     86
+    ],
+    [
+     "Bharat Banking maintained a steady growth trajectory during fiscal 2026, with advances growing by 4% year-on-year, supported by strong momentum across key rural lending segments such as Gold Loans, Tractor Finance, and Microfinance, which have outperformed industry growth trends.",
+     326
+    ]
+   ],
+   "negative": [
+    [
+     "The global macroeconomic environment remained complex, marked by elevated geopolitical tensions, intermittent supply chain disruptions, evolving trade dynamics and continued financial market volatility.",
+     134
+    ],
+    [
+     "In fiscal 2026, the global economy was characterised by geopolitical uncertainty, shifting trade flows, evolving monetary cycles, attenuated by the middle east conflict.",
+     86
+    ],
+    [
+     "Trends have resulted in continued declines in industry credit costs and a high level of capital adequacy.",
+     312
+    ]
+   ]
+  }
+ },
+ "6ac8880b5f052cefe3f7c084248fd224178357897588212e56bf140cfa3de079": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 18,
+   "neutral": 140,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "In FY2026, Yulu Bikes deployed approximately 48,000 electric two-wheelers, delivering 36% YoY revenue growth driven by fleet expansion and improved utilization.",
+     70
+    ],
+    [
+     "Consolidated Profit after Tax stood at H 10,744 crore, up 47% over previous year.",
+     26
+    ],
+    [
+     "India remains the fastest-growing major economy, underpinned by resilient domestic demand, with private final consumption expenditure accounting for nearly 56% of GDP in FY2026, according to the second advance estimates released by the Ministry of Statistics & Programme Implementation (MoSPI).",
+     30
+    ]
+   ],
+   "negative": [
+    [
+     "The April– August period was largely flat, with the industry recording a marginal decline as consumer demand remained subdued.",
+     33
+    ],
+    [
+     "In a year marked by heightened geopolitical uncertainty, commodity inflation, supply chain disruptions and a rapidly shifting global environment, your Company delivered its best-ever financial and operating performance.",
+     25
+    ]
+   ]
+  }
+ },
+ "a44f5b819ec57e60cc4eaefa35a0a26e6305d55a70519b1bb922000ee721f24f": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 10,
+   "neutral": 262,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Real GDP expanded to 322.6 trillion in FY2026, while real GVA H reached 294.4 trillion, supported by services-led growth and a recovery in manufacturing.",
+     53
+    ],
+    [
+     "I ts strong focus on service and customer obsession has helped Bajaj Life witness a solid growth in their number of customers, especially in the mass affluent and above segments.",
+     149
+    ],
+    [
+     "In line with the strategy of sustainable and profitable growth, Bajaj Life has continued to deliver strong performance in FY2026, despite the impact of GST exemption on profits and margins.",
+     67
+    ]
+   ],
+   "negative": [
+    [
+     "This may cause temporary volatility in financial results due to unrealised mark to market (MTM) movements on the FVTPL portfolio.",
+     78
+    ]
+   ]
+  }
+ },
+ "5535038a06d803a1ead68bb1e2e1677569c06d013046c1bcbbcf8abc7944434f": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 16,
+   "neutral": 375,
+   "negative": 9
+  },
+  "examples": {
+   "positive": [
+    [
+     "Network expansion and portfolio growth remained strong, with villages covered rising 53%, disbursements up 43%, and AUM growing 75% year on year.",
+     80
+    ],
+    [
+     "Domestically, the Second Advance Estimates released by the National Statistical Office (NSO) in February 2026 place real Gross Domestic Product (GDP) growth at 7.6% in FY2026, up from 7.1% in FY2025, driven by the twin engines of private consumption and investment.",
+     67
+    ],
+    [
+     "Your Company’s culture and people practices have consistently attracted diverse, high-performing talent and strengthened the leadership pipeline required for future growth.",
+     46
+    ]
+   ],
+   "negative": [
+    [
+     "Economic slowdowns or inflationary pressures may weaken repayment capacity and compress margins.",
+     87
+    ],
+    [
+     "While the baseline outlook is supported by resilient domestic demand, the balance of risks remains tilted to the downside, primarily due to global economic uncertainty and commodity price volatility.",
+     67
+    ],
+    [
+     "At the time of writing this letter to you, elevated geopolitical tensions in the Middle East continue to pose a measure of uncertainty for the global economy.",
+     44
+    ]
+   ]
+  }
+ },
+ "ed55d0ac283599fc7e9172e2cffd4ca61541340a93cb2d08adbf603365db256f": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 374,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "All new products launched during the year have witnessed encouraging traction along with a robust 113% Y-O-Y growth in non-fund based advances.",
+     78
+    ],
+    [
+     "In India, structural growth drivers such as strong domestic demand with growing aspirations, robust institutional framework, rising formalisation, rapid digital adoption and financial inclusion continue to create significant opportunities for well-managed and customer-centric financial institutions.",
+     40
+    ],
+    [
+     "Corporate Overview The future outlook for the business remains strong, with higher growth rates expected over the medium term.",
+     77
+    ]
+   ],
+   "negative": [
+    [
+     "Consequently, net exports acted as a drag on growth amid a volatile global environment.",
+     82
+    ],
+    [
+     "However, net external demand exerted a drag on growth amid an uncertain and volatile global environment.",
+     225
+    ],
+    [
+     "With India getting 40% and 60% of its crude and natural gas imports from the Strait of Hormuz, persistently higher energy prices could widen current account deficit (CAD) while adversely impacting growth-inflation dynamics.",
+     83
+    ]
+   ]
+  }
+ },
+ "cd570d4f08fc583425f67ee94161e5fe4e517560471b98aab0dab22334e431b2": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 20,
+   "neutral": 29,
+   "negative": 5
+  },
+  "examples": {
+   "positive": [
+    [
+     "As per the Second being much more vulnerable due to high dependence on Advance Estimates based on the new series, GDP growth imports along with rapidly depreciating currencies.",
+     78
+    ],
+    [
+     "The Interest Income increased to ₹1,26,994 crore in FY 2026 by registering a growth of 3.8% on a YoY basis.",
+     81
+    ],
+    [
+     "The Gross Domestic Advance increased to Domestic Deposits and Domestic CASA ₹11,69,458 crore in FY 2026 from ₹10,21,112 crore in FY Domestic Deposit of the Bank increased to ₹14,01,290 crore 2025, there by marked a growth of 14.5% during the period.",
+     82
+    ]
+   ],
+   "negative": [
+    [
+     "Strong Profitability The operating environment remained challenging in view of the policy rate cuts posing pressure on margins for the industry as a whole.",
+     21
+    ],
+    [
+     "AI driven spending provided some support to growth in Q4, but this Growth in AEs is expected to slow down marginally to 1.8% was offset by higher imports.",
+     78
+    ]
+   ]
+  }
+ },
+ "f473bab72c7c9a9ce5ce2e5432c433cbe88ba89e4ff1bee36933b50809133ff6": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 20,
+   "neutral": 54,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Against this backdrop, India demonstrated commendable economic resilience, estimating a real GDP growth of 7.4% in FY26, according to the Economic Survey 2025-26, supported by robust domestic consumption, continued public capital expenditure, and a buoyant services sector.",
+     8
+    ],
+    [
+     "Agriculture recorded a steady 3.1% growth, supported by a good monsoon and strong food grain output.",
+     63
+    ],
+    [
+     "Term Deposit portfolio has grown by ₹ 82,746 Crore with Y-O-Y growth of 19.92%.",
+     64
+    ]
+   ],
+   "negative": [
+    [
+     "In its April 2026, World Economic Outlook, the IMF revised global growth estimates for 2026 to 3.0%, reflecting a cautious recovery from the trade disruptions and policy volatility that characterized the previous year.",
+     8
+    ],
+    [
+     "Profitability remained healthy at the system level through FY2025-26, even as the transmission of rate cuts introduced some pressure on the net interest margins.",
+     63
+    ]
+   ]
+  }
+ },
+ "c9bd3de33371906f80061253768b7eb4efad7e2f10acae36e97ea0b9b8537453": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 23,
+   "neutral": 233,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Highlights of Financial Year FY 2025-26 In FY 2025-26, BEL achieved a turnover of ` 26,680 Crore as against ` 23,024 Crore in FY 2024-25, registering a YoY growth of 15.88% driven by our strong performance across segments and regions.",
+     34
+    ],
+    [
+     "The Joint Venture BEL-THALES Systems Limited (BTSL) achieved a milestone turnover of ` 146.4 Crore for the Year 2025-26 experiencing a strong growth of 24% from the previous year’s ` 118 Crore and the highest ever Order book position of ` 270 Crore.",
+     77
+    ],
+    [
+     "The Maximising returns Company’s consistent investment in R&D (` 2,048 Crore in the year under review, comprising 7-8% of annual revenue) helped create a strong competitive moat.",
+     46
+    ]
+   ],
+   "negative": [
+    [
+     "All the contracts have Force majeure clause wherein BEL informs its customers in writing well in time about impending disruption of service / delay in delivery etc. due to conditions like flooding, pandemics, supply chain disruptions due to war, obsolescence etc.",
+     110
+    ],
+    [
+     "According to the information and explanations provided to us, no loan granted which has fallen due during the year, has been renewed or extended or fresh loans granted to settle the over dues of existing loans given to the same parties. f.",
+     117
+    ]
+   ]
+  }
+ },
+ "a946492c11e9488a9f93f5f9f9cf80719747e9d2ce42f890eaa5d48514ce8ec6": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 48,
+   "neutral": 341,
+   "negative": 11
+  },
+  "examples": {
+   "positive": [
+    [
+     "The Company sustained ARPU growth despite the absence of tariff repair and delivered another year of revenue market share gains, reaching an all-time high of 39.7%.",
+     82
+    ],
+    [
+     "Operating performance: Delivered record-high revenue of H 1,214,927 million in FY 2025–26, marking a robust 11.5% year-on-year increase, alongside a significant expansion in EBITDAaL margin from 49.0% to 51.4%, driven by operating leverage and continued cost optimisation.",
+     51
+    ],
+    [
+     "The mobile services sector in Sub-Saharan Africa has experienced meaningful growth in recent years as demand continues to support rising adoption.",
+     86
+    ]
+   ],
+   "negative": [
+    [
+     "This may put pressure on margins and cash flows, potentially increasing the debt burden.",
+     33
+    ],
+    [
+     "In Airtel Business, while reported revenue growth saw a decline due to portfolio transformation with elimination of low margin wholesale transit business.",
+     92
+    ],
+    [
+     "The disruption poses pressures on commodity markets, inflation expectations and financial conditions, affecting the trajectory of global growth.",
+     83
+    ]
+   ]
+  }
+ },
+ "a057a78cffc2ff5dfdf317cb37e90e471abc639540e4d6ba23f066fd01c48539": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 19,
+   "neutral": 156,
+   "negative": 0
+  },
+  "examples": {
+   "positive": [
+    [
+     "Future perspective India is witnessing a rise in Power demand, driven by growth in economy, urbanization, and rising consumption.",
+     44
+    ],
+    [
+     "India’s power demand continues its structural uptrend, driven by economic growth, electrification, digital infrastructure, and rising cooling needs.",
+     34
+    ],
+    [
+     "As per MoSPI, country grew at 7.7% during FY 2025-26, supported by GST rate rationalisation, monetary policy easing, congenial financial conditions and structural reforms.",
+     32
+    ]
+   ],
+   "negative": []
+  }
+ },
+ "f91ea4a179bb64660964fa9358223058c6a1bc256be9d06912dc40b983947341": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 42,
+   "neutral": 354,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Delivered consistent double-digit revenue growth with expanding EBITDA margins, driven by operating leverage and an improving product market mix.",
+     14
+    ],
+    [
+     "Adjusting for divestment gain like to like, increase in revenue stands at 17%, driven by robust growth in the core business across Advanced and Emerging markets.",
+     193
+    ],
+    [
+     "Market Context and Growth Drivers The global API market continues to expand, driven by rising chronic disease incidence, increased emphasis on complex and high-value APIs, and ongoing patent expiries across both small-molecule drugs and large biologics.",
+     234
+    ]
+   ],
+   "negative": [
+    [
+     "Markets for biosimilars and generics are inherently competitive and subject to pricing pressure, regulatory evolution and periodic supply chain volatility.",
+     32
+    ],
+    [
+     "Since the beginning of 2026, geopolitical tensions have intensified in certain regions, contributing to renewed volatility in energy markets, logistics and trade flows.",
+     225
+    ]
+   ]
+  }
+ },
+ "f775611f6dc7d8c63893febf0b26f057883a1ff3829fe5132293cec97fee696a": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 220,
+   "negative": 8
+  },
+  "examples": {
+   "positive": [
+    [
+     "Economic Prospects for FY 2026-27 As per the new GDP series with base year 2022–23, real GDP growth for FY 2025–26 is estimated at 7.6%, underscoring the strong underlying momentum in economic activity.",
+     52
+    ],
+    [
+     "The Company recorded its highestever standalone revenue from operations of ` 4,46,951 Lakh - a 71% year-on-year increase - driven by an acceleration in derivatives trading volumes, sustained momentum in the StAR MF mutual fund platform, and a significantly expanded colocation and connectivity infrastructure.",
+     74
+    ],
+    [
+     "Total investment income grew 20% to ` 33,114 Lakh, reflecting a combination of a larger investable corpus (driven by higher operating cash generation).",
+     75
+    ]
+   ],
+   "negative": [
+    [
+     "On the external front, merchandise exports could face headwinds from disruptions to key shipping routes, elevated freight and insurance costs, and weaker global demand stemming from the ongoing conflict.",
+     52
+    ],
+    [
+     "Moderating inflation created room for monetary easing, allowing policy rate cuts to support growth amid trade policy uncertainty.",
+     51
+    ],
+    [
+     "This initiative helps reduce paper waste, lower procurement and disposal costs, and minimize the organization’s overall environmental footprint.",
+     74
+    ]
+   ]
+  }
+ },
+ "334832ed6f0f79f284842f45f5ccd8a22ce6be209df6a1772818c831a82d31cd": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 42,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "Despite the challenges, I am delighted to announce that our global business surpassed `28 Lakh Crores with a robust 12.11% y-o-y growth in Net Profit to `19,187 Crores (12 Months).",
+     8
+    ],
+    [
+     "The Bank’s Capital to Risk Weighted Assets Ratio (CRAR) improved to 17.04% as at March 31, 2026, providing a strong capital buffer to support future growth.",
+     48
+    ],
+    [
+     "Within RAM portfolio, Bank’s gold loan portfolio increased to `2,45,448 Crores with a y-o-y growth of 35.3%.",
+     49
+    ]
+   ],
+   "negative": [
+    [
+     "The OECD and other multilateral agencies have highlighted that while the global economy continues to adapt to trade fragmentation and geopolitical uncertainties, medium-term growth is expected to remain below pre-pandemic averages due to elevated debt levels, demographic pressures and persistent geopolitical risks.",
+     45
+    ],
+    [
+     "GLOBAL ECONOMY The global economy demonstrated resilience during FY 2025-26 despite heightened geopolitical tensions, trade policy uncertainties, and supply chain disruptions arising from the escalation of conflict in the Middle East.",
+     44
+    ]
+   ]
+  }
+ },
+ "ac7e314c36eb9a51b806663ac56a49b06009ba3c14f05dc019b30d0694fd6d9b": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 36,
+   "neutral": 346,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "Cipla’s EMEU continued the growth momentum in FY 2025-26 after the turnaround last year and delivered USD 405 million revenue, growing 4% over FY 2024-25, despite ongoing geopolitical volatility.",
+     159
+    ],
+    [
+     "Key achievements in the past year: Our Emerging Markets and Europe (\"EMEU\") business sustained its growth momentum in FY 2025–26, delivering USD 405 million in revenue and achieving 8% year on year growth.",
+     45
+    ],
+    [
+     "Consistent growth in emerging markets; European markets are picking up.",
+     25
+    ]
+   ],
+   "negative": [
+    [
+     "Business Performance In FY 2025-26, the API Business had multiple headwinds like geopolitical issues, global supply chain interruptions, high inflation rates and pressure on margins for commercialised molecules.",
+     159
+    ],
+    [
+     "Supply chain disruptions, rising logistics, compliance costs and heightened foreign exchange volatility are affecting the reliability and cost efficiency of global operations.",
+     152
+    ],
+    [
+     "Certain materials are procured from sole source suppliers, therefore, any operational, regulatory or compliance related disruptions faced by such suppliers may significantly amplify shortages and adversely affect both revenue and brand reputation.",
+     69
+    ]
+   ]
+  }
+ },
+ "4a97ba312da87364e1ce8da1b78d1528f73126122750d49f99a86f2aea427d13": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 25,
+   "neutral": 186,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "At a time when CIL’s coal supplies have peaked to record high levels, especially to the major coal-consuming power sector, and coal demand is expected to shoot up, spurred by the increased electricity generation in the country, Mr.",
+     34
+    ],
+    [
+     "We have a strong resource base, an expanding project pipeline, healthy financials and a clear strategy for future growth.",
+     15
+    ],
+    [
+     "India’s energy landscape is undergoing a structural transition driven by rising electricity demand, energy security priorities and reduced dependence on imported fuels.",
+     12
+    ]
+   ],
+   "negative": [
+    [
+     "Other operating revenue: Other operating inflows adjusted to H 1,983 Crores, primarily due to lower stripping activity provision reversals of H 1,965 Crores, supplemented by sand stowing and protective work subsidies of H 18 Crores.",
+     185
+    ]
+   ]
+  }
+ },
+ "0b0d8d9f1f4010b7aba279407e6bd5748e29429d2f5649900eef1b31d235b45c": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 20,
+   "neutral": 376,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "India’s large kitchen appliances category continues to present a favourable growth outlook, supported by rising disposable income, expanding urban middle-class households and the growing adoption of modern kitchens.",
+     129
+    ],
+    [
+     "Solar Rooftop: The Indian rooftop solar market has entered a high-growth phase, with cumulative installed capacity reaching ~13.7 GW in 2024, and is projected to grow at a CAGR of ~28% to ~167 GW by 2034 (Source: IMARC).",
+     130
+    ],
+    [
+     "At the same time, these sectors are witnessing growing demand for skilled manpower, driven by industrial growth, infrastructure expansion, renewable energy adoption and increased electrification.",
+     100
+    ]
+   ],
+   "negative": [
+    [
+     "Supply chains have largely normalised from the disruptions witnessed during the pandemic period; however, evolving trade barriers, geopolitical conflicts, tariff actions and regional shipping disruptions continue to drive periodic volatility in logistics costs and sourcing decisions.",
+     126
+    ]
+   ]
+  }
+ },
+ "2736aedfe27a3f0ed4cdaa092e09a67e415ea95c294f71533830a0fda542733d": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 18,
+   "neutral": 108,
+   "negative": 11
+  },
+  "examples": {
+   "positive": [
+    [
+     "India's real GDP growth for FY 2026 projected at 7.6%, driven mainly by strong domestic consumption and investment.",
+     36
+    ],
+    [
+     "Agricultural sector’s prospects are supported by healthy reservoir levels, while Business expectations remain optimistic owing to the Government’s focus on scaling up domestic manufacturing, across several strategic and frontline sectors supported by strong credit growth.",
+     125
+    ],
+    [
+     "Domestic economic activity has exhibited resilience, supported by strong performance in industrial and services activity, broad-based demand and robust corporate performance.",
+     33
+    ]
+   ],
+   "negative": [
+    [
+     "On the external front, merchandise exports in FY 2026-27 are likely to be adversely affected by disruptions to key shipping routes, escalation in freight & insurance costs and lower demand due to the prolonged West Asia conflict.",
+     33
+    ],
+    [
+     "OUTLOOK Considering the higher commodity & energy prices and shortage of inputs due to disruptions in the Strait of Hormuz, the Central Government has been proactive in ensuring an adequate supply of inputs across critical sectors to minimize supply chain disruptions.",
+     125
+    ],
+    [
+     "During the first half of 2026, the domestic economic activity remained largely steady, even amidst the uncertainties experienced due to the prolonged West Asia conflict.",
+     112
+    ]
+   ]
+  }
+ },
+ "2395f0c2cd0fa6d7a30062a3793f404dc3ab8f9fc34d226a0783df7d17dadd1e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 10,
+   "neutral": 184,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "The significant improvement in the profit after tax and EBITDA has been achieved on account of growth in the business, better absorption of the fixed cost, and increase in utilization of plant, machinery and fleet.",
+     21
+    ],
+    [
+     "We crossed ₹100 billion in revenue for the first time in the Company’s history and generated positive free cash flow, demonstrating the operating leverage inherent in our model.",
+     24
+    ],
+    [
+     "As the digital adoption rises and consumer expectations for faster delivery increases, Express parcels are becoming a key growth driver for logistics growth.",
+     60
+    ]
+   ],
+   "negative": [
+    [
+     "Despite an increase in EBITDA, PAT margin declined due to higher interest costs on lease liabilities and higher depreciation following the acquisition of fixed assets from Ecom Express Limited.",
+     63
+    ],
+    [
+     "There was also an adverse impact of one-time costs towards integration of Ecom Express, which primarily consisted of costs towards shutdown of redundant facilities, dismantling and transfer of automation equipment, exit from certain contractual arrangements and cost of exiting employees.",
+     62
+    ],
+    [
+     "We conduct periodic supplier Negative (Risk sustainability assessments of fines, legal and have adopted a Supplier costs, and loss Code of Conduct, towards of investor trust prioritizing vendors that align if compromised) with Delhivery's sustainability standards.",
+     84
+    ]
+   ]
+  }
+ },
+ "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 25,
+   "neutral": 292,
+   "negative": 6
+  },
+  "examples": {
+   "positive": [
+    [
+     "These were mitigated by strong double-digit growth in the underlying base business, supported by favourable foreign exchange movements and incremental revenues from the acquired consumer health portfolio in Nicotine Replacement Therapy.",
+     67
+    ],
+    [
+     "The growth was attributable to new launches across markets and higher volumes, further supported by favourable foreign exchange movements.",
+     64
+    ],
+    [
+     "Growth was driven by revenues from new launches, including the innovation franchise and acquired portfolios, along with price increases and higher volumes.",
+     57
+    ]
+   ],
+   "negative": [
+    [
+     "This increase was largely on account of new APIs launched during the year as well as growth in our CDMO business, in the backdrop of pricing pressure and elevated external cost volatility.",
+     58
+    ],
+    [
+     "Global Pharmaceutical Market Outlook2 The global pharmaceutical industry continues to evolve amid rising healthcare needs, scientific advancement, pricing pressure, tariff-related uncertainties, evolving regulatory landscape, patent expiries, geopolitical uncertainty and increasing expectations around access and affordability.",
+     49
+    ],
+    [
+     "At the same time, companies will need to navigate pricing pressure, regulatory expectations, geopolitical disruption, input-cost volatility and the need for reliable, compliant supply.",
+     52
+    ]
+   ]
+  }
+ },
+ "7fb2cef8c46affc6d416a9d0795cd87a3711b1d47c891f0856ae325e9ed69428": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 56,
+   "neutral": 321,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "Royal Enfield strengthened its momentum across the Asia-Pacific region in FY 2025-26, recording a robust 8% annual growth while expanding its footprint across key markets through new launches, experiential engagements, retail expansion, and strategic partnerships.",
+     41
+    ],
+    [
+     "Royal Enfield Accessories recorded exceptional momentum, with global revenue increasing by 32% year-on-year, while the spare parts business delivered a robust 18% year-on-year growth.",
+     30
+    ],
+    [
+     "INTERNATIONAL BUSINESS International operations delivered strong growth during the year, with exports rising 33.9% to 6,933 units.",
+     98
+    ]
+   ],
+   "negative": [
+    [
+     "Escalating geopolitical tensions in the Middle East, elevated trade uncertainty, energy market disruptions, and tighter financial conditions weighed on global trade, investment activity, and business sentiment across regions.",
+     86
+    ],
+    [
+     "PROFITABILITY RISK Capital impacted Financial Manufactured Risk High raw material costs and relatively lower price points for electric vehicles in India may exert pressure on the Company’s consolidated profitability.",
+     56
+    ],
+    [
+     "Supply chain disruptions, geopolitical uncertainties, commodity inflation, energy costs, and evolving regulatory requirements will continue to shape the way businesses operate.",
+     18
+    ]
+   ]
+  }
+ },
+ "8d516f8bac1d2d49bd76b74f81bb59f02218ae16e2606ad83cf01e0e9951db8b": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 3,
+   "neutral": 129,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "Improvement in Adjusted EBITDA profitability was primarily driven by (a) improvement in food delivery Adjusted EBITDA margin and (b) reduction in losses in our quick commerce business and B2B supplies business.",
+     56
+    ],
+    [
+     "The total EV-based food deliveries increased by 50% compared to the previous year, totaling 132.3 million orders.",
+     141
+    ]
+   ],
+   "negative": [
+    [
+     "This may also lead to higher attrition and loss of stakeholder trust.",
+     98
+    ]
+   ]
+  }
+ },
+ "a119db6ac5926f09c478692639bbc265d200e543908e0bf49a26f107f00e76e1": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 10,
+   "neutral": 161,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "The RBI projects GDP growth of 6.6%, making India the world’s fastest-growing major economy, supported by strong domestic demand and services growth.",
+     39
+    ],
+    [
+     "The business combines one of India’s largest NRI banking franchises with a growing domestic liability base and a diversified secured retail portfolio.",
+     46
+    ],
+    [
+     "Asset quality witnessed notable improvement during the year, with fresh NPA levels declining due to disciplined portfolio management and strengthened collection and recovery mechanisms.",
+     65
+    ]
+   ],
+   "negative": []
+  }
+ },
+ "ef1b63eaff2af973dcb8d6e43cb8bbb844643068236700fc923d7e1f058cfe7a": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 18,
+   "neutral": 232,
+   "negative": 18
+  },
+  "examples": {
+   "positive": [
+    [
+     "Dynamics India's petrochemical sector continued to benefit from strong economic growth, rising manufacturing activity and increasing domestic consumption.",
+     76
+    ],
+    [
+     "Your Company’s digital footprints and subscriber count in this period grew substantially, reaching a combined audience of more than 150 million across various digital and social media platforms with positive messaging on natural gas advocacy, clean energy transition and environmental sustainability.",
+     64
+    ],
+    [
+     "CGD is expected to grow at more than 10% CAGR and presents a good potential for future growth.",
+     79
+    ]
+   ],
+   "negative": [
+    [
+     "There is a risk of reduction in margin of Petrochemical due to lower price & high input cost and risk of unviable operations due to higher cost of feed-stock.",
+     85
+    ],
+    [
+     "The decline in earnings translated into a significant reduction in return ratios, with return on capital employed falling from 16.91% to 10.04% due to lower operating profits and return on net worth declining from 17.89% to 10.49% reflecting a decline in PAT of `4,344.02 crore.",
+     77
+    ],
+    [
+     "While physical supplies of crude oil remained largely uninterrupted due to diversified sourcing and India's 256.1 MMTPA refining capacity, the disruption triggered sharp price volatility, with Brent crude rising to about US$ 117.5/bbl in March 2026, increasing import costs and pressuring refining margins.",
+     75
+    ]
+   ]
+  }
+ },
+ "ece92341430ccf8a5bdb37720ceb69687a701c7b4dbd71e1565109faa5961589": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 45,
+   "neutral": 236,
+   "negative": 18
+  },
+  "examples": {
+   "positive": [
+    [
+     "The outlook for GACAEL remains positive, supported by continued growth in the Indian aviation sector, increasing aircraft fleet inductions by domestic and international airlines and the Government of India’s sustained focus on promoting the country as a global Maintenance, Repair and Overhaul (MRO) hub.",
+     63
+    ],
+    [
+     "Novotel Hyderabad Airport achieved its highest-ever annual revenue of ` 119 Crore since commencing operations in 2008, supported by an Average Room Rate (ARR) of ` 11,281 and a Gross Operating Profit (GOP) margin of 50%.",
+     20
+    ],
+    [
+     "For well-capitalised major airport platforms with newly expanded capacity, the medium-term demand outlook remains firmly positive.",
+     58
+    ]
+   ],
+   "negative": [
+    [
+     "While elevated energy prices and currency pressure present near-term headwinds, still India’s relative growth premium over other major economies is expected to endure.",
+     58
+    ],
+    [
+     "However, due to geopolitical risks linked to the West Asia conflict and fuel price volatility, we expect some pressure on seat capacity and ticket prices impacting passenger load factors as airlines focus on cost control.",
+     62
+    ],
+    [
+     "The IMF, assuming the conflict remains limited in duration and scope projects global growth to slow to 3.0% in 2026 and 3.4% in 2027, below recent projections.",
+     57
+    ]
+   ]
+  }
+ },
+ "842edd711dc2ae38957fadd90ddc89a71313f9f01e024928acabd426c42c39b7": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 48,
+   "neutral": 339,
+   "negative": 13
+  },
+  "examples": {
+   "positive": [
+    [
+     "The business was able to pass on higher raw material and yarn costs, supported by improved demand and strong market acceptance, particularly in yarn.",
+     60
+    ],
+    [
+     "Real GDP growth accelerated to 7.8%, up from 7.1% in FY 2024-25, cementing India's position as the fastest-growing major economy globally.",
+     25
+    ],
+    [
+     "For FY 2026-27, the insulators business is expected to focus on broad-based growth across its porcelain and polymer portfolios, supported by stronger domestic demand, expanding export opportunities and continued progress on customer qualifications.",
+     61
+    ]
+   ],
+   "negative": [
+    [
+     "These developments can lead to elevated raw material costs, exerting pressure on operating margins.",
+     65
+    ],
+    [
+     "Private consumption is expected to remain the primary driver of growth, though elevated global oil prices are likely to feed into domestic inflationary pressures.",
+     25
+    ],
+    [
+     "These risks can lead to production disruptions, changes in energy and resource demand, increased operating costs and variability in production planning over time.",
+     94
+    ]
+   ]
+  }
+ },
+ "aebe94916d38b46f2425688756d8ccebf73b0460803daa7af07cf72c928ca96e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 27,
+   "neutral": 369,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "In FY26, ERS delivered a good performance, with 9.8% yearon-year revenue growth in constant currency and an EBIT margin* of 16.8%, supported by resilient demand across core engineering-led transformation programs.",
+     109
+    ],
+    [
+     "HCLTech’s FY26 performance reaffirmed our commitment to delivering top-quartile Total Shareholder Return (TSR) through a balanced and disciplined five-pillar value creation framework encompassing sustained organic growth, margin resilience, strong cash flow conversion, disciplined capital allocation and consistent shareholder returns.",
+     107
+    ],
+    [
+     "HCLTech’s services portfolio continues to grow in this dynamic environment, supported by sustained demand for AI led solutions, engineering services, cloud modernization and digital transformation.",
+     106
+    ]
+   ],
+   "negative": [
+    [
+     "Poor budget planning, inaccurate cost estimation and external factors such as rising costs of talent and other resources can all contribute to the risk of cost overruns.",
+     131
+    ],
+    [
+     "Future global economic or political uncertainties could further impact IT spending, decrease profitability, limit talent mobility, lead to contract terminations, project deferrals and client purchase delays.",
+     133
+    ],
+    [
+     "Left unmanaged, they may lead to reputational damage, regulatory scrutiny, and loss of client trust, particularly in an environment of heightened stakeholder expectations on transparency, accountability and governance, ultimately intensifying the need for strong AI risk governance across the enterprise.",
+     251
+    ]
+   ]
+  }
+ },
+ "92de3c75b6fc05afe8731e97705c9d3534cc192e677af02f4b325e3d82eafca6": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 36,
+   "neutral": 355,
+   "negative": 9
+  },
+  "examples": {
+   "positive": [
+    [
+     "Looking ahead, FY 2026-27 GDP growth is estimated at 6.6 per cent by the RBI while inflation is expected to inch up towards 5.1 per cent on account of the energy shock.",
+     36
+    ],
+    [
+     "Consequently, these bodies have benefitted with an increase in collections leading to higher revenue growth.",
+     254
+    ],
+    [
+     "The services sector remained a key driver of growth, aided by strong demand across financial, digital, travel, and business services.",
+     278
+    ]
+   ],
+   "negative": [
+    [
+     "Geopolitical tensions, elevated commodity prices, supply chain disruptions, and trade-related uncertainties could impact growth and inflation dynamics.",
+     123
+    ],
+    [
+     "Amid the geopolitical tensions, supply chain disruptions trade-related uncertainties, and possibility of El Niño conditions, the RBI has projected GDP growth of 6.6 per cent for FY 2026- 27, while inflation is expected to gradually move up towards 5.1 per cent.",
+     274
+    ],
+    [
+     "The year under review saw headwinds in the global economy due to tariffs, trade sanctions and geopolitical conflicts.",
+     284
+    ]
+   ]
+  }
+ },
+ "379932f143c0c0d77ae9afe306e7c0bf06445aff4d6572ccb7931670eaf90543": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 31,
+   "neutral": 364,
+   "negative": 5
+  },
+  "examples": {
+   "positive": [
+    [
+     "Threat of New Entrants India’s economy is expected to maintain strong growth in FY 2026-27, with the RBI projecting real GDP growth of around 6.61%, supported by resilient domestic consumption and structural reforms.",
+     78
+    ],
+    [
+     "Protection emerged as a key growth driver, recording 43% growth during the year, aided by removal of GST, a strengthened product portfolio and increased customer preference for higher sum assured coverage.",
+     98
+    ],
+    [
+     "Based on the strength in these two drivers of the economy, growth for the year FY 2025-26 landed at 7.7%, a meaningful pick-up over the 7.1% recorded in the previous year.",
+     170
+    ]
+   ],
+   "negative": [
+    [
+     "Further escalation of the conflict, its continuation over a wider geographical spread and uncertainty regarding the damage to the energy infrastructure, pose downside risks to the domestic growth outlook.",
+     48
+    ],
+    [
+     "MACROECONOMIC TRENDS Financial year 2025-26, was a year where India’s domestic growth drivers came to the fore and helped sustain the growth in economic activity, despite the elevated level of volatility and uncertainty in the global economic and trade flows.",
+     170
+    ],
+    [
+     "Potential Negative Impact where mis-selling, inadequate disclosure or weak distributor oversight may lead to poor customer outcomes.",
+     72
+    ]
+   ]
+  }
+ },
+ "f4ea9e50b6468ce6b9021358972174a56db1a5c0d177893bd98ed989e087bce2": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 26,
+   "neutral": 362,
+   "negative": 12
+  },
+  "examples": {
+   "positive": [
+    [
+     "Demand continues to remain resilient, supported by strong growth in consumer durables, electric vehicles, renewable energy, power grid expansion, and even as the real estate sector continues to face ongoing pressure.",
+     196
+    ],
+    [
+     "Our net sales are at US$ 18.4 billion, growth of 7% over previous year primarily driven by higher average Aluminium prices.",
+     64
+    ],
+    [
+     "I n India, aluminium demand is expected to remain strong and continue to grow at a rate above GDP, supported by broad-based sectoral momentum.",
+     195
+    ]
+   ],
+   "negative": [
+    [
+     "We have estimated that water-related risks could cost us over ₹100 crore due to revenue loss because of extreme weather events, increase in Water cost in the water stress units and regulatory compliance expenses.",
+     146
+    ],
+    [
+     "Growth in the US is expected to soften to ~2.3%, reflecting policy uncertainty, trade tensions, and weaker demand.",
+     195
+    ],
+    [
+     "Private consumption is expected to remain the primary driver of growth, though elevated global oil prices are likely to feed into domestic inflationary pressures.",
+     31
+    ]
+   ]
+  }
+ },
+ "967d7a2e8dc1b2e7b4dc0dbfebac8c3c11743cdbaeedd5ee41e3d978220c62b9": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 57,
+   "neutral": 330,
+   "negative": 13
+  },
+  "examples": {
+   "positive": [
+    [
+     "Read more on page 79 Natural Gas CGD Network: During FY 2025–26, the CGD segment recorded total sales (CNG + PNG) of 149 TMT, reflecting robust growth of approximately 44% year-on-year.",
+     244
+    ],
+    [
+     "The demand landscape during the year was shaped by robust industrial activity, expanding infrastructure and a surge in the aviation sector.",
+     235
+    ],
+    [
+     "MS consumption maintained its strong upward trajectory, reaching a new high of 42.6 MMT, registering an impressive 6.5% growth, supported by rising automobile sales and increased mobility.",
+     236
+    ]
+   ],
+   "negative": [
+    [
+     "While Gasoline margins softened to US$ 5.6 per barrel (lower by US$ 7.8 per barrel quarter-on-quarter) due to persistent regional length and trade frictions earlier in the quarter, Naphtha margins also faced renewed pressure, falling to US$ -6.0 per barrel amid high feedstock costs.",
+     235
+    ],
+    [
+     "Compressed Marketing Margins due to elevated input costs may adversely impact Company’s profitability.",
+     58
+    ],
+    [
+     "Prices fell to US$ 64.8 per barrel in October 2025 as new U.S. tariffs on Chinese imports dampened global demand expectations and logistical hurdles from sanctions impacted regional trade.",
+     234
+    ]
+   ]
+  }
+ },
+ "ab3842889a4dbfe697fa2bbed89d3b8bc622e7a13b052841b4908b92be719054": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 31,
+   "neutral": 366,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "The Home Care business delivered another year of high-single digit Underlying Volume Growth (UVG) reflecting sustained consumer demand across categories.",
+     14
+    ],
+    [
+     "Care delivered strong growth, reflecting the impact Throughout the year, B&W combined disciplined of our strategic choices to create desire at scale.",
+     16
+    ],
+    [
+     "Growth was broad-based across Beverages, Lifestyle Nutrition and Packaged Foods, reflecting the impact of strategic portfolio interventions, innovation Tea sustained market leadership, while Coffee delivered strong double-digit growth driven by pricing and geographic expansion.",
+     20
+    ]
+   ],
+   "negative": [
+    [
+     "Supply chain risks include increased raw material costs from climate change impacts.",
+     76
+    ],
+    [
+     "In March however, the escalation of the Middle East crisis led to a sharp spike in crude and crude-linked commodity costs, along with supply-side disruptions and continued Rupee depreciation.",
+     45
+    ],
+    [
+     "Regulatory penalties and legal challenges arising from pollution can increase operational costs and disrupt business activities.",
+     77
+    ]
+   ]
+  }
+ },
+ "01dda1c4d4031f4ed2c2032aabdcf8398e6c6a2a85525ac1f1fe29ad394b56b4": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 14,
+   "neutral": 376,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "Growth India's growth trajectory remained strong in fiscal 2026, with real Gross Domestic Product (GDP) growth at 7.7% year-on-year from 7.1% year-on-year in fiscal 2025, driven by domestic demand, with private final consumption expenditure continuing and investment activity remaining steady.",
+     216
+    ],
+    [
+     "The recent measures announced by Government and Reserve Bank of India to attract foreign capital should lead to further improvement in India’s growth outlook and resilience.",
+     107
+    ],
+    [
+     "The Bank grew its credit portfolio with a focus on granularity and saw healthy growth across segments.",
+     217
+    ]
+   ],
+   "negative": [
+    [
+     "Profit after tax of ICICI Bank UK decreased from USD 26.8 million (` 2.27 billion) in fiscal 2025 to USD 25.3 million (` 2.23 billion) in fiscal 2026 primarily due to decrease in core operating profit, offset, in part, by decrease in provisions.",
+     234
+    ],
+    [
+     "ICICI Home Finance (ICICI HFC) The profit after tax increased from ` 5.56 billion in fiscal 2025 to ` 6.61 billion in fiscal 2026 primarily due to an increase in net interest income, offset, in part, by increase in provisions and operating expenses.",
+     235
+    ],
+    [
+     "Uncertainties pertaining to elevated geopolitical risks due to wars, uncertain global trade environment driven by US tariffs, continuing high Credit Risk interest rates for longer periods though with changing monetary policy stance and weak global growth outlook across the world posed challenges for customers.",
+     147
+    ]
+   ]
+  }
+ },
+ "cf1fd51c68298a84469783fb3ca3933d3ca466530b171b9cf151dd12d7266eea": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 14,
+   "neutral": 221,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Your Company has a strong network footprint across the country which enables it to offer comprehensive consumer offerings as well as have substantial capacity spectrum to address the growing data demand.",
+     50
+    ],
+    [
+     "As India accelerates towards a digital-first economy, telecom networks are witnessing exponential growth in energy demand driven by 4G expansion and 5G rollout, increased site densification, and rapidly growing data usage.",
+     136
+    ],
+    [
+     "Advanced Metering Infrastructure (AMI) emerged as a key growth driver, supported by strong government initiatives in digital and energy transformation, enabling accelerated rollouts and ecosystem readiness.",
+     58
+    ]
+   ],
+   "negative": [
+    [
+     "OTHER INFORMATION Reasons for loss or inadequate profits Between year 2015 till 2019, the telecom industry witnessed heavy turbulence in form of Average Revenue Per User (ARPU) contraction as the overall pricing structure of the industry undergone a shift due to competitive factors.",
+     18
+    ],
+    [
+     "Looking ahead to FY 2026-27, the RBI has estimated GDP growth at 6.6% a marginal revision downward, reflecting the lingering effects of elevated global energy prices and ongoing geopolitical uncertainty.",
+     32
+    ]
+   ]
+  }
+ },
+ "2879f9cabb7268f4e9f622a591817ded06dd945297ccdfdebddf5393ab324641": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 29,
+   "neutral": 364,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "The Bank maintained a strong core earnings trajectory, driven by healthy growth in operating income and core operating profit.",
+     117
+    ],
+    [
+     "This growth was primarily attributable to 17% year‑on‑year increase in customer deposits, which rose from ` 2,42,543 crore to ` 2,84,453 crore over the same period.",
+     145
+    ],
+    [
+     "Through scholarships and curated engagements, the Bank continues to attract, nurture, and build a strong pipeline of high-potential talent aligned with its growth journey.",
+     58
+    ]
+   ],
+   "negative": [
+    [
+     "The central bank’s ability to undertake dollar sales to defend the rupee was limited by an already large negative forward book.",
+     145
+    ],
+    [
+     "The scholarship amount was directly utilized towards my college fees, helping lower my overall loan burden.",
+     74
+    ]
+   ]
+  }
+ },
+ "dc34d6de7e4fbfe352ed59091913a0655c19600988d271c655d8d5807105185b": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 32,
+   "neutral": 281,
+   "negative": 27
+  },
+  "examples": {
+   "positive": [
+    [
+     "Revenue from operations rose by 5.1% to ₹850 billion, supported by sustained traffic growth, network expansion and increased ancillary revenues.",
+     8
+    ],
+    [
+     "Despite cyclical disruptions, long-term structural demand for connectivity continues to strengthen, particularly in high-growth economies such as India.",
+     10
+    ],
+    [
+     "Passenger traffic across the country continues to grow as domestic travel demand rises and international connectivity broadens.",
+     42
+    ]
+   ],
+   "negative": [
+    [
+     "Overall, while the macroeconomic outlook remains broadly positive, downside risks cannot be ignored and if these external headwinds persist, growth outcomes could fall below baseline expectations.",
+     40
+    ],
+    [
+     "Downside risks remain significant, particularly under an adverse scenario of sustained energy price shocks, where global growth could slow down to 2.5% in CY 2026 with inflation reaching 5.4%.",
+     38
+    ],
+    [
+     "Global passenger demand is expected to have a negative bias due to geopolitical uncertainties and ongoing supply chain challenges.",
+     41
+    ]
+   ]
+  }
+ },
+ "60b2a719f15b5d89729be49e60a696468f920825a94a202c85f413557effeb9d": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 30,
+   "neutral": 362,
+   "negative": 8
+  },
+  "examples": {
+   "positive": [
+    [
+     "As a key focus area within India’s growth agenda, the sector continues to benefit from export-led demand, value-chain expansion, and increasing formalisation.",
+     112
+    ],
+    [
+     "Despite these headwinds, India stood out as a resilient long-term growth story, with real GDP growth of 7.7% supported by strong domestic demand and private consumption.",
+     16
+    ],
+    [
+     "The share of retail deposits improved to 47.9% from 46.6% in the previous financial year, supported by robust, new-to-bank CASA acquisitions and healthy growth across our NRI and Affluent Banking franchise.",
+     18
+    ]
+   ],
+   "negative": [
+    [
+     "Global economic activity displayed resilience too, despite high import tariffs, elevated policy uncertainty, and geopolitical tensions.",
+     96
+    ],
+    [
+     "Profitability was impacted versus prior year due to loan book moderation, adverse loan mix, and elevated credit costs, primarily driven by stress in the microfinance portfolio.",
+     98
+    ],
+    [
+     "The IMF projects global growth of 3.1% in 2026, lower than earlier estimates, while inflation is expected to remain elevated.",
+     13
+    ]
+   ]
+  }
+ },
+ "4fc4a071157f446bfc96f71763159122059c9881870e245cb9383069906bf3e8": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 0,
+   "neutral": 118,
+   "negative": 1
+  },
+  "examples": {
+   "positive": [],
+   "negative": []
+  }
+ },
+ "1c8e4f69f2abcb4ff203208eac70db0658b838ebbe183e657716bc164a3f5817": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 25,
+   "neutral": 371,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "P- Projected* Indian Economy India sustained its position among the world's fastest-growing major economies during FY 2025-26, with real GDP growth at 7.7%, driven primarily by resilient domestic demand.",
+     43
+    ],
+    [
+     "Achieved a 23% year-on-year increase in consolidated Total Income, reaching H 4,569 crore for FY26 – our highest ever revenue.",
+     52
+    ],
+    [
+     "FY2025-26 was a year of strong financial performance, with consolidated revenue growing by 23% and EBITDA and Cash PAT increasing by more than 25% over the previous year.",
+     7
+    ]
+   ],
+   "negative": [
+    [
+     "For instance, reduced operating margins, Cost balsa wood, epoxy an increase in steel prices has increased project costs, and resins, and rare earth minimal impact on us, except for pressure on profitability. elements creates towers.",
+     146
+    ],
+    [
+     "Outlook Global growth is projected to moderate to 3.0% in CY 2026, before a modest recovery to 3.4% in CY 2027, weighed down by geopolitical disruptions, elevated commodity prices and persistent structural constraints.",
+     42
+    ]
+   ]
+  }
+ },
+ "5a3b755e837b4ffc649907a552cdb68f27cd66fa42e53e4a318e1018e4e6a46e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 57,
+   "neutral": 319,
+   "negative": 24
+  },
+  "examples": {
+   "positive": [
+    [
+     "While the crude oil pipelines registered a throughput of 53.32 MMT, reflecting an increase of 4.0%, the product pipelines achieved an all time high throughput of 49.20 MMT, registering a growth of 7.8% over the previous year.",
+     104
+    ],
+    [
+     "We are doubling down on high-growth avenues in bitumen, aviation fuels, lubricants, bunkering fuels, and non-fuel retail, driven by the country’s rapid infrastructure development, urbanisation, rising mobility, and expanding industrial activity.",
+     20
+    ],
+    [
+     "Strategic focus continues expanding crude oil, petroleum product, LPG, and natural gas pipeline infrastructure to strengthen supply resilience, reduce logistics costs, improve evacuation flexibility, and enhance connectivity to high-growth demand centres.",
+     170
+    ]
+   ],
+   "negative": [
+    [
+     "However, external trade dynamics were impacted, with petroleum product imports declining by 7.9% to 46.8 MMT and exports falling by 5.6% to 61.4 MMT, reflecting rerouting of cargoes, increased regional competition, and logistical constraints from geopolitical tensions affecting key maritime corridors.",
+     165
+    ],
+    [
+     "The year began with a major disruption to the global trading order with the imposition of reciprocal tariffs by the United States, followed by an additional duty on Indian exports linked to imports of Russian-origin crude oil.",
+     18
+    ],
+    [
+     "Energy Price Volatility and Margin Uncertainty Global energy markets are increasingly characterised by short-term price volatility rather than stable pricing cycles.",
+     168
+    ]
+   ]
+  }
+ },
+ "d900921518bea6da2faed78d2bc455e9747ecba44a2cbe264417de0c803c6fee": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 14,
+   "neutral": 133,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "To execute this vision, future growth will be driven by investments in seven new intercity high-speed rail corridors covering nearly 4,000 km, alongside station redevelopment programmes and the expansion of dedicated freight infrastructure.",
+     63
+    ],
+    [
+     "The Indian economy sustained strong growth momentum in FY 2025–26, with real GDP expanding by 7.6% amid global uncertainty.",
+     62
+    ],
+    [
+     "Total Fertilizer Reserve in India15 Outlook The sector is expected to witness stable growth over the medium term, supported by continued policy support through subsidy mechanisms, which are likely to sustain demand visibility.",
+     65
+    ]
+   ],
+   "negative": [
+    [
+     "This could lead to higher borrowing costs, hinder private investment and lower overall economic growth.",
+     62
+    ]
+   ]
+  }
+ },
+ "f807cf9c18f670f59fca3f275de3e71277090df0223fe26d5d2cccc25d8f31e0": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 43,
+   "neutral": 342,
+   "negative": 15
+  },
+  "examples": {
+   "positive": [
+    [
+     "FMCG – OTHERS Your Company’s FMCG – Others Segment delivered a strong performance during the year, with double-digit revenue growth driven by broad-based scale up across categories, notwithstanding heightened competitive intensity.",
+     75
+    ],
+    [
+     "During the year, the Business delivered strong volume-led revenue growth.",
+     87
+    ],
+    [
+     "Notwithstanding the near term challenges, the Indian economy is well-poised for rapid growth in the medium term, supported by structural drivers such as a favourable demographic profile, rising affluence, rapid urbanisation, accelerated digital adoption and improved infrastructure & connectivity.",
+     67
+    ]
+   ],
+   "negative": [
+    [
+     "However, risks arising from geopolitical developments, particularly the West Asia disruptions, may weigh on remittance inflows, add to inflationary pressures and pose downside risks to overall economic growth.",
+     102
+    ],
+    [
+     "The cumulative impact of subdued realisations and sharp surge in wood costs exerted pressure on margins.",
+     90
+    ],
+    [
+     "This includes staggered and agile pricing actions to minimise the risk of a significant shift of volumes to illicit trade and consequent loss of revenue to the Exchequer, and re-architecting the product portfolio by leveraging a diverse range of powerful trademarks.",
+     75
+    ]
+   ]
+  }
+ },
+ "b5ef37e31819d3ee5c92d2cbbc85ebd9868ef5347ab7b12129ec5f1493876c11": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 20,
+   "neutral": 175,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "Our lending arm, Jio Credit Limited, scaled significantly, with Assets Under Management growing to over ₹25,700 crore, up 156% year-on-year supported by diversified offerings and strong customer demand.",
+     33
+    ],
+    [
+     "Consequently, Standalone Profit After Tax (PAT) for the full year stood at ₹681 crore, representing a strong 24% year-on-year growth.",
+     58
+    ],
+    [
+     "The NBFC sector remains a critical credit engine, driven by a surge in housing demand and urbanisation in Tier II and Tier III cities.",
+     56
+    ]
+   ],
+   "negative": [
+    [
+     "In FY 2025-26, the global economy showed cautious stabilisation amid policy uncertainty and trade fragmentation.",
+     56
+    ],
+    [
+     "Furthermore, the sector remains sensitive to broader macroeconomic vulnerabilities, including global economic uncertainties, geopolitical fragmentation and domestic inflation trajectories.",
+     57
+    ]
+   ]
+  }
+ },
+ "75f6c23b8614edf2b2aaf178734ba7cb5bfc76bf574ea5efa67960cf11d14868": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 45,
+   "neutral": 338,
+   "negative": 17
+  },
+  "examples": {
+   "positive": [
+    [
+     "Domestic turnover increased by 1.6% year-on-year to ₹1,19,592 crore in FY 2025-26, driven by a marginal increase in sales volumes.",
+     161
+    ],
+    [
+     "Decrease was primarily due to increase in -2 -7% higher sales volume during the year because of better domestic demand.",
+     159
+    ],
+    [
+     "During the year, JSW Steel achieved sales of 6.3 MnT in this segment, registering a 12% y-o-y increase, underscoring sustained demand and growth momentum.",
+     141
+    ]
+   ],
+   "negative": [
+    [
+     "Other operating income is lower primarily due to lower scrap sales.",
+     156
+    ],
+    [
+     "In this backdrop, the IMF's April 2026 World Economic Outlook, ‘Global Economy in the Shadow of War’, forecast that the global growth would slow down to 3.1% in 2026 from 3.4% a year back.",
+     132
+    ],
+    [
+     "In a global landscape where, traditional industrial markets are slowing down, India stands out as a clear beacon of long-term demand visibility.",
+     14
+    ]
+   ]
+  }
+ },
+ "dba7a31989352e716b10b7bc2bfe9d1542d973f19bc1726a97f923347f37c37e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 8,
+   "neutral": 101,
+   "negative": 0
+  },
+  "examples": {
+   "positive": [
+    [
+     "EV four-wheeler financing volumes grew by 220% and disbursements increased by 173% in FY 2025-26, reflecting strong adoption and portfolio expansion.",
+     39
+    ],
+    [
+     "With all of this, the consolidated Book value per share grew by 15% on a year-on-year basis.",
+     12
+    ],
+    [
+     "This franchise delivers profitable growth through strong multigenerational relationships, higher wallet share and cross-sell, generating high fee income with low capital intensity.",
+     15
+    ]
+   ],
+   "negative": []
+  }
+ },
+ "ac36380d48391478793f3d9d050689828990781c1aeea13c1959bdd172297d04": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 47,
+   "neutral": 345,
+   "negative": 8
+  },
+  "examples": {
+   "positive": [
+    [
+     "As per the second advance estimates, India’s real GDP growth for FY 2025-26 is estimated at 7.6%, surpassing previous projections.",
+     134
+    ],
+    [
+     "Revenue for the segment registered a moderate growth of 2.1% to I 7,978 crore in FY 2025-26 primarily due to a higher demand in the Industrial Valves business.",
+     149
+    ],
+    [
+     "The order book registered a growth of 27.8% on a y-o-y basis, primarily driven by the intake of several high-value orders during the year.",
+     44
+    ]
+   ],
+   "negative": [
+    [
+     "The RBI reduced the policy repo rate from 6.25% at the start of FY 2025-26 to 5.25%, balancing growth considerations with price stability amid evolving external risk conditions.",
+     28
+    ],
+    [
+     "Global downstream oil & gas segments remained the primary demand drivers, while upstream investments were influenced by crude price volatility and geopolitical developments.",
+     156
+    ],
+    [
+     "While this provides a fiscal stimulus effect in select economies, traditional industrial sectors — including automotive, chemicals and heavy manufacturing — continue to face structural headwinds from elevated energy costs and competitive pressure from lower-cost producers.",
+     39
+    ]
+   ]
+  }
+ },
+ "b8b7beb06654d6c54082848449a1a700611dcd03de1fe08a051bb3301baa4909": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 24,
+   "neutral": 374,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "Key highlights of scale expansion include: A Retail Disbursement Trend Retail disbursements increased to ₹83,213 Cr in FY26, demonstrating sustained growth in new lending activity.",
+     92
+    ],
+    [
+     "Corporate Overview Statutory Reports Financial Statements In this backdrop, LTF has achieved significant growth this year reaching disbursements of over ₹11,500 Cr and a closing book of over ₹30,000 Cr – YoY growth of 20% each.",
+     52
+    ],
+    [
+     "Guided by the philosophy that partner success drives shared growth, your Company continues to strengthen dealer engagement through digital enablement.",
+     138
+    ]
+   ],
+   "negative": [
+    [
+     "The RBI delivered another rate cut of 25 basis points in December, 2025, even as macroeconomic fundamentals strengthened, signalling its commitment to sustain domestic demand through 2026 amid global uncertainty.",
+     48
+    ]
+   ]
+  }
+ },
+ "8d2d9a9759950c1513f08a6d4fac02b4908ec2b2355305c297e859a062021509": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 53,
+   "neutral": 336,
+   "negative": 11
+  },
+  "examples": {
+   "positive": [
+    [
+     "These measures supported demand revival, encouraged higher discretionary spending and strengthened consumption-led growth in the economy.",
+     52
+    ],
+    [
+     "In FY26, industry volume grew 23%, supported by one of the most robust demand environments in recent years.",
+     17
+    ],
+    [
+     "The profit after tax for the year is Rs. 196 crore as compared to Rs. 166 crore in the previous year, registering an increase of 18.1%.",
+     98
+    ]
+   ],
+   "negative": [
+    [
+     "Commodity Price Volatility & Forex Fluctuations Sharp movements in raw materials such as steel, aluminium, oil and oil-derived products, precious metals and global currencies can impact cost structures and margins.",
+     22
+    ],
+    [
+     "Commodity Pricing Commodity prices in FY26 fluctuated significantly due to global supply-demand imbalances, policy uncertainties, and geopolitical disruptions.",
+     91
+    ],
+    [
+     "However, the inflation outlook remains uncertain due to volatility in global commodity and energy prices which could intermittently exert pressure on headline inflation.",
+     54
+    ]
+   ]
+  }
+ },
+ "4afe96d9bb3ec60be03d069a14ed5888d84c9a00ed17a55f6a90d1b91a547425": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 10,
+   "neutral": 175,
+   "negative": 1
+  },
+  "examples": {
+   "positive": [
+    [
+     "Public sector banks recorded robust business expansion during FY 2025-26, with total business reaching Rs.283.3 lakh crore (12.8% year-onyear), driven by healthy growth in credit and deposit portfolios across key segments.",
+     33
+    ],
+    [
+     "Supported by robust domestic demand, improving investment activity, and sustained policy momentum, the economy remains wellpositioned among the fastest-growing major economies.",
+     7
+    ],
+    [
+     "Beyond India continues to remain one of the fastest-growing major economies, supported by strong domestic demand, sustained public investment, and improving private sector participation.",
+     34
+    ]
+   ],
+   "negative": [
+    [
+     "The Indian economy maintained a steady growth trajectory during FY 2025–26 despite a challenging global environment characterized by geopolitical tensions, supply disruptions and volatility in commodity prices.",
+     33
+    ]
+   ]
+  }
+ },
+ "66bed8bb79739b2de69f5baa8d6cecbe5fddfb39e2c59a5bef7f6dba2859713c": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 47,
+   "neutral": 346,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "The strong growth was supported by rising gold prices, increased economic activity, improving rural demand and growing customer preference for secured credit products.",
+     92
+    ],
+    [
+     "During FY 2025-26, NBFCs continued to strengthen their position within the retail lending ecosystem, supported by sustained demand across secured retail segments and increasing customer preference for specialized lenders.",
+     85
+    ],
+    [
+     "Southern India continues to account for the largest share of gold loan demand due to higher household gold ownership, strong cultural preference for gold, and deeper presence of banks and NBFCs across the region.",
+     86
+    ]
+   ],
+   "negative": [
+    [
+     "However, the RBI has highlighted that although India's growth outlook remains resilient, the risks to growth are tilted to the downside due to prolonged geo-political tensions, global trade uncertainties and external economic headwinds.",
+     84
+    ],
+    [
+     "In summary, FY26 was characterized by strong income growth and continued business expansion, offset by higher costs, increased provisioning requirements, and investment in growth initiatives, which moderated overall profitability.",
+     148
+    ],
+    [
+     "The overall microfinance portfolio stood at approximately ` 3.15 Lakh Crore, reflecting moderation in portfolio growth due to cautious lending practices and slower wholesale funding availability to NBFC-MFIs.",
+     87
+    ]
+   ]
+  }
+ },
+ "74978030488f55657d1d6e8dd8a23d3f4002d4d73aff21b89afd5044673d2c0e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 35,
+   "neutral": 361,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Export volumes witnessed robust growth driven by a combination of market diversification, portfolio expansion, and strengthened operational capabilities.",
+     147
+    ],
+    [
+     "FRONX – Fastest Export Growth among Made-in-India SUVs: FRONX has emerged as a standout success in the Company’s global portfolio, becoming the fastest SUV from India to achieve cumulative exports of 1 lakh units, accomplishing the milestone in just 25 months.",
+     126
+    ],
+    [
+     "GST reduction on cars improved affordability and revived participation from first-time buyers, particularly in the small car segment, a key driver of sustained industry growth.",
+     68
+    ]
+   ],
+   "negative": [
+    [
+     "Geopolitical developments continue to create uncertainty around commodity prices, energy costs, logistics networks and supply chain stability.",
+     68
+    ]
+   ]
+  }
+ },
+ "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 34,
+   "neutral": 350,
+   "negative": 16
+  },
+  "examples": {
+   "positive": [
+    [
+     "This performance was driven by continued growth in complex quaternary care, broader adoption of advanced medical technologies, improved occupancy levels, and higher average revenue per occupied bed day, a strong validation of our strategic direction and operational resilience.",
+     23
+    ],
+    [
+     "Our expansion journey continues to gather momentum, guided by a clear strategy to strengthen advanced quaternary care capabilities across high-demand clusters.",
+     22
+    ],
+    [
+     "The Indian healthcare sector is undergoing a structural shift towards organized and institutionalized delivery, supported by strong demand fundamentals and evolving care models.",
+     123
+    ]
+   ],
+   "negative": [
+    [
+     "While demand has largely normalised in recent years, a slight moderation has been observed more recently, primarily due to a decline in medical visas from certain geographies.",
+     124
+    ],
+    [
+     "As a percentage of revenue from operations, finance costs increased by 0.5%, primarily driven by higher borrowings undertaken to fund completed and ongoing capacity expansion projects at Mohali, Mumbai and Gurugram.",
+     128
+    ],
+    [
+     "Furthermore, unethical conduct erodes the trust of stakeholders, leading to a loss of credibility and a decline in patient numbers and partnerships, which in turn negatively affects revenue and growth.",
+     182
+    ]
+   ]
+  }
+ },
+ "d1e12352cfda54fb7d9f24183fac5eb8bbf2d5fbe5d5463d6a0f4bd2651c3994": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 50,
+   "neutral": 301,
+   "negative": 20
+  },
+  "examples": {
+   "positive": [
+    [
+     "Real GDP grew 7.7% in FY26 – among the fastest in recent years – driven by resilient domestic consumption, a healthy monsoon, fiscal stimulus through Location: India frontloaded capital expenditure, and the disinflationary benefit of Product: Door food price correction and GST rationalisation.",
+     49
+    ],
+    [
+     "The order book grew 20%+ year-on-year to USD 1.6 billion, providing strong multi-year revenue visibility.",
+     22
+    ],
+    [
+     "Aluminium prices, which began FY26 at around mid-USD 2,500s per tonne, trended higher throughout the year, approaching USD 2,900 per tonne by year-end, driven by China’s maintained production capacity ceiling, shrinking global inventories, and strong demand from the automotive, solar, and grid sectors.",
+     47
+    ]
+   ],
+   "negative": [
+    [
+     "EBITDA margins moderated slightly from 12.7% to 10.7%, mainly due to the impact of the consolidation of Atsumitec and ramp-up costs associated with Greenfield expansions and capacity-creatio initiatives.",
+     119
+    ],
+    [
+     "Economic growth in the (cid:59)(cid:107)ro(cid:112)one is projected to remain moderate at approximately (cid:39).(cid:39)(cid:27), amid the elevated risk of rising energy costs, which is heightening uncertainty across the region.",
+     42
+    ],
+    [
+     "Passenger vehicle Q5 market growth in developed economies continued to face headwinds.",
+     19
+    ]
+   ]
+  }
+ },
+ "1e75a2e249f3ee2d696d5b9586f8ca2cb136a53e83cb9fc12675a9209076b6e8": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 15,
+   "neutral": 188,
+   "negative": 9
+  },
+  "examples": {
+   "positive": [
+    [
+     "India’s construction sector is poised for sustained growth, driven by rapid urbanisation, rising housing demand and expanding commercial real estate.",
+     83
+    ],
+    [
+     "Advanced economies expanded by approximately 1.9% in CY 2025, while emerging market and developing economies grew at a stronger pace of about 4.5%, supported by robust domestic demand and sustained infrastructure investments.",
+     80
+    ],
+    [
+     "The turnaround in PAT, coupled with a strong rise in PBT, highlights improved margin management and effective utilization of resources.",
+     31
+    ]
+   ],
+   "negative": [
+    [
+     "While the global economy demonstrated resilience, it continued to navigate persistent geopolitical tensions, trade realignments and heightened uncertainty across energy and supply chains.",
+     18
+    ],
+    [
+     "As India’s LNG imports being sourced from the Middle East, supply disruptions were substantial and procurement costs increased accordingly.",
+     81
+    ],
+    [
+     "In addition to this, the US imposed tariffs across the global economy, resulting in significant disruptions to international trade and creating supply chain bottlenecks.",
+     80
+    ]
+   ]
+  }
+ },
+ "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 32,
+   "neutral": 158,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "The Powdered and Liquid Beverages product group delivered another year of high double-digit growth, driven by sustained focus on expanding coffee penetration and strengthening the relevance of the coffee category across consumer cohorts.",
+     12
+    ],
+    [
+     "MILKMAID® expanded beyond the traditional Irani chai into Vietnamese coffee, bakery and dessert applications, while MAGGI® Coconut Milk Powder delivered strong doubledigit growth, driven by wider use in coastal cuisines.",
+     18
+    ],
+    [
+     "Growth momentum continued, led by strong Quick Commerce performance-driven by improved availability, a curated platform-specific pack portfolio across relevant categories, targeted on and off-platform media interventions, and strong festive participation throughout the year.",
+     35
+    ]
+   ],
+   "negative": [
+    [
+     "Risks Economic fluctuations and supply chain disruptions Macroeconomic volatility may adversely impact consumer sentiment and discretionary spending, potentially shifting demand toward value offerings and necessitating timely adjustments.",
+     42
+    ],
+    [
+     "External conditions (global growth, commodity prices and trade flows) remained an important source of both upside and downside risk.",
+     36
+    ]
+   ]
+  }
+ },
+ "260fdbd947dc53826696abb93c660c480ac4d03608c39866e764a7c9e083f074": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 9,
+   "neutral": 199,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "On a standalone basis, net profit for the full year stood at ₹3,617.80 crore, an increase of 17.31% over ₹3,083.98 crore in the previous year.",
+     12
+    ],
+    [
+     "As India’s economy grows and living standards rise, electricity demand continues to expand across households, industry, agriculture, and services.",
+     86
+    ],
+    [
+     "Increase of 9.07% in trade receivables in Fiscal 2026 as compared to Fiscal 2025 was mainly due to increase in receivable on account of unbilled revenue.",
+     99
+    ]
+   ],
+   "negative": [
+    [
+     "Volatility in raw material prices and global supply chain disruptions for critical components like transformers and solar modules also lead to significant cost overruns.",
+     90
+    ],
+    [
+     "Hydropower Purchase Obligations (HPOs) are now established as a distinct category within Non-Solar Renewable Purchase Obligations (RPOs).  Tariff Rationalization: Developers are provided flexibility to lower initial tariffs by back-loading of costs.",
+     87
+    ]
+   ]
+  }
+ },
+ "4786407c5989fb9797e69d816a8a8181b4ed6b26ae11a9445d204f2f7d844901": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 306,
+   "negative": 7
+  },
+  "examples": {
+   "positive": [
+    [
+     "India continues to remain one of the fastest-growing major economies globally, supported by strong domestic demand, prudent macroeconomic management and sustained policy reforms.",
+     159
+    ],
+    [
+     "Our real GDP growth of 7.7% in FY26 reflects the strength of our economy and investment momentum.",
+     9
+    ],
+    [
+     "Further, the Company recorded an all-time high in sales of 50.24 MT as compared to 44.40 MT during the previous year.",
+     112
+    ]
+   ],
+   "negative": [
+    [
+     "Risk Universe NMDC remains exposed to iron-ore demand and price volatility, changes in customer sourcing and captive mine output, fuel and shipping costs, supply-chain disruption and the pace of domestic and global steel production.",
+     108
+    ],
+    [
+     "Global economy has been facing major headwinds due to ongoing conflict in the Middle East and associated supply chain disruptions.",
+     159
+    ],
+    [
+     "Uncertainty in export duties of iron ore, pellets can lead to volatility in the prices of iron ore, further leading to reduced iron ore demand.",
+     162
+    ]
+   ]
+  }
+ },
+ "a4ee6c1c8b539fa3d70640c9c81dd08fd4816167fb3cd80c0d86e04adb0b1105": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 26,
+   "neutral": 240,
+   "negative": 0
+  },
+  "examples": {
+   "positive": [
+    [
+     "During FY 2025-26, the NGEL Group (including its subsidiaries and joint ventures) generated 14,596 Million Units (MUs) of electricity, registering an impressive growth of 112% over the previous year, reflecting the rapid scale-up of NTPC’s renewable energy portfolio.",
+     65
+    ],
+    [
+     "Power trading volume increased by 13% to 46.38 BU, driven by strong growth in exchange-based and cross-border power trading, including addition of the Punatsangchu-II hydro project in Bhutan.",
+     72
+    ],
+    [
+     "These revenue-generating services strengthen NTPC's position as a trusted technical partner across India's power sector.",
+     53
+    ]
+   ],
+   "negative": []
+  }
+ },
+ "4431a7076600c3e7fdeb416c82144f8c3b02e4051b081ab0abb0c30cb2de18a8": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 35,
+   "neutral": 362,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "Even against an uncertain global backdrop, growth remains supported by strong domestic demand, robust public investment, improving infrastructure, a deepening digital ecosystem and rising formalisation across sectors.",
+     77
+    ],
+    [
+     "Driven by science-backed innovation and a strong understanding of evolving skincare needs, Dot & Key has built leadership across several high-growth categories such as moisturisers, sunscreens, face wash, etc., ranking among Top 3 skincare brand across marketplaces.",
+     86
+    ],
+    [
+     "Our marquee annual sale, Pink Friday, held in Q3, recorded strong growth over the previous year.",
+     28
+    ]
+   ],
+   "negative": []
+  }
+ },
+ "7d7bd7e2d66de45e988b0d58c9fbc45dcdd09186d1057ba4cf9702c8793ec0b1": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 323,
+   "negative": 17
+  },
+  "examples": {
+   "positive": [
+    [
+     "Meanwhile, ATF demand rose by 3.9% to 9.2 MMT20, driven by robust growth in aviation traffic and the near-complete recovery of air travel.",
+     255
+    ],
+    [
+     "ONGC’s social media following grew by 11.74%, adding 1,16,514 followers across platforms, while three major pavilion experiences at India Energy Week 2026 strengthened visibility around exploration, digitalisation, artificial intelligence, petrochemicals, sustainability and energy transition. xxxii.",
+     110
+    ],
+    [
+     "Emerging and developing economies now account for most incremental energy growth, driven by urbanisation, industrial expansion and rising living standards.",
+     247
+    ]
+   ],
+   "negative": [
+    [
+     "Recalibrating Growth amid Inflation and Debt pressures Rising geopolitical tensions are testing economic resilience, clouding growth prospects, and keeping price stability under pressure.",
+     246
+    ],
+    [
+     "After a period of benign price conditions, renewed pressures from elevated crude oil prices, supply disruptions and weather-related uncertainties arising from El Nino have complicated the outlook.",
+     253
+    ],
+    [
+     "Global geopolitical uncertainties, shipping disruptions, sanctions, inflationary pressures and vendor concentration risks can affect procurement timelines, logistics and execution of critical projects, while also increasing project costs.",
+     261
+    ]
+   ]
+  }
+ },
+ "a98b2d6dbb1e835c10943feb5346f2c110711694159c85cbd6595b79830f8365": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 49,
+   "neutral": 332,
+   "negative": 19
+  },
+  "examples": {
+   "positive": [
+    [
+     "Furthermore, Other Income registered robust double-digit growth of 15.2 per cent, reaching `18,794 Crore.",
+     8
+    ],
+    [
+     "Strong domestic consumption through high household demand continues to be the bedrock of economy.",
+     52
+    ],
+    [
+     "In addition to the outreach programmes, the Bank also took up targeted marketing campaigns to amplify the business growth in the segment.",
+     7
+    ]
+   ],
+   "negative": [
+    [
+     "Global Economic growth for the year 2026 is projected to moderate to 3.1 per cent [As per IMF’s World Economic Outlook April 2026], facing headwinds from geopolitical tensions in the Middle East, trade fragmentation, and elevated debt.",
+     36
+    ],
+    [
+     "The Indian Rupee depreciated nearly 9 per cent in FY 2025-26 and continues to breach historic lows amid foreign portfolio outflows to the tune of `1.53 lakh crores8, safe-haven demand for the US Dollar and elevated global risk aversion.",
+     56
+    ],
+    [
+     "The global economy faces real threat of stagflation due to supply chain disruptions and growth is expected to be below pre-pandemic average.",
+     73
+    ]
+   ]
+  }
+ },
+ "0ea899ba19c2727c06fc6926b1a4180c8edbecdde684e15a48fb49267c7ffc81": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 10,
+   "neutral": 196,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "Further, energy demand is expected to grow at the fastest rate among major economies, driven by rapid urbanisation, industrialisation, the rise of electric mobility, the use of energy intensive technologies, digital infrastructure, and green hydrogen production.",
+     111
+    ],
+    [
+     "Despite a highly competitive market, the telecom business recorded impressive growth, with revenues rising to ₹1,195 crore.",
+     28
+    ],
+    [
+     "Demand is projected to rise at an average 3.6% annually during 2026–2030, growing at least 2.5 times faster than overall energy demand, driven by industry, electric vehicles, air conditioning and data centres.",
+     109
+    ]
+   ],
+   "negative": [
+    [
+     "Global Economy The global economy recorded moderate growth in FY 2025-26 amid an increasingly uncertain geopolitical and macroeconomic environment.",
+     109
+    ]
+   ]
+  }
+ },
+ "9348a66378f3a169f035b933a51a1e313a9ac13aed9f48212616f76eae1a53e8": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 23,
+   "neutral": 376,
+   "negative": 1
+  },
+  "examples": {
+   "positive": [
+    [
+     "The services sector remained the largest contributor to economic growth, supported by strong performance across several segments.",
+     129
+    ],
+    [
+     "Indian Economy India continued to reinforce its position as one of the world’s fastest-growing major economies in FY 2025-26, supported by resilient domestic demand, sustained investment activity, and a stable macroeconomic policy environment.",
+     128
+    ],
+    [
+     "Corporate Banking also delivered strong growth of 26%, underscoring the confidence placed in RBL Bank by a diverse corporate client base and the strength of our relationship-led approach.",
+     41
+    ]
+   ],
+   "negative": []
+  }
+ },
+ "6fc365c08e7be923eedfa824bc92e605e094da98ad18e1f54cf71db7392c4a94": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 46,
+   "neutral": 239,
+   "negative": 22
+  },
+  "examples": {
+   "positive": [
+    [
+     "These new technologies help deliver the ‘Jio effect’ across India’s digital ecosystem and provide a strong competitive advantage driving growth, operating leverage and stakeholder returns.",
+     55
+    ],
+    [
+     "This momentum extends beyond cricket; strong growth in engagement across Wimbledon, US Open and Pro Kabaddi League reinforces JioStar as a year-round multi-Sports destination.",
+     50
+    ],
+    [
+     "The business registered an EBITDA of ₹ 76,560 crore growing by 17.8% Y-o-Y on account of higher revenues and operating leverage led margin improvement.",
+     80
+    ]
+   ],
+   "negative": [
+    [
+     "Rapid growth in store networks, digital channels, new energy and supply chain operations may create pressure on leadership capacity, frontline staffing, and specialised capabilities.",
+     55
+    ],
+    [
+     "In FY 2026-27, volatile product and feedstock prices, supply disruptions from the Middle East, Government of India directives on SAED, petrochemical feedstock usage and duty exemption on key petrochemical products may weigh on domestic demand and margins.",
+     52
+    ],
+    [
+     "Due to the dynamic markets, prices of such Commodities fluctuate and can result in Margin Risk.",
+     71
+    ]
+   ]
+  }
+ },
+ "27ca935d0d821b2908e39a74cea338846981a421862f72dda1f69a7993b08ad0": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 298,
+   "negative": 6
+  },
+  "examples": {
+   "positive": [
+    [
+     "Sagility maintains long-standing relationships with leading payers, supported by multi-year contracts, performancelinked contracts that provide revenue visibility.",
+     73
+    ],
+    [
+     "EBITDA Margin (25.8% vs 24.3%) The increase in EBITDA margin was supported by higher forex gains and lowering Stock Appreciation Rights (SAR) costs.",
+     72
+    ],
+    [
+     "Profitability grew at an even faster pace, with Adjusted PAT growing 33.5% in U.S. dollar terms, outpacing revenue through operating leverage and reduced interest costs.",
+     28
+    ]
+   ],
+   "negative": [
+    [
+     "Loss of customer trust due to human rights issues can damage the organization’s reputation, leading to decreased sales and a negative impact on profitability.",
+     121
+    ],
+    [
+     "Healthcare organizations today are operating under sustained pressure from rising costs, greater regulatory complexity, and higher expectations from members and providers.",
+     28
+    ],
+    [
+     "Higher attrition rates lead to increased rehiring costs, loss of productivity, and wage inflation, impacting overall operational efficiency and profitability.",
+     120
+    ]
+   ]
+  }
+ },
+ "1bfabfba6f9289aea1f6cb833c00494f3dc0cc612c1415165bf95b2d55e39f93": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 22,
+   "neutral": 96,
+   "negative": 22
+  },
+  "examples": {
+   "positive": [
+    [
+     "Sales & Marketing During the Financial Year (FY) 2025-26, your Company achieved Saleable Steel sales volume of over 20 million tonnes (MT), registering a growth of about 12% over previous year.",
+     27
+    ],
+    [
+     "Further, the Company has achieved sales of 15.6 lakh tonnes through Tier-II Distributors during FY 2025-26, with a growth of 11% over previous year.",
+     28
+    ],
+    [
+     "This positive outlook is supported by broad-based demand across core steel-consuming sectors.",
+     59
+    ]
+   ],
+   "negative": [
+    [
+     "There was continued stagnation in China as domestic demand contracted by 1-2%, keeping Chinese export prices nearly 50% lower than US domestic prices.",
+     65
+    ],
+    [
+     "During CY2025, Chinese steel producers faced lower domestic infrastructure and construction demand.",
+     57
+    ],
+    [
+     "As per Economic Survey of India 2025-26, the Global economic environment remained uncertain, shaped by geopolitical tensions, trade disruptions and divergent growth and inflation outcomes across major economies.",
+     64
+    ]
+   ]
+  }
+ },
+ "5233a7a1b89c2d05c18f09c2fbf47e23be88642f7f392fda4915ed5819ce7a7e": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 27,
+   "neutral": 368,
+   "negative": 5
+  },
+  "examples": {
+   "positive": [
+    [
+     "India's real GDP grew by 7.7%, firmly establishing the country as the fastest-growing major economy in the world.",
+     27
+    ],
+    [
+     "The industry witnessed growth in new business premiums by 15.7%, driven by strong demand across protection, savings and retirement-oriented products.",
+     71
+    ],
+    [
+     "Average productivity per agent What sets it apart A strong, widespread agency network driving deep customer reach across Tier 2, Tier 3 and rural markets, built on trust-led, personalised engagement.",
+     48
+    ]
+   ],
+   "negative": [
+    [
+     "Global financial markets experienced periodic volatility as central banks maintained a cautious stance amid concerns around energy prices, supply chains and slowing productivity growth. 08 Against this backdrop, India has demonstrated remarkable resilience.",
+     19
+    ],
+    [
+     "Nevertheless, risks such as geopolitical tensions, energy price volatility, trade fragmentation and rising global debt levels may continue to affect market sentiment.",
+     58
+    ],
+    [
+     "Risk Lower renewal rates or poor persistency could impact long-term profitability.",
+     63
+    ]
+   ]
+  }
+ },
+ "4fbd0429ebb851cb8d1de52018266ed9555c5773c6116b42a6f096750e3614d0": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 26,
+   "neutral": 307,
+   "negative": 9
+  },
+  "examples": {
+   "positive": [
+    [
+     "The US maintained strong growth, supported by robust consumer demand and aggressive AI and energy investments.",
+     78
+    ],
+    [
+     "With two-thirds of our country’s population living in rural areas, the segment remains a high-potential growth avenue for the banking sector.",
+     146
+    ],
+    [
+     "During the year, the Bank’s SME segment delivered calibrated growth with improved portfolio quality and enhanced digital integration.",
+     63
+    ]
+   ],
+   "negative": [
+    [
+     "The Global Gross Domestic Product (GDP) growth is projected to slow down, largely on account of the West Asia conflict.",
+     18
+    ],
+    [
+     "The IMF projections are conditional on limited conflict, indicating that the growth outlook is tilted to the downside if peace talks fall short of expectations.",
+     47
+    ]
+   ]
+  }
+ },
+ "e2911eafac1bcff74d30046f08428dbf7ce7f6c0dc6dc7fdd9c78e7103aca95f": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 28,
+   "neutral": 351,
+   "negative": 9
+  },
+  "examples": {
+   "positive": [
+    [
+     "Financial Proof of Resilient Expansion The combination of a strong domestic economy and our time-tested relationship model translated into another year of disciplined and resilient growth.",
+     20
+    ],
+    [
+     "This improvement was driven by strong portfolio growth and an increasing allocation of financing towards lower-carbon assets, particularly electric vehicles.",
+     32
+    ],
+    [
+     "Despite lower volumes, the overall value of demand remained strong, supported by sharply higher prices.",
+     41
+    ]
+   ],
+   "negative": [
+    [
+     "At the same time, factors such as elevated funding costs, intensifying competition and tighter regulatory compliance requirements may exert pressure on margins.",
+     40
+    ],
+    [
+     "Interest Rate Movement: Higher borrowing costs or volatility in the rate environment can compress margins and affect profitability if lending yields do not adjust at the same pace.",
+     42
+    ],
+    [
+     "A Macroeconomic Catalyst for Scale Globally, the year was marked by persistent inflationary pressures, volatile energy markets, and geopolitical uncertainties, leading global GDP growth to moderate to 3.1%.",
+     20
+    ]
+   ]
+  }
+ },
+ "86edd0b8062c90066a407f4c59263a054090695d0a4cdfe65de8aaf14e785571": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 36,
+   "neutral": 238,
+   "negative": 4
+  },
+  "examples": {
+   "positive": [
+    [
+     "Revenues from Emerging Markets grew by 18.8% Y-o-Y to ₹ 111,865 Million driven by growth across multiple markets.",
+     42
+    ],
+    [
+     "While developed markets continue to exhibit high per capita consumption, emerging markets across Asia and Latin America are witnessing relatively faster growth, driven by improved access and rising healthcare awareness.",
+     22
+    ],
+    [
+     "Performance during the year reflected broad-based growth across businesses, supported by improving portfolio mix, disciplined execution and increasing contribution from branded and innovation-led businesses.",
+     13
+    ]
+   ],
+   "negative": [
+    [
+     "Negative: Long-term brand value and growth prospects may suffer if the Company’s products become inaccessible generics and specialty products, or if expansion into new among other priorities.",
+     113
+    ],
+    [
+     "US Formulation sales saw a slight dip of 0.9% to US$ 1,904 Million, with the growth in Innovative Medicines offsetting the decline in Generics business.",
+     14
+    ],
+    [
+     "Net profit margin is lower for year ended March 31, 2026 due to lower revenue during the year.",
+     36
+    ]
+   ]
+  }
+ },
+ "326a5650bfe1d32a3a44526b29e49a1753f5c4ebf628456ce3ba16f9b87e922d": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 18,
+   "neutral": 248,
+   "negative": 10
+  },
+  "examples": {
+   "positive": [
+    [
+     "India continues to be one of the world’s leading and fastestgrowing wind energy markets, supported by ambitious renewable energy targets, rising electricity demand, and a strong domestic manufacturing base.",
+     69
+    ],
+    [
+     "Driven by rapid economic growth, increasing electrification, and rising energy demand, India has emerged as a major force in the global energy landscape.",
+     67
+    ],
+    [
+     "On the energy front, the IEA noted that subdued electricity demand growth in 2025 was largely driven by weather-related effects, suggesting a likely rebound as economic activity and weather conditions normalise.",
+     68
+    ]
+   ],
+   "negative": [
+    [
+     "However, continued volatility in global oil and gas prices could increase import costs, placing pressure on inflation, the trade balance, and the current account.",
+     68
+    ],
+    [
+     "Under an adverse scenario characterised by sustained energy price increases, amplifying inflationary pressures, and tightening financial conditions, global growth could slow to 2.5% in 2026, with inflation rising to 5.4%.",
+     62
+    ],
+    [
+     "Additionally, geopolitical disruptions continue to impact global logistics and supply chains, potentially affecting timelines, and costs.",
+     75
+    ]
+   ]
+  }
+ },
+ "6b90d5f4dd234b9b111d91192bebf07124f4f9d918c58f6e44dadd01b17aae55": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 79,
+   "neutral": 307,
+   "negative": 14
+  },
+  "examples": {
+   "positive": [
+    [
+     "Tata Sampann Gulbarga Tur Dal Tata Sampann staples delivered a strong performance during the year, supported by robust growth in the quick-commerce channels and sustained gains in both value and market share.",
+     40
+    ],
+    [
+     "Coffee Coffee remained a key growth driver through the year delivering 43% revenue growth, supported by improved availability, portfolio actions and brand building.",
+     129
+    ],
+    [
+     "Revenue grew by 15% year-on-year, driven by strong performance across both the Branded and Non-Branded Businesses.",
+     91
+    ]
+   ],
+   "negative": [
+    [
+     "Non-Branded Business reported lower profitability, as margins reverted to the normative levels.",
+     92
+    ],
+    [
+     "During the year, we faced challenges in our portfolio of exports including the international sales of Capital Foods and Organic India due to US tariffs and shipping disruptions due to geopolitical events.",
+     127
+    ],
+    [
+     "Price levels a substantial volatility in terminal prices which had adverse reflect the supply/demand position and as an agricultural impact on the overall input cost for US branded coffee crop, the supply/demand balance may change quickly based business.",
+     170
+    ]
+   ]
+  }
+ },
+ "30a103d130e492c182c6bfd774d44ff0cd63877d30d1e1d5593170879bb23526": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 33,
+   "neutral": 335,
+   "negative": 32
+  },
+  "examples": {
+   "positive": [
+    [
+     "The surge in bar demand was driven by renewed activity in key sectors—particularly construction—supported by the Cabinet’s late-June approval of THB 115 billion (USD 3.5 billion) in stimulus spending aimed at boosting the economy.",
+     245
+    ],
+    [
+     "Tata Steelium, catering to the SME segment, recorded strong growth of ~28%, supported by expanding applications and customer reach.",
+     259
+    ],
+    [
+     "India, in particular, is expected to deliver sustained high single-digit demand growth, supported by broad-based expansion across steel-using sectors.",
+     215
+    ]
+   ],
+   "negative": [
+    [
+     "During FY2025–26, the global steel industry faced macroeconomic headwinds from geopolitical tensions, energy volatility, and regulatory pressures like EU CBAM along with weak Chinese domestic demand, resulting in continued high exports and increased price pressure.",
+     34
+    ],
+    [
+     "During the year, global steel industry remained subdued as production fell 2% to 1.85 billion tonnes in CY2025, driven by China’s slowdown and weak Western demand.",
+     19
+    ],
+    [
+     "D ecrease at NINL was due to lower rebar and pig iron prices and decrease in coke sales volume.",
+     249
+    ]
+   ]
+  }
+ },
+ "d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 17,
+   "neutral": 285,
+   "negative": 8
+  },
+  "examples": {
+   "positive": [
+    [
+     "It is a major driver of the country’s digitalisation efforts, with a strong focus on network expansion, superior customer experience, and continuous digital transformation to enable future growth.",
+     18
+    ],
+    [
+     "Future ready Talent Securing top talent TCS has strengthened advisory and consulting capabilities across key growth areas such as cybersecurity, cloud, and enterprise platforms.",
+     15
+    ],
+    [
+     "On a standalone basis, the revenue from operations for FY 2026 was ₹2,20,938 crore, higher by 2.8% over the previous year’s revenue from operations of ₹2,14,853 crore.",
+     37
+    ]
+   ],
+   "negative": [
+    [
+     "Currency volatility (R) Risk: Volatility in INR, which serves as the functional currency for TCS, against major global currencies may result in fluctuations in reported revenue, profitability and operating margins.",
+     68
+    ],
+    [
+     "Elevated energy prices have weighed on consumer purchasing power and corporate margins, while heightened geopolitical risk has increased financial market 1 World Economic Outlook (Forecast based on information available as of April, 2026) volatility, tightened financial conditions, and dampened investment sentiment globally.",
+     54
+    ],
+    [
+     "Volatile global, political and economic environment (R) Risk The volatility of geo‑political events and macroeconomic changes, such as wars, adverse trade policies and continuing high inflation in major economies can impact client spending and squeeze liquidity.",
+     63
+    ]
+   ]
+  }
+ },
+ "e6f357d974fa9114c9bcee347f14c0c732b23410913e21761181595b74fa5b76": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 16,
+   "neutral": 378,
+   "negative": 6
+  },
+  "examples": {
+   "positive": [
+    [
+     "This performance has been driven by a set of focused initiatives aimed at enhancing productivity and utilisation, integrating portfolio companies more effectively, and increasing the share of high-margin services delivered to clients.",
+     53
+    ],
+    [
+     "Despite a volatile environment, TechM has delivered margin expansion over 10 consecutive quarters, with deal wins exceeding USD 1 billion in successive quarters.",
+     43
+    ],
+    [
+     "This focus is reflected in improved margins, stronger deal momentum, and robust cash generation, alongside enhanced visibility, predictability, and control across the organisation.",
+     59
+    ]
+   ],
+   "negative": [
+    [
+     "Risk and Impact Risk: Risk of revenue growth stagnation due to reduced demand or due to loss of business to competition, plus risk of economic slowdown or recession in global economic growth.",
+     344
+    ],
+    [
+     "This places additional pressure on resources and increases fixed costs related to insurance and community support.",
+     97
+    ],
+    [
+     "The result was operational drag, delayed content delivery, and rising support costs – in an environment where the standard observability playbook was off-limits.",
+     57
+    ]
+   ]
+  }
+ },
+ "03c17c91e6e44c753de6828e83d23acaf0206a90e437987f8a5bffdef8b05dbd": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 48,
+   "neutral": 305,
+   "negative": 6
+  },
+  "examples": {
+   "positive": [
+    [
+     "Mia by Tanishq, a sub brand of Tanishq crossed the ` 2,000 crore milestone during the year, registering a topline growth of over 67%, driven by strong network expansion, innovative product offerings and marketing campaigns.",
+     156
+    ],
+    [
+     "With a full-year total income growth of 14%, the EyeCare division delivered strong momentum, driven by disciplined in-store execution and sustained investments in building future-ready capabilities.",
+     46
+    ],
+    [
+     "Growth was driven by robust demand for higher-ticket products, supported by wedding-led consumption, with activation periods further boosting traction in premium segments.",
+     54
+    ]
+   ],
+   "negative": [
+    [
+     "The ongoing global conflicts and geopolitical tensions continue to contribute to volatility in gold prices, currency movements, and macroeconomic conditions, which may influence consumer sentiment and demand patterns, especially in discretionary segments.",
+     170
+    ],
+    [
+     "However, the external environment is expected to remain volatile, with geopolitical uncertainties, particularly the ongoing conflict in West Asia, potentially impacting consumer sentiment, supply chains and input costs, including precious metals and gemstones.",
+     174
+    ],
+    [
+     "Outlook Gold prices are expected to remain elevated and volatile, given ongoing geopolitical developments and global conflicts leading to macroeconomic uncertainties.",
+     157
+    ]
+   ]
+  }
+ },
+ "88bf67991efaa3f1e5330c67fffde7c2232465f5c7af1478098babbea2af9778": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 27,
+   "neutral": 352,
+   "negative": 21
+  },
+  "examples": {
+   "positive": [
+    [
+     "In the first half of the year, demand relatively muted, consumer sentiment remained cautious, and growth was largely supported by underlying demand trends and festive build-up.",
+     264
+    ],
+    [
+     "We delivered highest-ever sales of ~6.42 lakh cars and SUVs during the year, achieving robust year on year growth of 15.3%, nearly twice the industry average.",
+     11
+    ],
+    [
+     "The passenger vehicle industry grew 8% over FY25 and this growth was broad-based across vehicle segments.",
+     25
+    ]
+   ],
+   "negative": [
+    [
+     "Sales were down 26.8 % compared to the prior year due to the aforementioned demand challenges in China.",
+     267
+    ],
+    [
+     "These changes could disrupt existing supply chains and cause economic losses for TMPVL due to fewer suppliers. 190 TATA MOTORS PASSENGER VEHICLES LIMITED. to cater to its diverse may charge premium consumer base. prices, impacting TMPVL's profit margins.",
+     195
+    ],
+    [
+     "Own Operations: Negative Implications: This risk is expected to negatively impact TMPVL's revenue due to production stoppages resulting from facility damage caused by climatic events.",
+     193
+    ]
+   ]
+  }
+ },
+ "03d8823416aa01815ed7b8b5314846d906dbaa29b467346c961bbce530102571": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 12,
+   "neutral": 155,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "Rising incomes, urbanization, and evolving consumer preferences continue to drive consumption-led growth, creating significant opportunities for the retail sector.",
+     73
+    ],
+    [
+     "Since then, the revenue and profitability run rate has grown by over 2.5 times.",
+     8
+    ],
+    [
+     "This model facilitates a strong organic connection with our customers while at the same time affording better economics.",
+     78
+    ]
+   ],
+   "negative": [
+    [
+     "Talent Risk Heightened competition and sector growth have intensified the imbalance between talent demand and supply.",
+     76
+    ]
+   ]
+  }
+ },
+ "599412cef3b8c7b0756800cbd54b1a539cf83416221ae1640037b821b9b48280": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 42,
+   "neutral": 355,
+   "negative": 3
+  },
+  "examples": {
+   "positive": [
+    [
+     "FY 2025-26 saw strong growth in the portfolio, supported by expansion across 10 states and consistent performance across geographies.",
+     39
+    ],
+    [
+     "Growth during the year was driven by focused retail acquisition, improved branch productivity, new product additions and deeper engagement across institutional segments.",
+     51
+    ],
+    [
+     "Disbursements near the end of the year, from a quarterly perspective, reached an all-time high of ₹5,245 Crores in Q4 FY26, and the combined GL and IL portfolio grew past ₹20,000 Crores.",
+     10
+    ]
+   ],
+   "negative": [
+    [
+     "However, nearterm challenges remain, including tight liquidity, elevated CD ratios and pressure on margins due to slower deposit repricing.",
+     114
+    ],
+    [
+     "However, credit costs have increased marginally to around 0.5%, particularly for private banks.",
+     113
+    ]
+   ]
+  }
+ },
+ "45a82eb8451218715d9f889f3d55b79bc026059bb83bb2f7541a1f8bae16520c": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 19,
+   "neutral": 373,
+   "negative": 8
+  },
+  "examples": {
+   "positive": [
+    [
+     "India enters FY27 with the strongest growth profile among the world's major economies.",
+     123
+    ],
+    [
+     "India’s wires and cables market has grown at a ~13% CAGR over the past five years, driven by expanding electrification, housing demand and infrastructure upgrades.",
+     48
+    ],
+    [
+     "Your Company’s Net Turnover at H 81,080 crore was 14% higher than the previous year led by sales volume growth of 12%.",
+     124
+    ]
+   ],
+   "negative": [
+    [
+     "Private consumption is expected to remain the primary driver of growth, though elevated global oil prices are likely to feed into domestic inflationary pressures.",
+     30
+    ],
+    [
+     "Risk Statement Risk Category Geopolitical Tensions Affecting Operational Continuity Geopolitical tensions, trade disruptions, Operational cross-border conflicts and security-related restrictions may disrupt operations, constrain supply chains, increase input costs and affect workforce mobility across domestic and international operations.",
+     132
+    ],
+    [
+     "Finance Cost Finance cost increased to H 1,630 crore from H 1,465 crore primarily on account of increase in average borrowings.",
+     124
+    ]
+   ]
+  }
+ },
+ "2736b824878e9625a372586e9e784922c4ba7c578e32a3d76244c2a1a1355f52": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 43,
+   "neutral": 331,
+   "negative": 26
+  },
+  "examples": {
+   "positive": [
+    [
+     "Strong gains in the first half of FY2025-26, supported by domestic growth and technology-related optimism, were followed by corrections in the second half as investors reassessed AI-related valuations and responded to escalating tensions in the Middle East.",
+     448
+    ],
+    [
+     "Growth was driven primarily by robust domestic demand, strong private consumption, sustained investment activity, and supportive policy measures.",
+     447
+    ],
+    [
+     "Union Green Vehicle (EV) financing grew by 167.5% to `2,084 crore, driven by rapidly growing EV adoption in India.",
+     385
+    ]
+   ],
+   "negative": [
+    [
+     "Global headwinds stemming from rising geopolitical tensions, elevated commodity prices and supply-chain disruptions, however, pose downside risks to the growth outlook.",
+     448
+    ],
+    [
+     "Notably, elevated gold and silver prices accounted for nearly half of core inflation during the second half of the year, reflecting investor demand for safe-haven assets amidst geopolitical uncertainty.",
+     459
+    ],
+    [
+     "Excess SLR holdings declined from 10.3 per cent to 8.2 per cent of Net Demand and Time Liabilities, indicating greater deployment of resources towards productive lending.",
+     460
+    ]
+   ]
+  }
+ },
+ "e354e92b3343fbed95f86d9a71fc121aa9ca765c391439717f7530fbe57ad762": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 29,
+   "neutral": 174,
+   "negative": 2
+  },
+  "examples": {
+   "positive": [
+    [
+     "This recovery has been further aided by income tax and GST rate-cut led stimulus, which has increased disposable incomes for the middle class and supported demand across markets, driving a gradual revival in discretionary spending and reflecting improving consumer confidence and purchasing power.",
+     45
+    ],
+    [
+     "FY 25 12.3 The strong contribution of our own brands, industry-leading same-store sales growth and a robust supply chain further strengthen our ability to deliver value consistently.",
+     31
+    ],
+    [
+     "These private brands have grown into a powerful engine of value creation, contributing 74.1% of total revenue.",
+     55
+    ]
+   ],
+   "negative": [
+    [
+     "These developments are contributing to increased input costs, shifting trade routes and greater policy uncertainty with implications of inflation on global growth.",
+     53
+    ]
+   ]
+  }
+ },
+ "48f0612b11ccd1883d229d9c6ae3fcc0de65c6ae6bc6034b562884ecbbd5afd9": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 12,
+   "neutral": 382,
+   "negative": 6
+  },
+  "examples": {
+   "positive": [
+    [
+     "This growth was primarily driven by revenue from acquisitions completed during the year and higher revenue from a few select customers in India.",
+     40
+    ],
+    [
+     "As a result of the above, segment results as a percentage of our revenue from our IT Services segment increased by 15 bps, from 17.07% to 17.22%.",
+     39
+    ],
+    [
+     "Your Company’s net profit increased to H 121,296 Million in the current year as against H 109,131 Million in the previous year, recording an increase of 11.15%.",
+     109
+    ]
+   ],
+   "negative": [
+    [
+     "Technology on its own does not solve for regulatory complexity, margin pressure, operating risk, supply chain volatility, or changing customer expectations.",
+     27
+    ],
+    [
+     "Value chain: Carbon pricing raises vendor costs, increasing service delivery costs and margin pressure.",
+     107
+    ],
+    [
+     "Cost of Revenues: Cost of revenues increased by 6.21% in absolute terms.",
+     38
+    ]
+   ]
+  }
+ },
+ "66f966a96d2ea2fd553576208545282a893cd7367e33c468024cc09e18169435": {
+  "model": "trained model v2",
+  "counts": {
+   "positive": 46,
+   "neutral": 343,
+   "negative": 11
+  },
+  "examples": {
+   "positive": [
+    [
+     "Even on an Average Quarterly Balance (AQB) basis, the CASA growth was strong at 11.2%.",
+     142
+    ],
+    [
+     "YES BANK’s profitability trajectory continued to strengthen in FY 2025-26, with the Bank delivering a Net Profit of ` 3,476 crore, a robust 44.5% Y-O-Y growth.",
+     121
+    ],
+    [
+     "RBI expects GDP growth for FY27 at 6.6%, implying India retains its position as the fastest growing economy of the world.",
+     144
+    ]
+   ],
+   "negative": [
+    [
+     "Merchandise exports remained subdued, growing by 0.9%, reflecting weak global demand and geopolitical uncertainty.",
+     127
+    ],
+    [
+     "Geopolitical developments, shifting trade Financial Market Conditions WORKFORCE relationships, supply-chain disruptions and volatile Monetary policy across major economies remained commodity prices continued to shape global economic influenced by inflation and growth considerations, as activity.",
+     28
+    ],
+    [
+     "More recent diplomatic developments in West Asia contributed to some moderation in oil prices; however, the global growth outlook remains subject to risks from elevated public debt, persistent inflationary pressures and the evolving monetary policy stance of major central banks.",
+     126
+    ]
+   ]
+  }
+ }
+}

@@ -189,7 +189,8 @@ def test_headlines_must_name_the_company(app, monkeypatch):
     from arthanetra import service
     original = service.fetch_headlines
     fake = news("Infosys profit rises 1 , 200 %", "Infosys profit rises 1,200%!", "Wipro shares fall",
-                "INFY falls after weak results", "Tech stocks slump")
+                "INFY falls after weak results", "Tech stocks slump",
+                "Stock to buy today: Infosys", "Infosys techie robbed on the road")
     monkeypatch.setattr(service, "fetch_headlines", lambda s, c, x: original(s, c, x, fake))
     assert app.update_news("INFY") == 2
     tone = app.news_tone("INFY")

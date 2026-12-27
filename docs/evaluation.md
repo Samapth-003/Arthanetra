@@ -1,21 +1,72 @@
 # Evaluation
 
-First measured on 26 December 2026 with 15 real reports from 7 companies, and again on
-27 December 2026 after the 2025-26 annual reports of 89 companies were read. The
-expected answers for the project targets are in `eval/cells.csv` and `eval/questions.csv`.
-They were read from the PDFs with a separate tool (`pdftotext`), not with this app.
+Measured on 26, 27 and 28 December 2026. The first part is about version 2, with quarterly
+results. The parts after it are about annual reports, answers and sentiment.
 
 ## The short version
 
-- After fixes, the app meets every target in the project brief.
-- **On 42 reports it had never seen, it found 78% of the main figures**, held 9% for
-  review and missed 13%. The version of 26 December found 33% in the same reports.
-- Two of those 394 figures were wrong. Both came from one report.
-- After fixes for what those reports showed, it finds 95% in all 89 reports. That is not
-  an unseen score, because the fixes were made with these reports open.
+- **Quarterly results:** the app reads 158 filings of 90 companies. In the latest filing of each
+  company, 98% of the main figures passed every check. In the 66 earlier ones it is 96%.
+- The four quarters of 2025-26 add up to the annual report in 168 of 171 cases. In the other
+  three, the company changed its earlier figures after a merger or a demerger, or the
+  difference is about 2%.
+- These are not unseen scores. The reader was improved with these filings open.
+- On 42 annual reports it had never seen, the app found 78% of the main figures. After fixes it
+  finds 95% in 89 reports.
 - The sentiment model is right for 80% of Indian headlines and 78% of report sentences
   that it had never seen.
-- Keyword search did slightly better than semantic search on these questions.
+
+## Quarterly results
+
+| | Filings | Main figures that passed |
+|---|---|---|
+| Latest filing of each company | 90 | 3,677 of 3,754 (98%) |
+| Earlier filings | 66 | 2,184 of 2,286 (96%) |
+
+Two older filings of TCS are in the app too, but not in this table. The main figures are
+revenue, profit before tax, net profit and earnings per share. For a bank they are total
+income, net profit and earnings per share. Each is counted for every period in the filing,
+for the group and for the company alone.
+
+**What "passed" means.** The app checks every figure against others before it shows it:
+
+1. This quarter and the quarter before must make up the half year.
+2. Revenue and other income must make up total income.
+3. Profit divided by earnings per share is the number of shares, which must stay about the same.
+4. The full-year column must agree with the annual report.
+5. A quarter's revenue must be a sensible part of a year's revenue.
+
+**An independent check.** Two comparisons use figures from different documents:
+
+| Comparison | Agree |
+|---|---|
+| Four quarters of 2025-26 against the annual report | 168 of 171 |
+| Full-year figures printed in the filings against the annual reports (within 1%) | 1,051 of 1,068 |
+
+The three that do not add up are JSW Steel and Tata Motors Passenger Vehicles, each for the
+company alone (a merger and a demerger), and Sagility (2.2%). Most of the 17 other differences
+are earlier years that the company restated, or another definition of revenue or tax.
+
+**What this work found:**
+
+- About 20 of the documents that a search gave were from another company of the same group, or
+  were presentations and newspaper pages. Two of them looked right in every way except the numbers. The app now refuses a
+  filing whose yearly figures are far from the annual report of the company.
+- A scan can lose the first digit or the decimal point. The app read Eternal's 17,292 as 7,292. The
+  annual report and the other three quarters show the right number, so it is worked out from them.
+- A filing can print the same figures three times, once in a short table for newspapers. For
+  L&T Finance the app first took a profit from the short table, which it had read wrongly. It
+  now prefers the fullest table. This was found by letting the app fetch the same filing again
+  and comparing the two readings.
+- Banks print profit before and after the minority shareholders' part. The app takes the same line
+  as the annual report.
+
+**Fetching by itself.** On a fresh installation, the filing of L&T Finance was removed and then
+fetched again the way new results are. It took two minutes with OCR, and every figure of
+the main table came out the same.
+
+**What is still missing:** the group's profit of Inox Wind, because the scan lost two rows.
+The quarters that are not in the app are listed in the README.
 
 ## Results against the targets
 
@@ -133,9 +184,9 @@ questions are too few to say which method is better in general.
 
 ## Optional parts
 
-- **OCR.** The two scanned TCS quarterly results gave 103 figures that wait for review.
-  In the first of them, 35 of 78 figures passed the checks automatically. OCR
-  accuracy was not scored against expected values: **pending**.
+- **OCR** is now part of the normal installation, because most results filings are scans. The
+  section on quarterly results shows how many figures pass the checks. The letters of the
+  labels were not scored.
 - **Language model.** Qwen2.5-1.5B-Instruct was tried on two questions, as a check that
   it works. One draft was cited, checked and shown. Its accuracy over the full
   question set was not measured: **pending**. The scores above do not use it.
@@ -187,11 +238,14 @@ sentences. The two examples found earlier in HDFC Bank's 2024-25 report, on PDF 
 
 ## The app on Windows
 
-On 27 December 2026 GitHub Actions followed the README on a clean Windows computer. It installed
-the app, imported four real reports of ITC and HDFC Bank, answered a question, downloaded
-120 days of prices, and opened all eight screens in a browser without an error. The news service
-was busy each time, so headlines were not tested on Windows. The workflow is
+On 27 December 2026 GitHub Actions followed the README of **version 1** on a clean Windows computer.
+It installed the app, imported four real reports, answered a question, downloaded 120 days of
+prices, and opened all eight screens in a browser without an error. The workflow is
 `.github/workflows/windows-app.yml`, and each run keeps its pictures.
+
+**Version 2 has not run on Windows yet.** The same workflow, changed for the new pages, tests it when
+it is pushed to GitHub. On Linux, `scripts/check_screens.py` opened all seven screens without an
+error, starting from an empty library.
 
 A person has not used the app on Windows yet.
 
@@ -200,7 +254,8 @@ A person has not used the app on Windows yet.
 - The exact `consolidated.pdf` on infosys.com. The site refused the download (status
   403). The same statement was tested in the full annual report filed with BSE: it is
   PDF page 277 there, printed page 304.
-- Quarterly and yearly results statements, except three from TCS.
+- Quarterly results on unseen filings. The next ones come in January 2027, and that will be the
+  first real test.
 - Labels by a finance expert for sentiment in reports.
 
 ## How scoring works

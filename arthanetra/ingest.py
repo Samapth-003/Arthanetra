@@ -11,6 +11,7 @@ import shutil
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 from sqlalchemy import delete, select
@@ -23,6 +24,7 @@ from .errors import DuplicateReport, InvalidDocument, NotAvailable, NotFound
 from .extraction import ocr
 from .extraction.model import EMBEDDED_OCR, PageText, group_lines
 from .extraction.reader import assign_printed_pages, check_signature, read_pdf
+from .extraction.results import belongs_to_another, looks_like_results, read_results, stated_quarter
 from .extraction.statements import FactCandidate, extract_facts, fiscal_year_of, match_title
 from .extraction.verify import check_issuer, is_synthetic, reporting_standard
 from .numbers import to_crore
@@ -57,7 +59,7 @@ class Importer:
     def __init__(self, settings: Settings, database: Database, embedder=None,
                  ocr_factory: Callable[[], ocr.OcrEngine] | None = None):
         self.settings, self.database, self.embedder = settings, database, embedder
-        self._ocr_factory = ocr_factory or (lambda: ocr.PaddleEngine(settings))
+        self._ocr_factory = ocr_factory or (lambda: ocr.RapidEngine(settings))
         self._ocr_available = ocr_factory is not None or ocr.ocr_installed()
         self._engine: ocr.OcrEngine | None = None
 
@@ -78,8 +80,21 @@ class Importer:
             catalogue = [(c.symbol, c.name) for c in session.scalars(select(Company))]
 
         pages = read_pdf(path, self.settings)
-        pages, ocr_count, unread = self._read_scans(path, pages)
-        facts = extract_facts(pages, profile, annual=request.filing_type != "quarterly_results")
+        quarterly = request.filing_type == "quarterly_results"
+        pages, ocr_count, unread = self._read_scans(path, pages, quarterly)
+        if quarterly:
+            quarter = request.period_end or stated_quarter(pages)
+            if quarter is None:
+                raise InvalidDocument("This document does not say which quarter it covers.")
+            known = self._yearly_figures(company_id, quarter)
+            facts = read_results(pages, profile, quarter, known)
+            if not facts:
+                raise InvalidDocument("No table of quarterly results was found in this document.")
+            if belongs_to_another(facts, known):
+                raise InvalidDocument("The yearly figures do not fit the annual report of this company, so this is "
+                                      "probably the filing of another one.")
+        else:
+            facts = extract_facts(pages, profile, annual=True)
         issuer = check_issuer(pages, symbol, catalogue)
         chunks = chunk_pages(pages)
 
@@ -112,13 +127,7 @@ class Importer:
                 session.flush()
                 for candidate in facts:
                     session.add(_to_fact(candidate, company_id, report))
-                for chunk in chunks:
-                    x0, y0, x1, y1 = chunk.bbox
-                    session.add(Passage(
-                        company_id=company_id, report_id=report.id, page_index=chunk.page_index,
-                        printed_page=chunk.printed_page, heading=chunk.heading, text=chunk.text,
-                        scope=chunk.scope, method=chunk.method, suspicious=chunk.suspicious,
-                        x0=x0, y0=y0, x1=x1, y1=y1))
+                session.add_all(_to_passage(c, company_id, report.id) for c in chunks)
                 session.flush()
                 if problems:
                     report.status, report.status_note = "quarantined", " ".join(problems)
@@ -136,11 +145,36 @@ class Importer:
         self.embed_report(report_id)
         return report_id
 
-    def _read_scans(self, path: Path, pages: list[PageText]) -> tuple[list[PageText], int, int]:
+    def add_text(self, report_id: int, path: Path) -> int:
+        """Store the words of a report whose figures are already known. Returns the number of passages."""
+        chunks = chunk_pages(read_pdf(path, self.settings))
+        with self.database.session() as session:
+            report = get_report(session, report_id)
+            session.execute(delete(Passage).where(Passage.report_id == report_id))
+            session.add_all(_to_passage(c, report.company_id, report_id) for c in chunks)
+        self.embed_report(report_id)
+        return len(chunks)
+
+    def _yearly_figures(self, company_id: int, quarter: date) -> dict[str, dict[str, Decimal]]:
+        """Figures of the last full year from the annual report, used to check the results table."""
+        year_end = date(quarter.year, 3, 31)  # the filing for March prints the year that ends with it
+        known: dict[str, dict[str, Decimal]] = {}
+        with self.database.session() as session:
+            for fact in session.scalars(select(Fact).join(Report).where(
+                    Fact.company_id == company_id, Fact.months == 12, Fact.period_end == year_end,
+                    Report.filing_type == "annual_report", Report.superseded.is_(False),
+                    Fact.review_status.in_(("validated", "corrected")))):
+                if fact.unit == "crore" and fact.value:
+                    known.setdefault(fact.scope, {}).setdefault(fact.metric_key, fact.value)
+        return known
+
+    def _read_scans(self, path: Path, pages: list[PageText], quarterly: bool = False
+                    ) -> tuple[list[PageText], int, int]:
         """OCR pages with no usable text, then scans of financial statements."""
         blank = [p.index for p in pages if p.needs_ocr]
         scanned = [p.index for p in pages if p.method == EMBEDDED_OCR
-                   and any(match_title(line) for line in group_lines(p.words)[:16])]
+                   and (looks_like_results(p) if quarterly
+                        else any(match_title(line) for line in group_lines(p.words)[:16]))]
         wanted = (blank + scanned)[: self.settings.ocr_max_pages]
         if not (self.settings.ocr_enabled and self._ocr_available and wanted):
             return pages, 0, len(blank)
@@ -268,6 +302,13 @@ def _to_fact(c: FactCandidate, company_id: int, report: Report) -> Fact:
         review_note=" ".join(dict.fromkeys(c.problems)))
 
 
+def _to_passage(chunk, company_id: int, report_id: int) -> Passage:
+    x0, y0, x1, y1 = chunk.bbox
+    return Passage(company_id=company_id, report_id=report_id, page_index=chunk.page_index,
+                   printed_page=chunk.printed_page, heading=chunk.heading, text=chunk.text, scope=chunk.scope,
+                   method=chunk.method, suspicious=chunk.suspicious, x0=x0, y0=y0, x1=x1, y1=y1)
+
+
 def get_report(session: Session, report_id: int) -> Report:
     report = session.get(Report, report_id)
     if report is None:
@@ -286,7 +327,7 @@ def refresh_status(session: Session, report: Report) -> None:
         notes.append("1 figure waits for review." if waiting == 1 else f"{waiting} figures wait for review.")
     if report.unread_pages:
         pages = "1 page is" if report.unread_pages == 1 else f"{report.unread_pages} pages are"
-        notes.append(f"{pages} not readable as text. Install OCR to read more.")
+        notes.append(f"{pages} not readable as text.")
     report.status = "needs_review" if waiting or not states else "ready"
     report.status_note = " ".join(notes)
 
@@ -312,8 +353,6 @@ def refresh_restatements(session: Session, company_id: int) -> None:
 
 def rounding_allowance(*facts: Fact):
     """Two prints of one figure may differ by their rounding, and no more."""
-    from decimal import Decimal
-
     total = Decimal(0)
     for fact in facts:
         decimals = max(0, -fact.raw_value.as_tuple().exponent) if fact.raw_value is not None else 0

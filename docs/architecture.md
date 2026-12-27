@@ -2,10 +2,10 @@
 
 ```mermaid
 flowchart TB
-    subgraph Entry["Three ways in"]
-        UI["Streamlit app<br/>arthanetra/ui"]
-        API["FastAPI<br/>api.py"]
+    subgraph Entry["Ways in"]
+        UI["Streamlit app, three pages<br/>arthanetra/ui"]
         CLI["Command line<br/>cli.py"]
+        API["Web API, optional<br/>api.py"]
     end
     SVC["Service layer<br/>service.py"]
     UI --> SVC
@@ -15,7 +15,8 @@ flowchart TB
     subgraph Import["Importing a report"]
         FETCH["Approved HTTPS sites only<br/>fetch.py"]
         READ["PDF reader in a separate process<br/>extraction/reader.py, worker.py"]
-        OCR["PaddleOCR, optional<br/>extraction/ocr.py"]
+        OCR["OCR for scanned pages<br/>extraction/ocr.py"]
+        RESULTS["Quarterly results table<br/>extraction/results.py"]
         STAT["Statement finder<br/>extraction/statements.py, metrics.py"]
         VERIFY["Issuer and accounting checks<br/>extraction/verify.py"]
         CHUNK["Passages and vectors<br/>retrieval/chunk.py, embed.py"]
@@ -23,6 +24,8 @@ flowchart TB
     SVC --> FETCH --> READ
     SVC --> READ
     READ -- "pages with no usable text" --> OCR --> STAT
+    OCR --> RESULTS
+    READ -- "quarterly filing" --> RESULTS --> VERIFY
     READ --> STAT --> VERIFY
     READ --> CHUNK
 
@@ -48,6 +51,10 @@ flowchart TB
     CHECK -- "failed: use the excerpts" --> OUT
     NUM --> OUT
     DB --> NUM
+    STARTER["Figures that come with the app<br/>data/starter, starter.py"] --> DB
+    FEED["BSE announcements feed<br/>feeds.py, updates.py"] -- "new results" --> FETCH
+    DB --> CHANGE["Quarter against quarter, year against year<br/>changes.py, picture.py"]
+    CHANGE -- "company page and list" --> UI
     PRICE["BSE daily price files<br/>market.py"] --> DB
     NEWS["GDELT headlines<br/>sentiment.py"] --> DB
     SVC -- "company page" --> TONE["Price analysis and tone<br/>market.py, sentiment.py"]
@@ -69,12 +76,20 @@ flowchart TB
 - **Everything hangs off the report.** Figures, passages and vectors are deleted by
   the database when their report is deleted. Saved model answers for that company
   are cleared at the same time.
-- **Uncertain means not used.** A figure that fails a check waits in the review
-  queue. Charts, answers and exports use only validated or corrected figures.
+- **Uncertain means not used.** A figure that fails a check is stored with the reason,
+  but charts, tables and answers use only figures that passed.
+- **Figures travel, PDFs do not.** The project holds the figures and the links in
+  `data/starter`. A PDF is downloaded only when its page or its text is needed, and its
+  checksum must match the file that was read.
+- **One rule for every change.** `change()` in `changes.py` decides between up, down and
+  little changed. No page has its own version.
+- **Fetching runs beside the page.** `updates.py` uses background threads, so the app opens
+  at once and a site that does not answer cannot block it.
 
 ## Security limits
 
-The app listens only on `127.0.0.1`. Reading needs no sign-in, because only
-someone using this computer can reach it. Adding, reviewing and deleting need the
-administrator password. This is not enough protection for a public server: that
+The app listens only on `127.0.0.1`. It needs no sign-in, because only someone using
+this computer can reach it. In the optional web API, adding, reviewing and deleting need
+an administrator password. `fetch.py` contacts only the approved HTTPS sites
+and checks every redirect. This is not enough protection for a public server: that
 would also need HTTPS, user accounts and rate limits.

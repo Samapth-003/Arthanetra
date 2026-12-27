@@ -44,7 +44,7 @@ One row is one cell of a financial statement.
 | scope | `consolidated` (whole group), `standalone` (parent company) or `unknown` |
 | scope_basis | Whether the page states the scope or it was worked out |
 | period_end | Last day of the period |
-| months | 12 for a year, 3 for a quarter, 0 for a balance on one date |
+| months | 12 for a year, 3 for a quarter, 6 and 9 for the year so far, 0 for a balance on one date |
 | fiscal_year | As in `reports` |
 | currency, original_unit | As printed, for example INR and `million` |
 | raw_text, raw_value | The cell exactly as printed, and as a number |
@@ -52,7 +52,7 @@ One row is one cell of a financial statement.
 | page_index | PDF page, counting from 1 |
 | printed_page | Page number printed on the page, which is often different |
 | x0, y0, x1, y1, label_x0 | Position of the cell and of its label on the page |
-| method | `direct_text`, `embedded_ocr` (text layer of a scan) or `paddle_ocr` |
+| method | `direct_text`, `embedded_ocr` (text layer of a scan) or `ocr` |
 | confidence | OCR confidence. 1 for direct text |
 | is_comparative | True for an earlier period printed beside the main one |
 | restated | True if another report shows a different value for the same period |
@@ -70,7 +70,8 @@ One row is one cell of a financial statement.
 | answer_cache | Saved language-model drafts, by company |
 | prices | Open, high, low, close and volume of each company on each BSE trading day, as published |
 | market_days | Which daily price files were read, and which days were holidays |
-| headlines | News headlines that name the company: title, site, link and time |
+| headlines | News headlines that name the company: title, site, link and time. Trading tips and crime stories are left out |
+| tone_summaries | What the page shows about the tone of an annual report: the counts and the strongest sentences |
 | tones | Tone of each report sentence that was classified, with its method (`trained model v2`, `word list` or FinBERT). Deleted with the report |
 | batch_items | Result of each row of the last batch import |
 | audit_log | Imports, deletions, releases and reviews |
@@ -97,7 +98,17 @@ Per-share values and percentages are never converted.
 | Total borrowings (calculated) | Non-current borrowings + current borrowings |
 | Net interest income (calculated) | Interest earned − interest expended |
 
+## Files in `data/starter`
+
+| File | Meaning |
+|---|---|
+| reports.csv | One row for each official filing: company, period, link, checksum and number of pages |
+| figures.csv | One row for each figure: filing number, metric, scope, period, months, the printed number and unit, and its page and position |
+| tone.json | The tone summary of each annual report |
+
 ## Metrics
+
+"Quarterly results" in the note means that the row is read only from quarterly filings.
 
 | Key | Name | Company types | Statement | Note |
 |---|---|---|---|---|
@@ -106,6 +117,10 @@ Per-share values and percentages are never converted.
 | total_income | Total income | industrial, insurer, nbfc | profit_loss | Revenue from operations plus other income. |
 | total_expenses | Total expenses | industrial, insurer, nbfc | profit_loss | All expenses before tax. |
 | profit_before_tax | Profit before tax | industrial, insurer, nbfc | profit_loss | Profit after exceptional items and before tax. |
+| finance_costs | Interest cost | industrial, nbfc | profit_loss | Interest and other costs of borrowing. Quarterly results. |
+| depreciation | Depreciation | industrial, nbfc | profit_loss | The yearly wear of buildings, machines and software. Quarterly results. |
+| tax_expense | Tax | industrial, insurer, nbfc | profit_loss | Income tax for the period. Quarterly results. |
+| bank_profit_before_tax | Profit before tax (bank) | bank | profit_loss | Profit after provisions and before tax. Quarterly results. |
 | profit_for_year | Profit for the period | industrial, insurer, nbfc | profit_loss | Total profit after tax, including the minority shareholders' part. |
 | profit_attributable_owners | Profit attributable to owners | industrial, insurer, nbfc | profit_loss | The part of profit that belongs to the parent company's shareholders. |
 | eps_basic | Earnings per share, basic | bank, industrial, insurer, nbfc | profit_loss | Profit per share. Kept in rupees, never converted to crore. |

@@ -44,13 +44,15 @@ class Settings(BaseSettings):
     download_timeout_seconds: int = 120
     download_pause_seconds: float = 3.0
 
-    # Optional OCR.
+    # Scanned pages.
     ocr_enabled: bool = True
     ocr_max_pages: int = 30
-    ocr_dpi: int = 150
+    ocr_dpi: int = 200
     ocr_min_confidence: float = 0.95
-    ocr_det_model: str = "PP-OCRv5_mobile_det"
-    ocr_rec_model: str = "en_PP-OCRv5_mobile_rec"
+
+    # What the app fetches by itself while it is open: share prices and new results.
+    auto_update: bool = True
+    check_results_minutes: int = 30
 
     # Optional semantic search and language model.
     semantic_enabled: bool = True

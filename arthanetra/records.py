@@ -59,6 +59,15 @@ def trusted_facts(session: Session, company: Company, metric_key: str | None = N
     return list(session.scalars(statement.order_by(Fact.period_end, Fact.id)))
 
 
+def all_trusted_facts(session: Session, metric_keys: set[str]) -> list[Fact]:
+    """The same rule for every company at once, for the list of companies."""
+    return list(session.scalars(
+        select(Fact).join(Report).options(joinedload(Fact.report))
+        .where(Report.status.in_(("ready", "needs_review")), Report.superseded.is_(False),
+               Report.is_synthetic.is_(False), Fact.review_status.in_(TRUSTED), Fact.period_end.is_not(None),
+               Fact.metric_key.in_(metric_keys))))
+
+
 def series(facts: list[Fact], metric_key: str, scope: str, months: int) -> list[Point]:
     """One point per period, oldest first, with differing reports kept beside it."""
     groups: dict[date, list[Fact]] = {}

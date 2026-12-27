@@ -14,3 +14,6 @@ argon2-cffi==25.1.0
 pdfplumber==0.11.11
 pypdfium2==5.16.1
 pillow==13.0.0
+# Reads scanned pages. The models come inside the package.
+rapidocr==3.10.1
+onnxruntime==1.32.0

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from statistics import median
 
-DIRECT, EMBEDDED_OCR, PADDLE_OCR = "direct_text", "embedded_ocr", "paddle_ocr"
+DIRECT, EMBEDDED_OCR, OCR = "direct_text", "embedded_ocr", "ocr"
 
 
 @dataclass(slots=True)

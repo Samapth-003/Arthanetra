@@ -21,31 +21,53 @@ def _service():
 
 
 def cmd_init(_args) -> int:
-    settings = get_settings()
-    password = ensure_password(settings)
     service = _service()
-    print(f"Database ready: {settings.db_path}")
-    print(f"Companies in the catalogue: {len(service.companies())}")
-    if password:
-        print(f"Administrator password: {password}")
-        print("It is stored in the .env file, which Git ignores.")
+    added = service.load_starter()
+    if added:
+        print(f"Added the figures of {added} official filings that come with the app.")
+    print(f"Ready: {len(service.companies())} companies. Database: {service.settings.db_path}")
+    return 0
+
+
+def cmd_password(_args) -> int:
+    password = ensure_password(get_settings())
+    print(f"Administrator password of the API: {password}" if password
+          else "A password is already set. It is stored in the .env file, which Git ignores.")
+    return 0
+
+
+def cmd_update(_args) -> int:
+    service = _service()
+    for filing, status in service.fetch_new_results():
+        print(f"{status:12} {filing.symbol:12} {filing.title}", flush=True)
+    return cmd_prices(argparse.Namespace(days=380))
+
+
+def cmd_save_starter(_args) -> int:
+    from . import starter
+
+    service = _service()
+    reports, figures = starter.save(service.database, service.settings.seed_dir / "starter")
+    print(f"Saved {figures} figures from {reports} filings to data/starter.")
     return 0
 
 
 def cmd_start(args) -> int:
     settings = get_settings()
     cmd_init(args)
-    api = [sys.executable, "-m", "uvicorn", "arthanetra.api:create_app", "--factory",
-           "--host", settings.host, "--port", str(settings.api_port), "--log-level", "warning"]
-    interface = [sys.executable, "-m", "streamlit", "run", str(PROJECT_ROOT / "arthanetra" / "ui" / "app.py"),
+    commands = [[sys.executable, "-m", "streamlit", "run", str(PROJECT_ROOT / "arthanetra" / "ui" / "app.py"),
                  "--server.address", settings.host, "--server.port", str(settings.ui_port),
-                 "--server.headless", "true" if args.no_browser else "false"]
+                 "--server.headless", "true" if args.no_browser else "false"]]
     print(f"\nOpen the app:  http://{settings.host}:{settings.ui_port}")
-    print(f"API documents: http://{settings.host}:{settings.api_port}/docs")
+    if args.with_api:
+        cmd_password(args)
+        commands.append([sys.executable, "-m", "uvicorn", "arthanetra.api:create_app", "--factory", "--host",
+                         settings.host, "--port", str(settings.api_port), "--log-level", "warning"])
+        print(f"API documents: http://{settings.host}:{settings.api_port}/docs")
     print("Press Ctrl+C to stop.\n")
-    # Treat "terminate" like Ctrl+C, so the two servers are never left running.
+    # Treat "terminate" like Ctrl+C, so no server is left running.
     signal.signal(signal.SIGTERM, signal.default_int_handler)
-    processes = [subprocess.Popen(c, cwd=PROJECT_ROOT) for c in (api, interface)]
+    processes = [subprocess.Popen(c, cwd=PROJECT_ROOT) for c in commands]
     try:
         while all(p.poll() is None for p in processes):
             time.sleep(0.5)
@@ -147,10 +169,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="arthanetra", description="Read published Indian corporate reports.")
     commands = parser.add_subparsers(dest="command", required=True)
     add = lambda name, function, text: _command(commands, name, function, text)  # noqa: E731
-    add("init", cmd_init, "Create the database and administrator password.")
-    start = add("start", cmd_start, "Start the app and the API.")
+    add("init", cmd_init, "Create the database and add the figures that come with the app.")
+    start = add("start", cmd_start, "Start the app. It fetches prices, headlines and new results by itself.")
     start.add_argument("--no-browser", action="store_true")
-    one = add("import", cmd_import, "Import one PDF from this computer.")
+    start.add_argument("--with-api", action="store_true", help="Also start the web API, for programmers.")
+    add("update", cmd_update, "Fetch new results and share prices now, without opening the app.")
+    add("password", cmd_password, "Create the administrator password that the web API asks for.")
+    add("save-starter", cmd_save_starter, "Write the stored figures to data/starter, for sharing the app.")
+    one = add("import", cmd_import, "Read one PDF from this computer. The app itself never needs this.")
     one.add_argument("symbol")
     one.add_argument("file")
     one.add_argument("--type", default="annual_report",

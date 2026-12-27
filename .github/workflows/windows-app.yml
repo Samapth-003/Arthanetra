@@ -1,5 +1,5 @@
-# Follows the README on a clean Windows computer: installs the app, downloads real
-# reports, starts it and opens every screen. The pictures are kept with the run.
+# Follows the README on a clean Windows computer: installs the app, starts it and
+# opens every page. The pictures are kept with the run.
 name: Windows app
 on:
   workflow_dispatch:
@@ -27,17 +27,13 @@ jobs:
           .\.venv\Scripts\Activate.ps1
           python -m pip install -r requirements.txt playwright
           python -m playwright install chromium
-          python -m arthanetra init | Select-Object -First 2
-      - name: Download and read real reports
-        run: |
-          .\.venv\Scripts\Activate.ps1
-          python -m arthanetra batch ITC HDFCBANK
+          python -m arthanetra init
           python -m arthanetra coverage
-          python -m arthanetra ask ITC "What was consolidated profit after tax in FY2025-26?"
-      - name: Share prices
+      - name: New results and share prices
         run: |
           .\.venv\Scripts\Activate.ps1
           python -m arthanetra prices --days 120
+          python -m arthanetra ask ITC "What was consolidated profit after tax in FY2025-26?"
       - name: Headlines
         continue-on-error: true  # GDELT is often busy
         run: |

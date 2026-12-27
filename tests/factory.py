@@ -19,6 +19,7 @@ class Statement:
     unit: str = "(Rs. in crore)"
     columns: tuple[str, ...] = ("March 31, 2025", "March 31, 2024")
     span: str = "Year ended"
+    gap: float = 95  # distance between two columns
 
 
 @dataclass
@@ -43,6 +44,20 @@ BANK_INCOME = [("I. INCOME",), ("Interest earned", "5,000", "4,000"), ("Other in
                ("Operating expenses", "1,500", "1,200"), ("Provisions and contingencies", "500", "400"),
                ("Total", "5,000", "4,100"), ("III. PROFIT",), ("Net profit for the year", "1,000", "800")]
 
+# This quarter, the quarter before, the same quarter last year, the two half years, the last full year.
+QUARTER = [("Revenue from operations", "330", "300", "310", "630", "600", "1,200"),
+           ("Other income", "30", "25", "20", "55", "45", "100"),
+           ("Total income", "360", "325", "330", "685", "645", "1,300"),
+           ("Finance costs", "12", "11", "10", "23", "20", "41"),
+           ("Depreciation and amortisation expense", "20", "19", "18", "39", "36", "72"),
+           ("Total expenses", "240", "225", "230", "465", "450", "900"),
+           ("Profit before tax", "120", "100", "100", "220", "195", "400"),
+           ("Total tax expense", "30", "25", "25", "55", "50", "100"),
+           ("Profit for the period", "90", "75", "75", "165", "145", "300"),
+           ("Earnings per share (face value Rs. 5 each)",),
+           ("Basic (in Rs.)", "9.00", "7.50", "7.50", "16.50", "14.50", "30.00"),
+           ("Diluted (in Rs.)", "8.90", "7.40", "7.40", "16.30", "14.30", "29.70")]
+
 
 def standard(company: str = "Infosys Limited", **changes) -> Report:
     """A report with consolidated and standalone statements that add up."""
@@ -58,8 +73,21 @@ def standard(company: str = "Infosys Limited", **changes) -> Report:
     return report
 
 
-def _columns(count: int) -> list[float]:
-    return [WIDTH - 60 - 95 * (count - 1 - i) for i in range(count)]
+def quarterly(rows: list[tuple] | None = None, title: str = "Statement of Consolidated Financial Results",
+              **changes) -> Statement:
+    """The results table for July to September 2025, with its six columns."""
+    return Statement(title, rows or QUARTER, **{
+        "columns": ("30-09-2025", "30-06-2025", "30-09-2024", "30-09-2025", "30-09-2024", "31-03-2025"),
+        "span": "Quarter ended / Half year ended / Year ended", "gap": 58, **changes})
+
+
+def results_filing(*statements: Statement, company: str = "Infosys Limited") -> Report:
+    return Report(company, list(statements) or [quarterly()],
+                  cover="Unaudited financial results for the quarter and half year ended September 30, 2025")
+
+
+def _columns(count: int, gap: float = 95) -> list[float]:
+    return [WIDTH - 60 - gap * (count - 1 - i) for i in range(count)]
 
 
 def _draw_statement(c: Canvas, s: Statement, company: str) -> None:
@@ -69,7 +97,7 @@ def _draw_statement(c: Canvas, s: Statement, company: str) -> None:
     c.setFont("Helvetica", 9)
     c.drawString(50, y + 20, company)
     c.drawRightString(WIDTH - 60, y - 18, s.unit)
-    edges = _columns(len(s.columns))
+    edges = _columns(len(s.columns), s.gap)
     c.drawCentredString((edges[0] + edges[-1]) / 2 - 25, y - 34, s.span)
     for edge, name in zip(edges, s.columns, strict=True):
         c.drawRightString(edge, y - 48, name)

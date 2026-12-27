@@ -8,8 +8,8 @@ in the order given.
 
 1. **A number is only useful with its source.** Every figure is stored with its
    page and its position on that page, so the app can show you the original.
-2. **Unsure means ask a person.** Code that reads PDFs makes mistakes. The app
-   checks its own work and puts doubtful figures in a review queue.
+2. **Unsure means not shown.** Code that reads PDFs makes mistakes. The app checks
+   its own work, and leaves a figure out when a check fails.
 3. **Language models do not do arithmetic here.** They are optional, and only
    rewrite passages that ordinary search has already found.
 
@@ -90,9 +90,9 @@ the page.
 and `review()` in `service.py`
 
 ### OCR
-Some pages are photographs of paper, with no words to extract. PaddleOCR uses two
+Some pages are photographs of paper, with no words to extract. RapidOCR uses two
 neural networks: one finds boxes around text, the other reads each box. Its output
-goes through the same table code as ordinary text, but is labelled `paddle_ocr`.
+goes through the same table code as ordinary text, but is labelled `ocr`.
 
 OCR can read an 8 as a 3 with high confidence. So a figure read by OCR is trusted
 only if its confidence is high **and** it takes part in a check that adds up.
@@ -111,8 +111,8 @@ to another company, it is quarantined and none of its figures are used.
 saved, so an interrupted run continues where it stopped. `fetch.py` contacts only
 approved HTTPS sites, and checks every redirect before following it.
 
-**Try it:** open Report library, then Review figures. Correct a value and see the
-change recorded in its history.
+**Try it:** set `ARTHANETRA_VAR_DIR` to an empty folder, run `python -m arthanetra batch INFY`, and
+watch the app read the original PDFs again.
 
 ---
 
@@ -162,22 +162,21 @@ are flagged and never sent to the model.
 
 ---
 
-## Stage 4: charts, comparison and export
+## Stage 4: figures over time
 
-**Read:** `records.py`, `calculations.py`, `compare()` in `service.py`,
-`export.py`, `ui/pages.py`
+**Read:** `records.py`, `calculations.py`, `ui/pages.py`
 
 - **Gaps stay visible.** A missing year is a gap in the chart, never a zero.
-- **Restatements.** A company may change last year's number in this year's report.
-  The app shows the first published value and lists the later one beside it.
+- **Restatements.** A company may change last year's number in this year's report. See
+  "like for like" in Version 2 below.
 - **Growth** needs a positive earlier value. Going from a loss of 10 to a profit of
-  5 is not "minus 150 percent", so the app shows the change in rupees and says why.
-- **Comparison** hides values with different definitions, currencies or year ends.
-  A bank's total income is not like a manufacturer's revenue.
-- **CSV safety.** A cell starting with `=` can run as a formula in Excel, so the
-  export puts an apostrophe in front of such text.
+  5 is not "minus 150 percent", so the app says "Now a profit".
+- **Different kinds of company.** A bank's total income is not like a manufacturer's
+  revenue. The profile of a company decides which rows it has.
 
-**Try it:** compare Infosys with HDFC Bank and read why the cells are blocked.
+The first version also had pages to compare companies, export a CSV file, upload PDFs and
+review figures. Version 2 removed these pages. Their functions are still in `service.py` and
+`export.py`, and the web API still uses them.
 
 ---
 
@@ -200,7 +199,7 @@ are flagged and never sent to the model.
 
 ## Added later: stock analysis and sentiment analysis
 
-**Read:** `market.py`, `sentiment.py`, and `key_ratios()` in `service.py`
+**Read:** `market.py` and `sentiment.py`
 
 Both are at the bottom of every company page. They describe the past. They do not
 predict a price or say whether to buy.
@@ -216,11 +215,8 @@ predict a price or say whether to buy.
   Tata Motors demerger, it stops comparing instead of guessing. Events you have confirmed go
   in `data/share_changes.csv`. In the first year of data it found five events in 90 companies,
   and all five matched public announcements.
-- **Volatility** is the standard deviation of daily log returns multiplied by √252, the
-  usual number of trading days in a year.
 - **Price to earnings** is shown only if the earnings are recent and the number of shares
   has not changed since.
-- **Ratios** such as return on equity use the same checked figures as the charts.
 
 ### Sentiment analysis
 This is text classification with three classes: positive, neutral and negative.
@@ -276,11 +272,95 @@ own training sentences and run `python scripts/train_sentiment.py --train`.
 
 ---
 
+## Version 2: quarters, changes, and no uploading
+
+**Read:** `extraction/results.py`, `changes.py`, `picture.py`, `feeds.py`, `updates.py`,
+`starter.py`, `ui/pages.py`, and `tests/test_quarters.py`
+
+Version 1 was built around annual reports, and it could do many things that few people need.
+Version 2 answers one question fast: **is this company doing better or worse than before?**
+
+### Reading a results table
+Every listed company files its results within 45 days of the end of a quarter. SEBI, the market
+regulator, fixes the form of the table. A filing for July to September has six columns: this
+quarter, the quarter before, the same quarter last year, the half year, last year's half year,
+and the last full year.
+
+`results.py` uses this fixed form in two ways:
+
+1. **Finding the periods.** Column headings are hard to read, above all on scans. So
+   `assign_columns()` tries the usual orders of the columns, and keeps the one in which the
+   numbers add up: the first quarter plus the second quarter must equal the half year.
+2. **Finding mistakes.** `_check_rows()` compares each figure with its neighbours. Revenue plus
+   other income must equal total income. Profit divided by earnings per share is the number of
+   shares, so it must be about the same in every column. The full-year column must be close to
+   the annual report. A figure that fails is kept in the database, but not shown.
+
+About half of these filings are scans. Two problems appeared there:
+
+- **A page that leans.** If a scan is turned by one degree, a figure at the right edge sits beside
+  the label of the next row. `tilt_of()` in `ocr.py` tries small angles, and keeps the one that
+  puts the words in the fewest lines.
+- **Lost points and digits.** OCR reads 9.87 as 987. `_odd_one_out()` notices it, because the number
+  of shares would be a hundred times smaller. When a sum does not fit, `_one_slip()` looks for the
+  one number that a single slip explains, so that only that number is held back.
+
+**Which profit?** A group prints several: before and after associates, before and after the part of
+the minority shareholders. `_fit_to_annual()` takes the line that the annual report also calls
+profit. Without this, a bank's four quarters would not add up to its year.
+
+### Up, down or little changed
+`changes.py` has one function for this, `change()`, and every page uses it. A change of 2% or
+less counts as little changed. The limit is `NEUTRAL`, so you can change it in one place.
+
+Three rules keep the comparison honest:
+
+- **Losses are described in words.** From a loss of 20 to a loss of 10 is "smaller loss".
+- **Ratios change in points.** From 4.2% to 3.9% is "-0.3 points", not "-7%".
+- **Like for like.** After a merger, a company prints last year's figures again on the new basis.
+  `like_for_like()` takes both figures from the same filing when it has both.
+
+Colour is never used alone. About one man in twelve cannot tell red from green, so each colour
+always comes with its sign: ▲ ▼ ●.
+
+### Quarters that nobody prints
+A filing for September prints the half year. If the April to June quarter is missing, it is the
+half year less July to September. `quarters()` in `changes.py` does this, and the page marks such
+a figure with a star.
+
+### Fetching without uploading
+- **Starter.** `data/starter/` holds the figures that were read from official filings, each with
+  its link and page. That is why a new copy of the app is full at the first start. The PDFs are
+  not in the project. When you ask for a page, the app downloads that filing, and compares its
+  checksum with the one that was read.
+- **Feed.** `feeds.py` reads the list of today's announcements that BSE publishes for automatic
+  use, and picks the results of the 91 companies.
+- **Background work.** `updates.py` runs two threads, one for prices and results and one for
+  headlines. A thread lets the page open at once while the work goes on.
+
+NSE's website forbids automatic collection in its terms, so the app does not use it.
+
+### What was removed, and why
+| Removed page or part | Why |
+|---|---|
+| Report library, uploading, administrator | The app fetches everything by itself |
+| Review figures | Doubtful figures are left out, so nobody has to check them |
+| Compare, Export | The list of companies shows all 91 side by side |
+| Formulas, volatility, volume, deepest fall | They took space and did not answer the question |
+
+**Try it:** set `NEUTRAL` to 5 in `changes.py`, restart, and see how many companies turn grey on
+the first page. Then run the tests, and see which one notices.
+
+---
+
 ## Common changes
 
 | I want to | Change |
 |---|---|
-| Add a report | A row in `data/source_manifest.csv`, or use Report library |
+| Add an older filing | A row in `data/source_manifest.csv`, then `python -m arthanetra batch SYMBOL` |
+| Change what counts as "little changed" | `NEUTRAL` in `changes.py` |
+| Show another row on the company page | `ROWS` in `picture.py`, for a metric that is in `metrics.py` |
+| Fix a results table that is not read | A test in `tests/test_quarters.py` first, then the rule in `extraction/results.py` |
 | Add a metric | An entry in `METRICS` in `metrics.py`, a phrase in `SYNONYMS`, and a test |
 | Fix a row label that is not found | The pattern of that metric in `metrics.py` |
 | Change the company list | `data/companies.csv`, `data/company_profiles.csv`, and the catalogue test. The test fails on purpose, so the list cannot change by accident |

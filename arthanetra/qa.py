@@ -78,6 +78,7 @@ class Filters:
     scope: str | None = None  # consolidated | standalone
     fiscal_year: int | None = None
     report_ids: list[int] | None = None
+    latest: bool = False  # take the latest period when the question names none, instead of asking
 
 
 # ---------------------------------------------------------------- reading the question
@@ -228,7 +229,8 @@ def answer_number(session: Session, company: Company, question: str, metric: str
         wanted = [y for y in dict.fromkeys(p.fiscal_year for p in points)]
     if not wanted and filters.fiscal_year:
         wanted = [filters.fiscal_year]
-    if not wanted and _LATEST.search(question) and points:
+    latest = filters.latest or bool(_LATEST.search(question))
+    if not wanted and latest and points:
         wanted = [points[-1].fiscal_year]
     if base != metric:
         kept = [p for p in points
@@ -252,7 +254,7 @@ def answer_number(session: Session, company: Company, question: str, metric: str
         if len(candidates) > 1:
             # Several dates fall in one fiscal year: use the year end for annual questions.
             year_end = [p for p in candidates if p.period_end.month == 3 and p.period_end.year == year]
-            if length == 3 and not quarter:
+            if length == 3 and not quarter and not latest:
                 return _clarify("Which quarter do you mean?", [p.label for p in candidates])
             candidates = year_end or candidates
         if candidates[-1].fact.value is None:
@@ -426,7 +428,8 @@ def answer_text(session: Session, company: Company, question: str, filters: Filt
             Report.filing_type == "annual_report"))
         if latest:
             filters = Filters(filters.scope, latest, None)
-            notes.append(f"Only the {fy_label(latest)} filings were searched. Choose a year to search another.")
+            notes.append(f"Only the {fy_label(latest)} filings were searched. "
+                         "Name a year in your question to search another.")
     filters = Filters(scope_named(question) or filters.scope, filters.fiscal_year, filters.report_ids)
     hits, reports = retrieve(session, company, question, filters, embedder)
     if not hits:

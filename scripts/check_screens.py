@@ -47,42 +47,39 @@ def check(address: str, symbol: str, folder: Path) -> None:
 
         page.goto(address)
         settle(page)
-        search = page.get_by_label("Search by name or symbol")
-        search.fill(symbol)
-        search.press("Enter")
-        settle(page)
-        save(page, folder, "1-overview")
+        expect(page.locator("[data-testid=stDataFrame]")).to_be_visible(timeout=WAIT)
+        save(page, folder, "1-all-companies")
 
         page.goto(f"{address}/company?company={symbol}")
         settle(page)
         for title in ("Stock analysis", "Sentiment analysis"):
             expect(page.get_by_role("heading", name=title)).to_be_visible(timeout=WAIT)
+        expect(page.locator(".card").first).to_be_visible(timeout=WAIT)
         settle(page)
-        save(page, folder, "2-company")
-        page.get_by_role("button", name="Show the source page").first.click()
-        expect(page.locator("[data-testid=stDialog] img")).to_be_visible(timeout=WAIT)
-        page.wait_for_timeout(1500)
-        page.screenshot(path=folder / "3-source-page.png")
-        print("ok   3-source-page", flush=True)
+        save(page, folder, "2-company-quarter")
+        page.get_by_role("radio", name="Yearly").click()
+        settle(page)
+        save(page, folder, "3-company-year")
 
         page.goto(f"{address}/ask?company={symbol}")
         settle(page)
-        question = page.get_by_label("Your question")
-        question.fill("What was consolidated revenue from operations?")
+        page.get_by_label("Your question").fill("How did net profit change in the latest quarter?")
         page.get_by_role("button", name="Ask", exact=True).click()
-        page.wait_for_timeout(4000)
+        show = page.get_by_role("button", name="Show page").first  # the report is downloaded first
+        expect(show).to_be_visible(timeout=5 * WAIT)
         settle(page)
         save(page, folder, "4-ask")
-
-        for number, place in enumerate(("compare", "library", "export"), start=5):
-            page.goto(f"{address}/{place}")
-            settle(page)
-            save(page, folder, f"{number}-{place}")
+        show.click()
+        expect(page.locator("[data-testid=stDialog] img")).to_be_visible(timeout=WAIT)
+        page.wait_for_timeout(1500)
+        page.screenshot(path=folder / "5-source-page.png")
+        print("ok   5-source-page", flush=True)
 
         phone = browser.new_page(viewport={"width": 390, "height": 900})
-        phone.goto(f"{address}/company?company={symbol}")
-        settle(phone)
-        save(phone, folder, "8-company-on-a-phone")
+        for number, place in enumerate(("", f"company?company={symbol}"), start=6):
+            phone.goto(f"{address}/{place}")
+            settle(phone)
+            save(phone, folder, f"{number}-{'company' if place else 'all-companies'}-on-a-phone")
         browser.close()
 
 

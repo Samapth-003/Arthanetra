@@ -39,6 +39,19 @@ def check_url(url: str, settings: Settings) -> str:
     return host
 
 
+def download_report(url: str, target: Path, settings: Settings, fetch=None) -> None:
+    """Save a filing. BSE moves older filings from one folder to another, so both are tried."""
+    fetch = fetch or download
+    try:
+        fetch(url, target, settings)
+    except (BlockedSource, InvalidDocument):
+        pairs = (("/AttachLive/", "/AttachHis/"), ("/AttachHis/", "/AttachLive/"))
+        other = next((url.replace(a, b) for a, b in pairs if a in url), None)
+        if other is None:
+            raise
+        fetch(other, target, settings)
+
+
 def download(url: str, target: Path, settings: Settings, transport: httpx.BaseTransport | None = None,
              starts_with: bytes = b"%PDF-", kind: str = "PDF", pause: float | None = None) -> None:
     """Save one file. `starts_with` must appear near its beginning, so an error page is never kept."""
@@ -60,9 +73,8 @@ def download(url: str, target: Path, settings: Settings, transport: httpx.BaseTr
                         url = urljoin(url, response.headers.get("location", ""))
                         continue
                     if response.status_code != 200:
-                        advice = ("Download the PDF in your browser and upload it instead." if kind == "PDF"
-                                  else "The site is busy or refuses automatic requests. Try again later.")
-                        raise BlockedSource(f"{host} answered with status {response.status_code}. {advice}")
+                        raise BlockedSource(f"{host} answered with status {response.status_code}. The site is busy "
+                                            "or refuses automatic requests. Try again later.")
                     received = 0
                     with open(target, "wb") as handle:
                         for block in response.iter_bytes():

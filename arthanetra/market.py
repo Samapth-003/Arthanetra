@@ -60,19 +60,25 @@ def read_price_file(path: Path, day: date, codes: dict[str, str]) -> dict[str, d
     return found
 
 
+def missing_days(database: Database, days: int = 380, today: date | None = None) -> list[date]:
+    """Weekdays whose price file was not read yet, newest first."""
+    today = today or date.today()
+    with database.session() as session:
+        known = set(session.scalars(select(MarketDay.day)))
+    every = (today - timedelta(days=back) for back in range(days + 1))
+    return [day for day in every if day.weekday() < 5 and day not in known]
+
+
 def update_prices(database: Database, settings: Settings, days: int = 380, today: date | None = None,
                   fetch=download) -> Iterator[tuple[date, str]]:
-    """Read each missing weekday file, oldest first. Yields (day, status) as it goes."""
+    """Read each missing weekday file, newest first. Yields (day, status) as it goes."""
     today = today or date.today()
     codes = scrip_codes(settings.seed_dir)
     with database.session() as session:
-        known = set(session.scalars(select(MarketDay.day)))
         ids = {c.symbol: c.id for c in session.scalars(select(Company))}
     empty_in_a_row = 0
-    for back in range(days, -1, -1):
-        day = today - timedelta(days=back)
-        if day.weekday() >= 5 or day in known:
-            continue
+    for day in missing_days(database, days, today):
+        back = (today - day).days
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "prices.csv"
             try:

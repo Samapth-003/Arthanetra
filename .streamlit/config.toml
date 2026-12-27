@@ -7,8 +7,13 @@ textColor = "#10243e"
 
 [server]
 address = "127.0.0.1"
-maxUploadSize = 60
 enableXsrfProtection = true
+# Without this line Streamlit waits for an email address at its very first start.
+showEmailPrompt = false
+
+[logger]
+# Also hides Streamlit's own pop-up about tools for programmers.
+hideWelcomeMessage = true
 
 [browser]
 gatherUsageStats = false
