@@ -1105,7 +1105,8 @@ def run_checks(facts: list[FactCandidate]) -> Counter:
             printed = group[right[0]]
             gap = abs(total - printed.value)
             slack = tolerance_for([*used, *used])
-            if len(left) > 1 and any(v and abs(total + v - printed.value) <= slack for v in printed.between):
+            extra = {*printed.between, sum(printed.between, Decimal(0))}
+            if len(left) > 1 and any(v and abs(total + v - printed.value) <= slack for v in extra):
                 gap = Decimal(0)  # for example "Income from financing operations"
             if gap <= tolerance_for(used):
                 outcome["passed"] += 1

@@ -110,6 +110,8 @@ def test_settlement_fund_between_equity_and_liabilities():  # BSE
             "Core settlement guarantee fund | 125 | 113", "Total non-current liabilities | 75 | 57",
             "Total current liabilities | 300 | 280", "Total equity and liabilities | 1,000 | 900"]
     assert not read(rows)["total_equity"].problems
+    rows[5:6] = ["Deferred revenue | 100 | 100", "Regulatory deferral account | 25 | 13"]  # NTPC has two such rows
+    assert not read(rows)["total_equity"].problems
     rows[4] = "Total equity | 510 | 450"
     assert "Check failed" in read(rows)["total_equity"].problems[0]
 
@@ -138,6 +140,16 @@ def test_bank_rows_with_spaces_between_digit_groups():  # Union Bank writes 1,23
             "Other income | 20000 00 00 | 18000 00 00", "Total | 146371 19 93 | 135005 11 10", "II. EXPENDITURE",
             "Interest expended | 80000 00 00 | 70000 00 00", "Operating expenses | 30000 00 00 | 30000 00 00"]
     assert read(rows, profile="bank")["bank_interest_earned"].raw_value == D("1263711993")
+
+
+def test_total_expenditure_is_not_the_total_of_the_appropriations():  # Axis Bank
+    rows = ["Consolidated Profit and Loss Account", *HEAD, "I. INCOME", "Interest earned | 500 | 400",
+            "Other income | 100 | 90", "Total Income | 600 | 490", "II. EXPENDITURE", "Interest expended | 300 | 250",
+            "Operating expenses | 100 | 90", "Provisions and contingencies | 50 | 40", "Total Expenditure | 450 | 380",
+            "Net profit for the year | 150 | 110", "Appropriations/Transfers:", "Balance carried over | 170 | 120",
+            "Total | 170 | 120"]
+    facts = read(rows, profile="bank")
+    assert facts["bank_total_expenditure"].value == D(450) and not any(f.problems for f in facts.values())
 
 
 def test_hindi_text_before_an_english_label():  # Bank of Baroda and other public banks

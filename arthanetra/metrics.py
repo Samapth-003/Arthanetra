@@ -152,8 +152,8 @@ METRICS: list[Metric] = [
        _NUM + r"operatingexpenses(?:iii)?"),
     _m("bank_provisions", "Provisions and contingencies", "bank", "profit_loss",
        _NUM + r"provisionsandcontingencies", description="Money set aside for bad loans and tax."),
-    _m("bank_total_expenditure", "Total expenditure (bank)", "bank", "profit_loss", r"total",
-       section=r"^[ivx]*expenditure$",
+    _m("bank_total_expenditure", "Total expenditure (bank)", "bank", "profit_loss",
+       r"total(?:expenditure|expenses)?", section=r"^[ivx]*expenditure$",
        description="Interest, operating expenses and provisions together."),
     _m("bank_net_profit", "Net profit (bank)", "bank", "profit_loss",
        _NUM + r"(?:consolidated)?(?:net)?(?:profit|profitloss)forthe(?:year|period)"
