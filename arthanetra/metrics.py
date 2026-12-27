@@ -124,7 +124,7 @@ METRICS: list[Metric] = [
     _m("borrowings_non_current", "Borrowings, non-current", "industrial", "balance_sheet",
        r"(?:longterm)?borrowings", section=r"noncurrentliabilities"),
     _m("borrowings_current", "Borrowings, current", "industrial", "balance_sheet",
-       r"(?:shortterm)?borrowings", section=r"^currentliabilities"),
+       r"(?:shortterm)?borrowings", section=r"^[ivx\d]*currentliabilities"),
     _m("total_equity_and_liabilities", "Total equity and liabilities", IND_AS, "balance_sheet",
        _NUM + r"totalequityandliabilities|totalliabilitiesandequity",
        description="Must equal total assets."),

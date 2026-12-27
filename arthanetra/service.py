@@ -548,9 +548,11 @@ class Arthanetra:
         add(ratio("", "Profit for the period", value(profit), "Total equity", value(equity)),
             "Return on equity", profit, equity)
         if company.profile == "industrial":
-            debt = [f for f in (at("borrowings_non_current"), at("borrowings_current")) if f and f.value is not None]
-            if debt:
-                add(ratio("", "Borrowings", sum((f.value for f in debt), Decimal(0)), "Total equity", value(equity),
+            # With only one of the two rows, the debt could look far smaller than it is.
+            debt = [at("borrowings_non_current"), at("borrowings_current")]
+            if all(debt):
+                add(ratio("", "Borrowings", sum((f.value or Decimal(0) for f in debt), Decimal(0)), "Total equity",
+                          value(equity),
                           percent=False), "Borrowings to equity", *debt, equity)
         if company.profile == "bank":
             npa = at("bank_gross_npa_pct")

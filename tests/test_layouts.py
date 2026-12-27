@@ -93,6 +93,12 @@ def test_three_columns_under_each_date():  # ITC prints parts, subtotals and tot
         ("total_equity_and_liabilities", 2026): D(889), ("total_equity_and_liabilities", 2025): D(840)}
 
 
+def test_borrowings_under_a_numbered_heading():  # Titan
+    facts = read([*BALANCE, "Total assets | 900 | 800", "(1) Non-current liabilities", "(i) Borrowings | 93 | 595",
+                  "(2) Current liabilities", "(i) Borrowings | 285 | 691"])
+    assert facts["borrowings_non_current"].value == D(93) and facts["borrowings_current"].value == D(285)
+
+
 def test_two_statements_side_by_side_on_one_page():  # Bharti Airtel
     left = draw([*BALANCE, "Total assets | 900 | 800", "Total equity | 500 | 400", "Total liabilities | 400 | 400",
                  "Total equity and liabilities | 900 | 800", *(f"Note {c} about assets | 1{i} | 1{i}"
