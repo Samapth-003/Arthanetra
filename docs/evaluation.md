@@ -30,6 +30,9 @@ They were read from the PDFs with a separate tool (`pdftotext`), not with this a
 were still being imported in that run, so their 5 cells and 2 answers come from the
 final run. The code that reads them did not change their results in between.
 
+The final column was measured again on 27 December with 104 reports of all 91 companies in
+the library. Every score stayed the same.
+
 The search row uses keyword and semantic search together, which is the default when
 the model is installed.
 
