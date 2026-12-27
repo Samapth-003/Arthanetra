@@ -283,9 +283,10 @@ def refresh_status(session: Session, report: Report) -> None:
     if not states:
         notes.append("No financial statement could be read. Search still works on the text.")
     if waiting:
-        notes.append(f"{waiting} figures wait for review.")
+        notes.append("1 figure waits for review." if waiting == 1 else f"{waiting} figures wait for review.")
     if report.unread_pages:
-        notes.append(f"{report.unread_pages} pages are images and were not read. Install OCR to read them.")
+        pages = "1 page is" if report.unread_pages == 1 else f"{report.unread_pages} pages are"
+        notes.append(f"{pages} not readable as text. Install OCR to read more.")
     report.status = "needs_review" if waiting or not states else "ready"
     report.status_note = " ".join(notes)
 
