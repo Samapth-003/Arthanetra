@@ -44,7 +44,7 @@ store "Revenue from opera ti ons", and compact text makes that match.
 
 ### Why reading reports is hard
 The law fixes what a balance sheet contains, but not how it is printed. Reading the
-2025-26 reports of 89 companies needed about 25 more rules. Some examples:
+2025-26 reports of 89 companies needed many more rules. Some examples:
 
 | Report | What was unusual |
 |---|---|
@@ -54,7 +54,7 @@ The law fixes what a balance sheet contains, but not how it is printed. Reading 
 | Union Bank | Amounts written with spaces: 126371 19 93 |
 | Bank of Baroda | Hindi and English in the same row |
 | Eicher Motors | A joint venture's full statements are printed later in the same report |
-| NHPC | 13,000 tiny decorative shapes on every page, which looked like a scan |
+| NHPC | About 13,000 decorative shapes on a page, which looked like a scan and took ten seconds to read |
 
 Each one has a small test in `tests/test_layouts.py`. Read that file next to
 `statements.py`: every test shows a layout, and the rule that reads it.

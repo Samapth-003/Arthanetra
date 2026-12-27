@@ -193,3 +193,24 @@ def test_a_repeated_pattern_is_counted_without_losing_the_text(tmp_path):
     assert [p["curves"] for p in pages] == [1500, 1500]
     assert [" ".join(w[0] for w in p["words"]) for p in pages] == [
         f"Total 10 20 m 1 2 3 4 5 6 c Page {n}" for n in (1, 2)]
+
+
+def test_bad_loan_ratios_belong_to_the_balance_sheet_before_them():  # Punjab National Bank and others
+    sheet = ["Standalone Balance Sheet", *HEAD, "CAPITAL AND LIABILITIES", "Deposits | 900 | 800",
+             "Total | 1,000 | 900", "ASSETS", "Advances | 700 | 600", "Total | 1,000 | 900"]
+    facts = read(sheet, ["Notes to the accounts", "Particulars | March 31, 2026 | March 31, 2025",
+                         "Gross NPA to gross advances | 2.95% | 3.95%"], profile="bank")
+    ratio = facts["bank_gross_npa_pct"]
+    assert (ratio.scope, ratio.scope_basis, ratio.problems) == ("standalone", "inferred", [])
+
+
+def test_a_summary_with_no_scope_does_not_ask_for_a_review():  # NBCC, Vishal Mega Mart
+    summary = ["Statement of Profit and Loss", *HEAD, "Revenue from operations | 701 | 600", "Other income | 9 | 8",
+               "Total income | 710 | 608", "Profit for the year | 91 | 80"]
+    rows = ["Revenue from operations | 700 | 600", "Other income | 10 | 8", "Total income | 710 | 608",
+            "Profit for the year | 90 | 80"]
+    pages = [["Consolidated Statement of Profit and Loss", *HEAD, *rows], ["x"], ["x"], ["x"], ["x"], ["x"], ["x"],
+             ["x"], ["Standalone Statement of Profit and Loss", *HEAD, *rows]]
+    facts = extract_facts([PageText(i, 600, 800, draw(p)) for i, p in enumerate([*pages[:4], summary, *pages[4:]], 1)],
+                          "industrial", True)
+    assert {f.scope for f in facts} == {"consolidated", "standalone"} and not any(f.problems for f in facts)

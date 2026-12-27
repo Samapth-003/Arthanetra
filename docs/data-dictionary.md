@@ -11,7 +11,7 @@ SQLite's own number type would round it.
 | id | Stable internal number |
 | symbol | Unique symbol, exactly as in `data/companies.csv` |
 | name | Company name, exactly as in `data/companies.csv` |
-| profile | `industrial`, `bank`, `nbfc` or `insurer`. Decides which metrics apply |
+| profile | `industrial`, `bank`, `nbfc` or `insurer`. Decides which metrics apply. From `data/company_profiles.csv`, where `checked_in` names the report that it was checked against |
 
 ## reports
 
@@ -71,7 +71,7 @@ One row is one cell of a financial statement.
 | prices | Open, high, low, close and volume of each company on each BSE trading day, as published |
 | market_days | Which daily price files were read, and which days were holidays |
 | headlines | News headlines that name the company: title, site, link and time |
-| tones | Tone of each report sentence that was classified, with its method. Deleted with the report |
+| tones | Tone of each report sentence that was classified, with its method (`trained model v1`, `word list` or FinBERT). Deleted with the report |
 | batch_items | Result of each row of the last batch import |
 | audit_log | Imports, deletions, releases and reviews |
 
@@ -138,4 +138,7 @@ Per-share values and percentages are never converted.
 | bank_net_interest_income | Net interest income | bank | disclosure | Interest earned minus interest expended. |
 | bank_gross_npa_pct | Gross NPA ratio | bank | disclosure | Share of loans not being repaid, before provisions. |
 | bank_net_npa_pct | Net NPA ratio | bank | disclosure | Share of loans not being repaid, after provisions. |
-| insurer_gross_premium | Gross premium | insurer | disclosure | Premium before reinsurance. Not comparable with company revenue. |
+| insurer_gross_premium | Gross premium | insurer | revenue_account | Premium before reinsurance. Not comparable with company revenue. |
+| insurer_policy_liabilities | Policy liabilities | insurer | balance_sheet | Money set aside to pay future claims. |
+| insurer_total_sources | Total sources of funds | insurer | balance_sheet | Must equal the total application of funds. |
+| insurer_total_funds | Total funds (insurer) | insurer | balance_sheet | All funds of shareholders and policyholders. Used in place of total assets. |
