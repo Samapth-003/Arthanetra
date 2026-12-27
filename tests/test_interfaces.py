@@ -95,6 +95,7 @@ def test_compare_blocks_different_definitions(app):
     table = {r.metric_key: r.cells for r in rows}
     for key in ("revenue_from_operations", "total_income", "bank_total_income", "bank_net_profit"):
         assert all(c.value is None for c in table[key]) and all(c.reason for c in table[key]), key
+    assert table["bank_net_profit"][0].reason.startswith("Infosys reports as a non-financial company")
 
 
 def test_compare_like_for_like(library):

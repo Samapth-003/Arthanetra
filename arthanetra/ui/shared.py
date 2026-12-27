@@ -30,6 +30,7 @@ CSS = f"""
  h1, h2, h3 {{ color: {NAVY}; letter-spacing: -0.01em; }}
  [data-testid="stSidebar"] {{ background: {NAVY}; }}
  [data-testid="stSidebar"] :is(p, span, label, a, summary, h2) {{ color: #eef4f8; }}
+ [data-testid="stSidebar"] details[open] > summary {{ background: transparent; }}
  [data-testid="stSidebar"] a[aria-current="page"], [data-testid="stSidebar"] a:hover {{ background: #24405f; }}
  [data-testid="stSidebar"] :is(input, button) * , [data-testid="stSidebar"] input {{ color: {INK}; }}
  [data-testid="stSidebar"] button[kind="secondary"] p {{ color: {INK}; }}

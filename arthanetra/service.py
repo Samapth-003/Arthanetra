@@ -41,6 +41,9 @@ from .records import Point, calculate, calculated_for, metric_months, period_lab
 from .retrieval.embed import Embedder
 from .sentiment import LABELS, ReportTone, fetch_headlines, make_classifier, search_name, tone_of_report
 
+PROFILE_WORDS = {"industrial": "a non-financial company", "bank": "a bank", "nbfc": "a non-bank lender",
+                 "insurer": "an insurer"}
+
 
 @dataclass
 class Coverage:
@@ -474,7 +477,7 @@ class Arthanetra:
     def _cell(self, company, view, metric, fiscal_year, scope) -> ComparisonCell:
         if company.profile not in metric.profiles:
             return ComparisonCell(company.symbol, None, "Not comparable",
-                                  f"{company.name} reports as a {company.profile}, "
+                                  f"{company.name} reports as {PROFILE_WORDS[company.profile]}, "
                                   "which does not use this definition.")
         point = next((p for p in view.rows.get(metric.key, []) if p.fiscal_year == fiscal_year), None)
         if point is None:
