@@ -6,7 +6,7 @@ on:
   push:
     paths: [".github/workflows/windows-app.yml", "scripts/check_screens.py", "arthanetra/ui/**"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   screens:
     runs-on: windows-latest
@@ -59,3 +59,12 @@ jobs:
         with:
           name: windows-screens
           path: screens
+      - name: Keep the pictures on this branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f screens
+          git commit -m "Pictures of every screen on Windows"
+          git push origin HEAD:refs/heads/windows-screens --force
