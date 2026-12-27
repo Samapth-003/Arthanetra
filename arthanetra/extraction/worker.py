@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import sys
 
 
@@ -43,12 +44,43 @@ def _count_shape(_device, _state, _stroke, _fill, _evenodd, path) -> None:
     _curves += curved
 
 
+# A line of drawing commands that only moves the pen, such as "10.5 20 m" or "1 2 3 4 5 6 c".
+_PEN = re.compile(rb"^(?:[-+.\d]+[ \t]+){2,6}([mlcvy])[ \t]*\r?\n", re.M)
+
+
+def _skip_pen_moves(interpreter_class) -> None:
+    """Take the pen moves out of a drawing before it is interpreted, and count its shapes.
+
+    One report repeats a pattern of 300,000 such lines on every page. Interpreting them
+    takes ten seconds a page, and they say nothing about the text.
+    """
+    from pdfminer.pdftypes import PDFStream, resolve1
+    from pdfminer.psparser import literal_name
+
+    interpret = interpreter_class.do_Do
+
+    def do_drawing(self, name) -> None:
+        global _curves
+        drawing = resolve1(self.xobjmap.get(literal_name(name)))
+        if isinstance(drawing, PDFStream) and str(drawing.get("Subtype")) == "/'Form'":
+            if not hasattr(drawing, "curved_shapes"):
+                moves = b"".join(_PEN.findall(drawing.get_data()))
+                drawing.curved_shapes = sum(bool(re.search(rb"[cvy]", s)) for s in moves.split(b"m"))
+                drawing.data = _PEN.sub(b"", drawing.get_data())
+            _curves += drawing.curved_shapes
+        interpret(self, name)
+
+    interpreter_class.do_Do = do_drawing
+
+
 def read_pages(path: str, first: int, last: int) -> list[dict]:
     global _curves
     import pdfplumber
     from pdfminer.converter import PDFLayoutAnalyzer
+    from pdfminer.pdfinterp import PDFPageInterpreter
 
     PDFLayoutAnalyzer.paint_path = _count_shape
+    _skip_pen_moves(PDFPageInterpreter)
     logging.getLogger("pdfminer").setLevel(logging.ERROR)
     pages = []
     with pdfplumber.open(path) as pdf:

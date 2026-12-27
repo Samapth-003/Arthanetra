@@ -126,6 +126,14 @@ def cmd_news(args) -> int:
     return 0
 
 
+def cmd_reread(args) -> int:
+    failed = 0
+    for title, result in _service().reread({s.upper() for s in args.symbol} or None):
+        failed += result.startswith("failed")
+        print(f"{title}\n    {result}", flush=True)
+    return 1 if failed else 0
+
+
 def cmd_delete(args) -> int:
     _service().delete_report(args.report_id)
     print(f"Report {args.report_id} and everything taken from it were deleted.")
@@ -152,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--corrected", action="store_true", help="This replaces an earlier edition.")
     many = add("batch", cmd_batch, "Download and import the reports in data/source_manifest.csv.")
     many.add_argument("symbol", nargs="*")
-    many.add_argument("--retry", action="store_true", help="Try finished rows again.")
+    many.add_argument("--retry", action="store_true", help="Also try rejected and deleted reports again.")
     add("coverage", cmd_coverage, "Show which reports are stored.")
     ask = add("ask", cmd_ask, "Ask one question.")
     ask.add_argument("symbol")
@@ -164,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     prices.add_argument("--days", type=int, default=380, help="How many days back to go. The default is 380.")
     news = add("news", cmd_news, "Get recent headlines for one or more companies from GDELT.")
     news.add_argument("symbol", nargs="+")
+    again = add("reread", cmd_reread, "Read the stored PDFs again, after an update of this app.")
+    again.add_argument("symbol", nargs="*")
     remove = add("delete", cmd_delete, "Delete a report and everything taken from it.")
     remove.add_argument("report_id", type=int)
     args = parser.parse_args(argv)

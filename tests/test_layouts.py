@@ -4,12 +4,14 @@ The layouts come from the 2025-26 annual reports of the companies named in the t
 The figures are invented.
 """
 
+import time
 from decimal import Decimal as D
 
 import pytest
+from reportlab.pdfgen.canvas import Canvas
 
 from arthanetra.extraction.model import PageText, Word
-from arthanetra.extraction.reader import pages_from
+from arthanetra.extraction.reader import _run_worker, pages_from
 from arthanetra.extraction.statements import extract_facts
 from arthanetra.numbers import detect_currency, detect_unit
 from arthanetra.retrieval.chunk import chunk_pages
@@ -172,3 +174,22 @@ def test_labels_of_a_chart_are_not_mixed_into_the_text_beside_it():  # HDFC Bank
                  top=36, step=19)
     whole = " ".join(chunk_pages([PageText(1, 600, 800, text + chart)])[0].text.split())
     assert "during the year because more families opened savings accounts and existing" in whole
+
+
+def test_a_repeated_pattern_is_counted_without_losing_the_text(tmp_path):
+    canvas = Canvas(str(tmp_path / "pattern.pdf"), pageCompression=1)
+    canvas.beginForm("pattern")
+    for i in range(1500):
+        canvas.circle(i % 500, i // 5, 3)  # four curves, one shape
+    canvas.drawString(50, 700, "Total 10 20 m 1 2 3 4 5 6 c")  # looks like pen moves, but is text
+    canvas.endForm()
+    for number in (1, 2):
+        canvas.doForm("pattern")
+        canvas.drawString(50, 500, f"Page {number}")
+        canvas.showPage()
+    canvas.save()
+    # The worker changes pdfminer for its whole process, so it runs in its own.
+    pages = _run_worker(tmp_path / "pattern.pdf", ["1", "2"], time.monotonic() + 60)
+    assert [p["curves"] for p in pages] == [1500, 1500]
+    assert [" ".join(w[0] for w in p["words"]) for p in pages] == [
+        f"Total 10 20 m 1 2 3 4 5 6 c Page {n}" for n in (1, 2)]

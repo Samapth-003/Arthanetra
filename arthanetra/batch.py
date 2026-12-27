@@ -16,7 +16,8 @@ from .errors import ArthanetraError, DuplicateReport
 from .fetch import download
 from .ingest import Importer, ImportRequest
 
-FINISHED = {"imported", "needs_review", "quarantined", "duplicate", "removed"}
+IN_LIBRARY = {"imported", "needs_review"}
+FINISHED = IN_LIBRARY | {"quarantined", "duplicate", "removed"}
 
 
 @dataclass
@@ -49,7 +50,7 @@ def run_batch(importer: Importer, database: Database, rows: list[ManifestRow],
             continue
         with database.session() as session:
             known = session.scalar(select(BatchItem).where(BatchItem.source_url == row.url))
-        if known and known.status in FINISHED and not retry:
+        if known and known.status in FINISHED and not (retry and known.status not in IN_LIBRARY):
             yield known
             continue
         status, detail, report_id = _import_one(importer, database, row, fetch)

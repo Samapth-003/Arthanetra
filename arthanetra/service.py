@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 import tempfile
 from dataclasses import dataclass, field
 from datetime import date
@@ -15,7 +16,7 @@ from .calculations import Calculation, growth, ratio
 from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
 from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, Passage, Report
-from .errors import InvalidDocument, NotFound
+from .errors import ArthanetraError, InvalidDocument, NotFound
 from .fetch import download
 from .ingest import (
     FILING_TYPES,
@@ -193,6 +194,37 @@ class Arthanetra:
 
     def release_report(self, report_id: int, reason: str, corrected_edition: bool = False) -> None:
         self.importer.release(report_id, reason, corrected_edition)
+
+    def reread(self, symbols: set[str] | None = None):
+        """Read the stored PDFs again, for example after the code that reads them has improved.
+
+        Yields (report title, result). A report with your own corrections is left alone.
+        """
+        with self.database.session() as session:
+            corrected = set(session.scalars(select(Fact.report_id).join(FactHistory, Fact.id == FactHistory.fact_id)))
+            todo = [(r.id, r.title, r.checksum, ImportRequest(
+                r.company.symbol, r.filing_type, r.fiscal_year, r.period_end, r.published_on, r.source_url,
+                r.source_file, bool(r.supersedes_id)))
+                for r in session.scalars(select(Report).order_by(Report.id))
+                if not symbols or r.company.symbol in symbols]
+        for report_id, title, checksum, request in todo:
+            if report_id in corrected:
+                yield title, "left as it is, because it has corrections that you made"
+                continue
+            with tempfile.TemporaryDirectory() as folder:
+                copy = Path(shutil.copy(self.settings.pdf_dir / f"{checksum}.pdf", folder))
+                self.delete_report(report_id)
+                try:
+                    report = self.import_file(copy, request)
+                except ArthanetraError as error:
+                    kept = Path(shutil.copy(copy, self.settings.var_dir))
+                    yield title, f"failed: {error} The PDF was kept as {kept}"
+                    continue
+            with self.database.session() as session:
+                for item in session.scalars(select(BatchItem).where(BatchItem.source_url == request.source_url)):
+                    item.status = "imported" if report.status == "ready" else report.status
+                    item.detail, item.report_id = report.status_note, report.id
+            yield title, f"{report.status}. {report.status_note}".strip()
 
     def batch(self, symbols: set[str] | None = None, retry: bool = False):
         manifest = read_manifest(self.settings.seed_dir / "source_manifest.csv")

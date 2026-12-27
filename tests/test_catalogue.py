@@ -93,8 +93,8 @@ def test_coverage_counts_real_reports_only(library):
 
 # Which statement format a listed industry must use. Every other industry reports as "industrial".
 FORMATS = {"Private Sector Bank": "bank", "Public Sector Bank": "bank", "Other Bank": "bank",
-           "Life Insurance": "insurer", "Non Banking Financial Company (NBFC)": "nbfc", "Holding Company": "nbfc", "Investment Company": "nbfc",
-           "Stockbroking & Allied": "nbfc"}
+           "Life Insurance": "insurer", "Non Banking Financial Company (NBFC)": "nbfc", "Holding Company": "nbfc",
+           "Investment Company": "nbfc", "Stockbroking & Allied": "nbfc"}
 
 
 def test_company_types_agree_with_the_listed_industry():

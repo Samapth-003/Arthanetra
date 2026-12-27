@@ -8,6 +8,8 @@ from sqlalchemy import text
 
 from arthanetra.batch import ManifestRow, run_batch
 from arthanetra.errors import BlockedSource, DuplicateReport, InvalidDocument
+from arthanetra.extraction.model import PageText, Word
+from arthanetra.extraction.verify import check_issuer
 from arthanetra.service import Filters
 from tests.conftest import NOTES, add
 from tests.factory import INCOME, Report, Statement, build, standard
@@ -43,6 +45,16 @@ def test_similar_bank_names_are_told_apart(app):
     assert add(app, standard("State Bank of India"), "SBIN").status != "quarantined"
     assert add(app, standard("Bank of India", cover="Annual accounts"), "BANKINDIA").status != "quarantined"
     assert add(app, standard("State Bank of India", cover="Other"), "BANKINDIA").status == "quarantined"
+
+
+def test_a_hindi_edition_in_front_does_not_hide_the_name():
+    def page(index, line):
+        return PageText(index, 600, 800, [Word(w, i * 60, i * 60 + 50, 100, 112) for i, w in enumerate(line.split())])
+
+    pages = [page(i, "यूनियन बैंक ऑफ इंडिया वार्षिक रिपोर्ट 2026") for i in range(1, 21)]
+    pages.append(page(21, "Union Bank of India annual report 2026"))
+    names = [("UNIONBANK", "Union Bank of India"), ("INFY", "Infosys Limited")]
+    assert check_issuer(pages, "UNIONBANK", names).confirmed
 
 
 def test_wrong_year_is_quarantined(app):
@@ -131,6 +143,20 @@ def test_delete_removes_every_trace(library):
     assert library.ask("INFY", "consolidated revenue in FY2025").kind == "figure"  # others are untouched
 
 
+def test_reread_replaces_figures_but_keeps_corrected_reports(app):
+    first = add(app, standard())
+    second = add(app, standard("Tata Consultancy Services Limited"), symbol="TCS")
+    with app.database.session() as session:
+        session.execute(text("UPDATE facts SET value = '1' WHERE report_id = :r"), {"r": first.id})  # badly read
+    fact = next(f for f in app.report_facts(second.id) if f.value is not None)
+    app.review(fact.id, "correct", "Checked on the page", printed_value=fact.raw_value)
+    results = [text for _, text in app.reread()]
+    assert results[0].startswith("ready") and "corrections" in results[1]
+    fresh = app.reports("INFY")[0]
+    assert D(1200) in {f.value for f in app.report_facts(fresh.id)}
+    assert (app.settings.pdf_dir / f"{fresh.checksum}.pdf").exists() and app.reports("TCS")[0].id == second.id
+
+
 def test_batch_records_each_result_and_resumes(app):
     good, wrong = build(standard()), build(standard("Tata Consultancy Services Limited"))
     calls = []
@@ -148,6 +174,9 @@ def test_batch_records_each_result_and_resumes(app):
     calls.clear()
     list(run_batch(app.importer, app.database, rows, fetch=fetch))
     assert calls == ["https://x/blocked"]  # only the failure is tried again
+    calls.clear()
+    list(run_batch(app.importer, app.database, rows, retry=True, fetch=fetch))
+    assert "https://x/good" not in calls and "https://x/wrong" in calls  # a stored report is left alone
 
 
 def test_the_manifest_uses_known_companies_and_hosts(app):

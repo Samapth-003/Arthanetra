@@ -23,6 +23,11 @@ def _plain(text: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
 
 
+def _mostly_other_script(text: str) -> bool:
+    letters = [c for c in text if c.isalpha()]
+    return sum(c.isascii() for c in letters) < len(letters) * 0.6
+
+
 def _legal_forms(name: str) -> list[str]:
     """Search phrases for a company. One-word names need 'Limited' after them,
     because words such as 'Trent' or 'ITC' also have ordinary meanings."""
@@ -36,7 +41,9 @@ def _legal_forms(name: str) -> list[str]:
 def check_issuer(pages: list[PageText], symbol: str, companies: list[tuple[str, str]]) -> IssuerCheck:
     """Compare how often each catalogue company is named. `companies` = (symbol, name)."""
     text = f" {_plain(' '.join(p.text for p in pages))} "
-    opening = f" {_plain(' '.join(p.text for p in pages[:15]))} "
+    # A public bank's report can begin with a Hindi edition of the whole text.
+    english = [p for p in pages if not _mostly_other_script(p.text)]
+    opening = f" {_plain(' '.join(p.text for p in english[:15]))} "
     forms = {other: _legal_forms(name) for other, name in companies}
     counts, early = {}, {}
     for other in forms:

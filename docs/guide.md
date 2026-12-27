@@ -42,6 +42,32 @@ A PDF does not contain tables. It contains words placed at coordinates.
 Patterns are matched on "compact" text: lower case with spaces removed. Some PDFs
 store "Revenue from opera ti ons", and compact text makes that match.
 
+### Why reading reports is hard
+The law fixes what a balance sheet contains, but not how it is printed. Reading the
+2025-26 reports of 89 companies needed about 25 more rules. Some examples:
+
+| Report | What was unusual |
+|---|---|
+| Bharti Airtel | Balance sheet and profit and loss account side by side on one page |
+| BHEL | Parts and totals in two columns under one date |
+| Tata Motors | Total equity is printed as a number with no label |
+| Union Bank | Amounts written with spaces: 126371 19 93 |
+| Bank of Baroda | Hindi and English in the same row |
+| Eicher Motors | A joint venture's full statements are printed later in the same report |
+| NHPC | 13,000 tiny decorative shapes on every page, which looked like a scan |
+
+Each one has a small test in `tests/test_layouts.py`. Read that file next to
+`statements.py`: every test shows a layout, and the rule that reads it.
+
+A number without a label is accepted only if the rows above add up to it exactly. This is
+the same idea as the accounting checks: arithmetic can prove what a row is.
+
+### Two columns of text, and charts
+`reading_order()` in `retrieval/chunk.py` splits a page into columns by looking for empty
+vertical strips, then splits each part again. A chart beside a paragraph is found by its
+lines: rows of a table are level with their labels, but labels in a chart have their own
+spacing.
+
 ### Decimal, not float
 In Python, `0.1 + 0.2` is `0.30000000000000004`, because a float is binary.
 Financial totals must match exactly, so everything uses `Decimal`. SQLite has no
@@ -199,27 +225,49 @@ predict a price or say whether to buy.
 ### Sentiment analysis
 This is text classification with three classes: positive, neutral and negative.
 
-- **Word list** (the default) counts good and bad finance words. It reverses the meaning
-  after "not", and knows that falling costs are good news.
-- **FinBERT** (optional) is a BERT model trained on financial text. Turn it on with
-  `ARTHANETRA_SENTIMENT_BACKEND=finbert`.
+- **Trained model** (the default). Logistic regression, trained by
+  `scripts/train_sentiment.py` on 11,412 labelled headlines from Indian business news
+  ([SEntFiN](https://huggingface.co/datasets/tasksource/sentfin)) and 446 sentences from
+  Indian annual reports.
+- **Word list** counts good and bad finance words. It was the first version.
+- **FinBERT** is a BERT neural network trained on financial text, mostly American.
 
-Both were tested on 2,388 finance posts that people had labelled, the validation part of
-`zeroshot/twitter-financial-news-sentiment`:
+**How the trained model works.** `features()` turns a sentence into a set of words and pairs
+of words. Each one has three weights, learned from the examples: one for each class. The
+weights are added, and the class with the largest sum wins. The weights are in
+`sentiment_model.json`, so you can open the file and see what it learned.
 
-| Method | Correct | Macro F1 |
+Two details matter:
+
+- **The company's name is replaced by "coname".** Otherwise the model would learn that
+  some companies usually have good news, which is not sentiment.
+- **Report sentences count eight times.** There are 25 times fewer of them than headlines,
+  and they are written differently.
+
+**Results on text that was never used for training:**
+
+| Method | 1,417 Indian headlines | 130 report sentences |
 |---|---|---|
-| Always answer "neutral" | 1,566 (66%) | 0.26 |
-| Word list | 1,693 (71%) | 0.62 |
-| FinBERT | 1,732 (73%) | 0.67 |
+| Always answer "neutral" | 39%, macro F1 0.19 | 72%, macro F1 0.28 |
+| Word list | 65%, macro F1 0.65 | 65%, macro F1 0.55 |
+| FinBERT | 66%, macro F1 0.66 | 62%, macro F1 0.67 |
+| **Trained model** | **80%, macro F1 0.79** | **78%, macro F1 0.52** |
 
-Look at the first row. Most posts are neutral, so a program that does nothing useful
-already gets 66%. This is why **accuracy alone misleads when classes are unbalanced**, and
-why macro F1, which counts each class equally, is the better number here. The posts are
-mostly about American shares. Accuracy on Indian reports was not measured.
+Look at the second column. Most report sentences are neutral, so a program that does nothing
+useful already gets 72%. This is why **accuracy alone misleads when classes are unbalanced**.
+Macro F1 counts each class equally, and there FinBERT wins, because it finds more of the few
+negative sentences. The trained model is the default because it is far better on headlines
+and calls fewer neutral sentences positive.
 
-**Try it:** compare the two methods on the same company, and read the sentences where they
-disagree.
+This also shows **domain shift**: a model does best on the kind of text it was trained on.
+FinBERT is a much larger model, but it learned from different text.
+
+The 130 test sentences and the 446 training sentences were labelled by Claude, not by a
+finance expert, and 130 is a small sample. Treat the second column as approximate.
+
+**Try it:** label 50 sentences in `eval/report_sentences.csv` yourself without looking at the
+labels, and count how often you agree. Then add your
+own training sentences and run `python scripts/train_sentiment.py --train`.
 
 ---
 
@@ -232,11 +280,12 @@ disagree.
 | Fix a row label that is not found | The pattern of that metric in `metrics.py` |
 | Change the company list | `data/companies.csv`, `data/company_profiles.csv`, and the catalogue test. The test fails on purpose, so the list cannot change by accident |
 | Allow another download site | `ARTHANETRA_APPROVED_HOSTS` in `.env` |
-| Change the sentiment words | `_GOOD` and `_BAD` in `sentiment.py` |
+| Teach the sentiment model | Rows in `eval/report_sentences_train.csv`, then `python scripts/train_sentiment.py --train` |
+| Fix a layout that is not read | A test in `tests/test_layouts.py` first, then the rule in `statements.py` |
 | Use another language model | `ARTHANETRA_LLM_MODEL`, or a new class with a `write()` method in `llm.py` |
 | Change how strict answers are | The `support` limits in `answer_text()` in `qa.py`. Run the evaluation before and after |
 
 After any change, run `python -m pytest` and `python -m ruff check .`
 
-If you change how PDFs are read, delete the affected reports and import them
-again, because stored figures are not recalculated.
+If you change how PDFs are read, run `python -m arthanetra reread`, because stored figures
+are not recalculated by themselves.

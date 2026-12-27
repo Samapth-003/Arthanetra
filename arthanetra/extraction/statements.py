@@ -648,9 +648,13 @@ def extract_facts(pages: list[PageText], profile: str, annual: bool) -> list[Fac
                       if (f.statement, f.scope) not in known or (f.metric_key, f.scope) not in found
                       and (f.statement, f.scope, f.page_index - 1) in places]
     if profile == "bank":
-        facts += _read_ratios(pages, metrics, scopes, annual)
+        facts += _read_ratios(pages, metrics, scopes, facts)
     if annual:
         facts = _main_statements(facts)
+        # A summary that does not say consolidated or standalone adds nothing when the
+        # statements themselves give the same item.
+        clear = {(f.metric_key, f.period_end) for f in facts if f.scope != UNKNOWN and f.value is not None}
+        facts = [f for f in facts if f.scope != UNKNOWN or (f.metric_key, f.period_end) not in clear]
     _borrow_units(facts)
     facts = _drop_repeats(facts)
     run_checks(facts)
@@ -971,9 +975,11 @@ def _make_fact(metric, label, title, statement, scope, basis, column, unit, curr
 _RATIO_ROW = re.compile(r"gross\s*(?:npa|non[- ]?performing)|net\s*(?:npa|non[- ]?performing)", re.I)
 
 
-def _read_ratios(pages, metrics, scopes, annual) -> list[FactCandidate]:
+def _read_ratios(pages, metrics, scopes, statements: list[FactCandidate]) -> list[FactCandidate]:
     """Gross and net NPA percentages, which banks print in ratio tables."""
     facts = []
+    balance_sheets = sorted({(f.page_index, f.scope) for f in statements
+                             if f.statement == "balance_sheet" and f.scope != UNKNOWN})
     for page in pages:
         lines = group_lines(page.words)
         rows = [i for i, line in enumerate(lines) if _RATIO_ROW.search(line.text)
@@ -992,6 +998,10 @@ def _read_ratios(pages, metrics, scopes, annual) -> list[FactCandidate]:
             columns = [Column(right=w.x1, left=w.x0) for w in values]
             header = [x for x in lines[max(0, i - 25):i] if find_dates([x]) or _spans_in([x])]
             scope, basis = _section_scope(page.index, scopes)
+            if scope == UNKNOWN:
+                # Notes follow the balance sheet that they explain.
+                before = [s for index, s in balance_sheets if index < page.index]
+                scope, basis = (before[-1], "inferred") if before else (scope, basis)
             dated = read_headers(columns, header[-4:], "disclosure")
             nearest = next((x for x in reversed(lines[max(0, i - 6):i])
                             if "currentyearpreviousyear" in compact(x.text)), None)
