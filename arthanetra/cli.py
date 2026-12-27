@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--corrected", action="store_true", help="This replaces an earlier edition.")
     many = add("batch", cmd_batch, "Download and import the reports in data/source_manifest.csv.")
     many.add_argument("symbol", nargs="*")
-    many.add_argument("--retry", action="store_true", help="Also try rejected and deleted reports again.")
+    many.add_argument("--retry", action="store_true", help="Also try reports again that you deleted.")
     add("coverage", cmd_coverage, "Show which reports are stored.")
     ask = add("ask", cmd_ask, "Ask one question.")
     ask.add_argument("symbol")

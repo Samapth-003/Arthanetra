@@ -41,6 +41,15 @@ Next time you need only two lines:
 python -m arthanetra start
 ```
 
+**To update an older copy,** run `git pull`. If you use the ZIP, unzip the new version to a new
+folder, copy `.env` and the `var` folder into it, and create the environment as above. Then
+read your stored reports again with the new code:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m arthanetra reread
+```
+
 On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate`.
 
 ## Add reports
@@ -102,7 +111,7 @@ python -m arthanetra import INFY sample-report.pdf
 | `python -m arthanetra coverage` | Lists the reports you have |
 | `python -m arthanetra ask INFY "What was consolidated revenue in FY2024-25?"` | Answers in the terminal |
 | `python -m arthanetra batch` | Imports every report in the manifest |
-| `python -m arthanetra batch --retry` | Also tries rejected and deleted reports again |
+| `python -m arthanetra batch --retry` | Also tries reports again that you deleted |
 | `python -m arthanetra index` | Adds semantic search to reports you already have |
 | `python -m arthanetra prices` | Downloads missing BSE price files |
 | `python -m arthanetra news INFY` | Gets recent headlines about Infosys |
@@ -190,6 +199,7 @@ python scripts/evaluate.py
 | A report is quarantined | Read the reason in **Report library**. The usual cause is the wrong company, or a period you already have |
 | A figure is missing | Look in **Review figures**. If it is not there, its row label was not recognised |
 | "Reading this PDF took too long" | Set `ARTHANETRA_PARSER_TIMEOUT_SECONDS=1800` in `.env` |
+| "ConnectionResetError: [WinError 10054]" in the terminal | Nothing is wrong. Windows prints it when a browser tab closes or reloads |
 | ₹ looks wrong in Excel | Use **Data > From Text/CSV** and choose UTF-8 |
 
 ## Known limitations

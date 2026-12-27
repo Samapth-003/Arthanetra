@@ -79,6 +79,20 @@ def test_parts_and_totals_in_two_columns_under_one_date():  # BHEL, Trent
     assert facts["total_assets"].value == D(900) and facts["total_equity"].value == D(500)
 
 
+def test_three_columns_under_each_date():  # ITC prints parts, subtotals and totals
+    words = draw(["Consolidated Balance Sheet", "(Rs. in crore)"]) + draw(
+        ["Particulars | March 31, 2026 | March 31, 2025"], (400, 540), top=58) + draw(
+        ["Investments | 194 | | | 206", "Loans | 3 | 197 | | 6 | 212", "Inventories | | 179 | | | 150",
+         "Goodwill | | 60 | 889 | | 57 | 840", "Total assets | | | 889 | | | 840", "Current liabilities",
+         "Borrowings | 20 | | | 1", "Trade payables | 9 | 29 | | 8 | 9", "Provisions | | 4 | 33 | | 5 | 14",
+         "Total equity and liabilities | | | 889 | | | 840"], (305, 350, 396, 445, 490, 536), top=80)
+    facts = extract_facts([PageText(1, 600, 800, words)], "industrial", True)
+    assert {(f.metric_key, f.period_end.year): f.value for f in facts} == {
+        ("total_assets", 2026): D(889), ("total_assets", 2025): D(840),
+        ("borrowings_current", 2026): D(20), ("borrowings_current", 2025): D(1),
+        ("total_equity_and_liabilities", 2026): D(889), ("total_equity_and_liabilities", 2025): D(840)}
+
+
 def test_two_statements_side_by_side_on_one_page():  # Bharti Airtel
     left = draw([*BALANCE, "Total assets | 900 | 800", "Total equity | 500 | 400", "Total liabilities | 400 | 400",
                  "Total equity and liabilities | 900 | 800", *(f"Note {c} about assets | 1{i} | 1{i}"

@@ -305,6 +305,12 @@ def _assign_spans(columns: list[Column], spans: list[tuple[int, float]]) -> None
                 column.months = months
 
 
+def _date_column(column: Column, mark: DateMark) -> None:
+    column.x0, column.x1, column.year = mark.x0, mark.x1, mark.year
+    if mark.month:
+        column.period_end = date(mark.year, mark.month, monthrange(mark.year, mark.month)[1])
+
+
 def read_headers(columns: list[Column], header: list[Line], statement: str,
                  title: Line | None = None) -> list[Column]:
     """Attach dates and lengths to columns. Columns with no date are dropped."""
@@ -330,23 +336,30 @@ def read_headers(columns: list[Column], header: list[Line], statement: str,
         lowest = min(o[0] for o in options)
         _, _, index = min((o for o in options if o[0] - lowest <= 3), key=lambda o: o[1])
         used.add(index)
-        mark = marks[index]
-        column.x0, column.x1, column.year = mark.x0, mark.x1, mark.year
-        if mark.month:
-            column.period_end = date(mark.year, mark.month, monthrange(mark.year, mark.month)[1])
+        _date_column(column, marks[index])
         dated.append(column)
     if len(dated) < len(columns):
         # Two columns can share one date: parts on the left, their totals on the right.
         row = sorted((marks[i] for i in used), key=lambda m: m.x0)
         if row and row[-1].top - row[0].top < 4 and all(
                 i in used or abs(m.top - row[0].top) > 4 for i, m in enumerate(marks)):
-            for column in columns:
-                above = next((m for m, after in zip(row, [*row[1:], None], strict=True)
-                              if m.x0 - 12 <= column.left and (after is None or column.right < after.x0)), None)
-                twin = next((c for c in dated if above and c.x0 == above.x0), None)
-                if twin and column not in dated:
-                    column.x0, column.x1, column.year = twin.x0, twin.x1, twin.year
-                    column.period_end = twin.period_end
+            size = len(columns) // len(row)
+            shift = [b.right - a.right for a, b in zip(columns, columns[size:], strict=False)]
+            if (len(row) > 1 and len(columns) == size * len(row) and max(shift) - min(shift) < 6
+                    and all(not c.year or c.x0 == row[i // size].x0 for i, c in enumerate(columns))):
+                # The same group of columns is printed once for each date.
+                for i, column in enumerate(columns):
+                    _date_column(column, row[i // size])
+            else:
+                before = [row[0].x0 - c.right for c in columns if c.left < row[0].x0 - 12]
+                for column in columns:
+                    above, after = next(((m, after) for m, after in zip(row, [*row[1:], None], strict=True) if
+                                         m.x0 - 12 <= column.left and (after is None or column.right < after.x0)),
+                                        (None, None))
+                    # A column can stand just before its date. Then the first date has one there too.
+                    if above and not column.year and not (
+                            after and any(abs(after.x0 - column.right - gap) < 8 for gap in before)):
+                        _date_column(column, above)
         dated = [c for c in columns if c.period_end or c.year]
     if len(dated) < len(columns):
         # Headings printed far to the left of narrow columns: with one date for
@@ -653,7 +666,8 @@ def extract_facts(pages: list[PageText], profile: str, annual: bool) -> list[Fac
         facts = _main_statements(facts)
         # A summary that does not say consolidated or standalone adds nothing when the
         # statements themselves give the same item.
-        clear = {(f.metric_key, f.period_end) for f in facts if f.scope != UNKNOWN and f.value is not None}
+        clear = {(f.metric_key, end) for f in facts if f.scope != UNKNOWN and f.value is not None
+                 for end in (f.period_end, None)}
         facts = [f for f in facts if f.scope != UNKNOWN or (f.metric_key, f.period_end) not in clear]
     _borrow_units(facts)
     facts = _drop_repeats(facts)
