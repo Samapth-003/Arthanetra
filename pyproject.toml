@@ -12,6 +12,9 @@ readme = "README.md"
 [tool.setuptools.packages.find]
 include = ["arthanetra*"]
 
+[tool.setuptools.package-data]
+arthanetra = ["sentiment_model.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"

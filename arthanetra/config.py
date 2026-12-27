@@ -35,11 +35,12 @@ class Settings(BaseSettings):
     # PDF limits.
     max_pdf_mb: int = 60
     max_pages: int = 800
-    parser_timeout_seconds: int = 240
+    parser_timeout_seconds: int = 900
     parser_workers: int = Field(default=3, ge=1, le=16)
 
     # Remote downloads. Only these HTTPS hosts can ever be contacted.
-    approved_hosts: str = "www.bseindia.com,www.infosys.com,www.tcs.com,www.wipro.com,api.gdeltproject.org"
+    approved_hosts: str = (
+        "www.bseindia.com,nsearchives.nseindia.in,www.infosys.com,www.tcs.com,www.wipro.com,api.gdeltproject.org")
     download_timeout_seconds: int = 120
     download_pause_seconds: float = 3.0
 
@@ -57,7 +58,7 @@ class Settings(BaseSettings):
     llm_backend: str = "none"  # "none" or "transformers"
     llm_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
     llm_max_new_tokens: int = 220
-    sentiment_backend: str = "words"  # "words" or "finbert"
+    sentiment_backend: str = "trained"  # "trained", "words" or "finbert"
     sentiment_model: str = "ProsusAI/finbert"
     sentiment_max_sentences: int = 400
     models_offline: bool = False

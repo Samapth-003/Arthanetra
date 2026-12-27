@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 
-from ..metrics import Metric, compact, metrics_for
+from ..metrics import Metric, compact, metrics_for, plain_label
 from ..numbers import ParsedNumber, detect_currency, detect_unit, parse_number, to_crore
 from .model import DIRECT, Line, PageText, Word, group_lines
 
@@ -50,6 +50,7 @@ class FactCandidate:
     method: str
     confidence: float
     problems: list[str] = field(default_factory=list)
+    between: list[Decimal] = field(default_factory=list)  # for a total: other rows above it that belong to it
 
     @property
     def fiscal_year(self) -> int | None:
@@ -76,24 +77,33 @@ _PREFIX = (r"(?:annexure[a-z0-9]{0,2}|statements?of|statements?|extractsof|extra
 _TITLES = {
     "balance_sheet": re.compile(rf"^{_PREFIX}(?:balancesheets?|assetsandliabilities)(?P<rest>.*)$"),
     "cash_flow": re.compile(rf"^{_PREFIX}cashflow(?:statements?|s)?(?P<rest>.*)$"),
+    "revenue_account": re.compile(rf"^{_PREFIX}revenueaccount(?P<rest>.*)$"),
     "profit_loss": re.compile(
         rf"^{_PREFIX}(?:profitandloss(?:accounts?)?|profitorloss|financialresults)(?P<rest>.*)$"),
 }
 _TITLE_REST = re.compile(
-    r"^(?:contd|continued|for|asat|ason|asof|and|of|quarter|year|period|months?|ended|ending|the|three|six"
+    r"^(?:contd|continued|for|the|financial|asat|ason|asof|and|of|quarter|year|period|months?|ended|ending|three|six"
     r"|nine|twelve|half|halfyear|\d|st|nd|rd|th|january|february|march|april|may|june|july|august"
     r"|september|october|november|december|mar|jun|sept?|dec|incrores?|inlakhs?|rs|audited|unaudited"
     r"|consolidated|standalone|results|statement)*$")
 
 
 def match_title(line: Line) -> str | None:
-    text = compact(line.text)
-    if not 9 <= len(text) <= 130:
-        return None
-    for statement, pattern in _TITLES.items():
-        found = pattern.match(text)
-        if found and _TITLE_REST.match(found["rest"]):
-            return statement
+    """The statement that this line announces, or None."""
+    words = line.text.replace("&", " and ")
+    # "ABC BANK - STANDALONE BALANCE SHEET" starts with the company's name.
+    parts = [words, re.split(r"\s[-–—|:]+\s", words, maxsplit=1)[-1]]
+    sides = _phrases(line, 18.0)
+    if len(sides) > 1 and len(sides[1].words) > 2 and not any(c.isdigit() for c in sides[1].text):
+        parts.append(sides[0].text)  # another title stands beside it
+    for part in parts:
+        text = compact(part)
+        if not 9 <= len(text) <= 130:
+            continue
+        for statement, pattern in _TITLES.items():
+            found = pattern.match(text)
+            if found and _TITLE_REST.match(found["rest"]):
+                return statement
     return None
 
 
@@ -225,6 +235,7 @@ class Column:
     left: float
     period_end: date | None = None
     months: int | None = None
+    year: int = 0
     x0: float = 0.0  # extent of the header text over this column
     x1: float = 0.0
     translated: bool = False  # repeats a period in another currency
@@ -236,7 +247,7 @@ def _is_amount(word: Word) -> bool:
     return number is not None and not number.is_dash and not _YEAR.match(word.text)
 
 
-def find_columns(lines: list[Line], width: float) -> list[Column]:
+def find_columns(lines: list[Line], width: float, left: float = 0.0) -> list[Column]:
     amounts = sorted((w for line in lines if not find_dates([line]) for w in line.words if _is_amount(w)),
                      key=lambda w: w.x1)
     clusters: list[list[Word]] = []
@@ -245,10 +256,10 @@ def find_columns(lines: list[Line], width: float) -> list[Column]:
             clusters[-1].append(word)
         else:
             clusters.append([word])
-    needed = max(2, max((len(c) for c in clusters), default=0) * 0.25)
+    needed = max(2, max((len(c) for c in clusters), default=0) * 0.15)
     columns = [Column(right=sorted(w.x1 for w in c)[len(c) // 2], left=min(w.x0 for w in c))
                for c in clusters if len(c) >= needed]
-    return [c for c in columns if c.right > width * 0.3]
+    return [c for c in columns if c.right > left + width * 0.3]
 
 
 def _spans_in(lines: list[Line]) -> list[tuple[int, float]]:
@@ -294,7 +305,8 @@ def _assign_spans(columns: list[Column], spans: list[tuple[int, float]]) -> None
                 column.months = months
 
 
-def read_headers(columns: list[Column], header: list[Line], statement: str) -> list[Column]:
+def read_headers(columns: list[Column], header: list[Line], statement: str,
+                 title: Line | None = None) -> list[Column]:
     """Attach dates and lengths to columns. Columns with no date are dropped."""
     marks = find_dates(header)
     if not columns or not marks:
@@ -319,10 +331,41 @@ def read_headers(columns: list[Column], header: list[Line], statement: str) -> l
         _, _, index = min((o for o in options if o[0] - lowest <= 3), key=lambda o: o[1])
         used.add(index)
         mark = marks[index]
-        column.x0, column.x1 = mark.x0, mark.x1
+        column.x0, column.x1, column.year = mark.x0, mark.x1, mark.year
         if mark.month:
             column.period_end = date(mark.year, mark.month, monthrange(mark.year, mark.month)[1])
         dated.append(column)
+    if len(dated) < len(columns):
+        # Two columns can share one date: parts on the left, their totals on the right.
+        row = sorted((marks[i] for i in used), key=lambda m: m.x0)
+        if row and row[-1].top - row[0].top < 4 and all(
+                i in used or abs(m.top - row[0].top) > 4 for i, m in enumerate(marks)):
+            for column in columns:
+                above = next((m for m, after in zip(row, [*row[1:], None], strict=True)
+                              if m.x0 - 12 <= column.left and (after is None or column.right < after.x0)), None)
+                twin = next((c for c in dated if above and c.x0 == above.x0), None)
+                if twin and column not in dated:
+                    column.x0, column.x1, column.year = twin.x0, twin.x1, twin.year
+                    column.period_end = twin.period_end
+        dated = [c for c in columns if c.period_end or c.year]
+    if len(dated) < len(columns):
+        # Headings printed far to the left of narrow columns: with one date for
+        # each column on the same line, the order alone settles it.
+        for line in header:
+            row = sorted(find_dates([line]), key=lambda m: m.x0)
+            if len(row) == len(columns) and all(m.month for m in row):
+                dated = columns
+                for column, mark in zip(columns, row, strict=True):
+                    column.x0, column.x1 = mark.x0, mark.x1
+                    column.period_end = date(mark.year, mark.month, monthrange(mark.year, mark.month)[1])
+    if title:
+        # Column headings that show only "2026 | 2025" under "Balance Sheet as at 31st March, 2026".
+        named = {m.month for m in find_dates([title]) if m.month} or {
+            m for w in title.words if (m := _month_name(w))}
+        for column in dated:
+            if column.period_end is None and len(named) == 1:
+                year, month = column.year, next(iter(named))
+                column.period_end = date(year, month, monthrange(year, month)[1])
     _assign_spans(dated, _spans_in(header))
     for column in dated:
         if statement == "balance_sheet":
@@ -337,10 +380,15 @@ def read_headers(columns: list[Column], header: list[Line], statement: str) -> l
 _SECTIONS = re.compile(
     r"^(?:[ivx\d]{0,4}|\([a-z\d]\))?(?:income|expenditure|expenses|profit|appropriations|assets|equity|liabilities"
     r"|non-?currentassets|currentassets|noncurrentliabilities|currentliabilities"
-    r"|equityandliabilities|liabilitiesandequity|capitalandliabilities"
-    r"|(?:other)?comprehensiveincome.*|.*attributableto.*|.*earningsper.*|weightedaverage.*"
+    r"|equityandliabilities|liabilitiesandequity|capitalandliabilities|sourcesoffunds|applicationoffunds|premiums?earned.*"
+    r"|(?:other)?comprehensiveincome.*|.*attributableto.*|.*earnings?per.*|weightedaverage.*"
     r"|cashflows?(?:from|used).*)$")
-_NOTE = re.compile(r"^(?:\d{1,2}(?:\.\d{1,2}){0,3}|\d{0,2}\(?[a-z\d.]{1,5}\)?|and|&|,|to|schedule)[,;]?$", re.I)
+_NOTE = re.compile(r"^(?:\d{1,2}(?:\.\d{1,2}){0,3}|\d{0,2}\(?(?:[ivx]{1,5}|[a-z]{1,2})\)?|(?=.*\d)\(?[a-z\d.,()]{1,9}"
+                   r"|and|&|,|to|notes?|schedule)[,;]?$", re.I)
+_NOTE_HEAD = re.compile(r"^(?:notes?|schedules?|sch|refer|ref|page)\W*$", re.I)
+
+
+_CASH_START = re.compile(r"^\W*(?:[A1I]\W+)?cash\s*flows?\s+(?:from|used|generated)\b.{0,20}operating activit", re.I)
 
 
 @dataclass
@@ -352,18 +400,74 @@ class _Block:
     continued: bool = False
 
 
+def split_sheets(page: PageText) -> list[PageText]:
+    """Separate two sheets printed side by side on one PDF page.
+
+    Some reports store a double page as one PDF page, or print the balance sheet
+    beside the profit and loss account. Each side is then read on its own.
+    """
+    if len(page.words) < 60:
+        return [page]
+    lines = group_lines(page.words)
+    places = [phrase.x0 - 4 for line in lines[:16] for phrase in _phrases(line, 18.0)[1:]
+              if phrase.x0 > page.width * 0.35 and match_title(phrase)]
+    if page.width > page.height * 1.2:
+        places.append(page.width / 2)
+    for x in places:
+        crossing = sum(any(w.x0 < x - 1 and w.x1 > x + 1 for w in line.words) for line in lines)
+        halves = [w for w in page.words if w.x1 <= x + 1], [w for w in page.words if w.x1 > x + 1]
+        if crossing > max(2, len(lines) * 0.08) or min(map(len, halves)) < 25:
+            continue
+        # One wide table also has empty space in the middle. Its right side has no row labels.
+        right = group_lines(halves[1])
+        labelled = sum(bool(re.match(r"[A-Za-z(]{2}", line.words[0].text)) and parse_number(line.words[0].text) is None
+                       for line in right)
+        if labelled < max(5, len(right) * 0.35):
+            continue
+        return [replace(page, words=halves[0], width=x),
+                replace(page, words=halves[1], width=page.width - x, left=x)]
+    return [page]
+
+
 def _split_blocks(page: PageText) -> list[_Block]:
     blocks: list[_Block] = []
     for position, line in enumerate(group_lines(page.words)):
         # A real statement is titled near the top. Lower down, the same words
         # usually introduce a note, whose table must not be read as a statement.
         statement = match_title(line) if position < 16 else None
+        if statement and blocks and line.height < blocks[-1].title.height * 0.9 and not scope_in(line.text):
+            statement = None  # a row that mentions a statement, such as "Profit as per ..."
         if statement:
             contd = bool(re.search(r"contd|continued", compact(line.text)))
             blocks.append(_Block(statement, line, page, [], contd))
         elif blocks:
             blocks[-1].lines.append(line)
+    if not blocks:
+        # Some cash flow statements are named only by their first section.
+        lines = group_lines(page.words)
+        start = next((line for line in lines[:16] if _CASH_START.match(line.text)), None)
+        if start and any(re.search(r"net cash", line.text, re.I) for line in lines):
+            return [_Block("cash_flow", start, page, [x for x in lines if x is not start])]
     return blocks
+
+
+def _join_groups(line: Line) -> Line:
+    """Join amounts whose digit groups are separated by spaces: "126371 19 93"."""
+    words: list[Word] = []
+    for word in line.words:
+        last = words[-1] if words else None
+        if (last and re.fullmatch(r"\d\d\)?", word.text) and re.fullmatch(r"\(?-?\d{1,7}(?:,\d\d)?", last.text)
+                and 0 <= word.x0 - last.x1 < word.height * 0.6):
+            words[-1] = replace(last, text=f"{last.text},{word.text}", x1=word.x1,
+                                bottom=max(last.bottom, word.bottom), top=min(last.top, word.top))
+        else:
+            words.append(word)
+    return Line(words)
+
+
+def _has_space_groups(lines: list[Line]) -> bool:
+    """True when a whole table writes its amounts this way, so one stray space is not enough."""
+    return sum(bool(re.search(r"\d \d\d \d\d\)?(?: |$)", line.text)) for line in lines) >= 4
 
 
 def _amounts(line: Line, columns: list[Column], tolerance: float):
@@ -410,8 +514,29 @@ def _strip_notes(label: list[Word]) -> list[Word]:
     return words
 
 
+# A word from a Hindi font: other scripts, or letters mixed as in "efveJeue" and "Deefpe&le".
+_FOREIGN = re.compile(r"[^\x00-\x7f–—‘’“”₹•…]|[a-z][A-Z]|[A-Za-z][<>{}|~^\\@&;#+$=][A-Za-z]*")
+
+
+def english_part(text: str) -> list[str]:
+    """Possible English labels in a bilingual row such as "कुल आय Total income"."""
+    words = text.split()
+    last = max((i for i, w in enumerate(words) if _FOREIGN.search(w)), default=-1)
+    if last < 0:
+        return [text]
+    rest = words[last + 1:]
+    return [text, *(" ".join(rest[i:]) for i in range(min(5, len(rest))))]
+
+
 def _match(metrics: list[Metric], statement: str, label: str, section: str) -> Metric | None:
-    text = compact(label)
+    for option in english_part(label):
+        if found := _match_one(metrics, statement, option, section):
+            return found
+    return None
+
+
+def _match_one(metrics: list[Metric], statement: str, label: str, section: str) -> Metric | None:
+    text = compact(plain_label(label))
     context = f"{section}|{text}"
     for metric in metrics:
         if metric.statement != statement or not metric.pattern.match(text):
@@ -424,6 +549,52 @@ def _match(metrics: list[Metric], statement: str, label: str, section: str) -> M
     return None
 
 
+_REVENUE_HEAD = re.compile(r"^(?:[ivx]{1,4}|[a-z]|\d)?revenuefromoperations?$")
+_EQUITY_ROW = re.compile(
+    r".*(?:equitysharecapital|sharecapital|otherequity|equityattributable|noncontrollinginterests?|perpetual"
+    r"|equityinnature|sharewarrants|sharesuspense)")
+
+
+def _plain_totals(lines: list[Line]) -> dict[int, str]:
+    """Rows labelled only "Total" that close the assets or the equity and liabilities."""
+    side, found = None, {"total_assets": [], "total_equity_and_liabilities": []}
+    for line in lines:
+        text = re.sub(r"\d", "", compact(plain_label(line.text)))
+        if re.fullmatch(r"(?:[ivx]{1,3}|[a-z])?assets", text):
+            side = "total_assets"
+        elif re.fullmatch(r"(?:[ivx]{1,3}|[a-z])?(?:equityandliabilities|liabilitiesandequity)", text):
+            side = "total_equity_and_liabilities"
+        elif side and text == "total":
+            found[side].append(line)
+    return {id(rows[0]): key for key, rows in found.items() if len(rows) == 1}
+
+
+def _sum_of_rows(statement: str, label: str, cells: dict[date | None, ParsedNumber],
+                 parts: list[tuple[str, dict[date | None, Decimal]]], below: Line | None) -> str | None:
+    """Name a total that is printed without a label, if the rows above it add up to it.
+
+    Some reports print equity share capital, other equity and then only a number.
+    """
+    if compact(label) or not parts or not cells or (below and "noncontrolling" in compact(below.text)):
+        return None
+    printed = {when: number.value or Decimal(0) for when, number in cells.items()}
+    for count in range(1, min(len(parts), 9) + 1):
+        rows = parts[-count:]
+        slack = max((Decimal(1).scaleb(-number.decimals) for number in cells.values()), default=1) * count / 2
+        if all(abs(sum(values.get(when, 0) for _, values in rows) - v) <= slack for when, v in printed.items()):
+            names = [name for name, _ in rows]
+            if statement == "profit_loss" and count == len(parts) and names[0].startswith("revenuefromoperation"):
+                return "revenue_from_operations"
+            if statement == "balance_sheet" and count > 1 and all(not n or _EQUITY_ROW.match(n) for n in names) and any(
+                    "otherequity" in n or "noncontrolling" in n for n in names):
+                return "total_equity"
+    return None
+
+
+_SALES = re.compile(
+    r"^(?:[ivx]{1,4}|[a-z]|\d)?(?:revenuefromcontractswithcustomers?|saleofproductsandservices|revenue|sales)$")
+
+
 @dataclass
 class _Carry:
     """What a continuation page inherits from the page before it."""
@@ -434,6 +605,7 @@ class _Carry:
     unit: str | None = None
     currency: str | None = None
     columns: list[Column] = field(default_factory=list)
+    done: set[str] = field(default_factory=set)
 
 
 def extract_facts(pages: list[PageText], profile: str, annual: bool) -> list[FactCandidate]:
@@ -443,37 +615,148 @@ def extract_facts(pages: list[PageText], profile: str, annual: bool) -> list[Fac
     facts: list[FactCandidate] = []
     carry: dict[str, _Carry] = {}
     previous: list[_Block] = []
-    for page in pages:
+    sheets = [sheet for page in pages for sheet in split_sheets(page)]
+    untitled: list[PageText] = []
+    for page in sheets:
         blocks = _split_blocks(page)
-        if not blocks and previous and previous[-1].statement == "cash_flow":
-            # A long cash flow statement often continues with no title at all.
-            blocks = [_Block("cash_flow", previous[-1].title, page, group_lines(page.words), True)]
+        if annual:
+            # "Financial results" in an annual report is a summary in the directors' report.
+            blocks = [b for b in blocks if "financialresults" not in compact(b.title.text)]
+        if not blocks and previous and (previous[-1].statement == "cash_flow"
+                                        or previous[-1].page.index == page.index):
+            # A long cash flow statement often continues with no title at all, and
+            # any statement can run on from the left sheet to the right one.
+            blocks = [_Block(previous[-1].statement, previous[-1].title, page, group_lines(page.words), True)]
             previous = []
         else:
             previous = blocks
         for block in blocks:
             facts += _read_block(block, metrics, scopes, carry, annual)
+        if not blocks:
+            untitled.append(page)
+    known = {(f.statement, f.scope) for f in facts}
+    places = {(f.statement, f.scope, f.page_index) for f in facts}
+    found = {(f.metric_key, f.scope) for f in facts}
+    for page in untitled:
+        # In some reports the title is a picture. Recognise the statement by its rows,
+        # but only when no titled statement of the same kind was found, or for the
+        # second page of one.
+        if statement := _recognise(page):
+            lines = group_lines(page.words)
+            block = _Block(statement, Line(lines[0].words[:1]), page, lines)
+            facts += [f for f in _read_block(block, metrics, scopes, carry, annual)
+                      if (f.statement, f.scope) not in known or (f.metric_key, f.scope) not in found
+                      and (f.statement, f.scope, f.page_index - 1) in places]
     if profile == "bank":
         facts += _read_ratios(pages, metrics, scopes, annual)
+    if annual:
+        facts = _main_statements(facts)
+    _borrow_units(facts)
     facts = _drop_repeats(facts)
     run_checks(facts)
     return facts
 
 
-def _page_scopes(pages: list[PageText]) -> dict[int, str]:
+def _main_statements(facts: list[FactCandidate]) -> list[FactCandidate]:
+    """Keep the figures from the main statements of each scope.
+
+    A report also prints summaries, and small statements of its subsidiaries,
+    under the same titles. The main balance sheet, profit and loss account and
+    cash flow statement stand together within a few pages, and the others do not.
+    """
+    pages: dict[tuple[str, str], set[int]] = {}
+    for fact in facts:
+        pages.setdefault((fact.scope, fact.statement), set()).add(fact.page_index)
+    windows: dict[str, range] = {}
+    for scope in {f.scope for f in facts} - {UNKNOWN}:
+        balance, profit, cash = (sorted(pages.get((scope, s), ())) for s in
+                                 ("balance_sheet", "profit_loss", "cash_flow"))
+        sets = [(b, p, c) for b in balance for p in profit for c in cash
+                if abs(p - b) <= 5 and abs(c - b) <= 9 and abs(c - p) <= 9]
+        if sets:
+            # A joint venture's own statements can be printed further back, and are
+            # complete too. The company's statements always come first.
+            first = min(sets, key=lambda pages: (min(pages), max(pages) - min(pages)))
+            windows[scope] = range(min(first) - 3, max(first) + 4)
+    return [f for f in facts if f.statement == "disclosure" or f.scope not in windows
+            or f.page_index in windows[f.scope]]
+
+
+_NO_UNIT = "The unit (crore, lakh, million) was not found."
+_NO_CURRENCY = "The currency was not found."
+
+
+def _borrow_units(facts: list[FactCandidate]) -> None:
+    """Use the unit of the neighbouring statements when a page does not print one."""
+    stated = {f.currency for f in facts if _NO_CURRENCY not in f.problems and f.statement != "disclosure"}
+    if stated == {"INR"}:
+        for fact in facts:  # the same report names rupees, and no other currency
+            fact.problems = [p for p in fact.problems if p != _NO_CURRENCY]
+    for fact in facts:
+        if _NO_UNIT not in fact.problems:
+            continue
+        near = {(f.original_unit, f.currency) for f in facts if f.scope == fact.scope
+                and abs(f.page_index - fact.page_index) <= 5 and f.unit == "crore" and f.original_unit != "unknown"
+                and _NO_UNIT not in f.problems}
+        if len(near) == 1 and fact.value is not None:
+            fact.original_unit, fact.currency = near.pop()
+            fact.value = to_crore(fact.raw_value, fact.original_unit)
+            fact.problems = [p for p in fact.problems if p not in (_NO_UNIT, _NO_CURRENCY)]
+
+
+_NUM_PREFIX = r"(?:[ivx]{1,4}|[a-z]|\d{1,2})?"
+_SIGNATURES = {
+    "balance_sheet": [r"(?:equityand)?liabilities(?:andequity)?|assets|equity",
+                      r"total(?:assets|equityandliabilities|liabilitiesandequity|equity)"],
+    "profit_loss": [r"(?:total)?revenuefromoperations|interestearned", r"totalexpenses?|expenditure",
+                    r"profit(?:before|for)"],
+}
+
+
+def _recognise(page: PageText) -> str | None:
+    """Name an untitled page by the rows that every such statement has."""
+    lines = [compact(plain_label(line.text)) for line in group_lines(page.words)]
+    if not 12 <= len(lines) <= 90:
+        return None
+    top = lines[:18]
+    if (any(re.fullmatch(_NUM_PREFIX + _SIGNATURES["balance_sheet"][0].join(("(?:", ")")), t) for t in top)
+            and any(re.match(_NUM_PREFIX + _SIGNATURES["balance_sheet"][1], t) for t in lines)):
+        return "balance_sheet"
+    if all(any(re.match(_NUM_PREFIX + f"(?:{rule})", t) for t in lines) for rule in _SIGNATURES["profit_loss"]):
+        return "profit_loss"
+    if any(re.match(_NUM_PREFIX + r"totalcomprehensiveincome", t) for t in lines) and any(
+            re.match(r"earnings?per", t) for t in lines) and any(re.match(r"\W?basic", t) for t in lines):
+        return "profit_loss"  # its second page
+    return None
+
+
+class _Scopes(dict):
+    """Page number -> scope. `default` is for statements that name no scope at all."""
+
+    default: str = UNKNOWN
+
+
+def _page_scopes(pages: list[PageText]) -> _Scopes:
     """Scope named by a page itself: its title, header or the auditor's sentence."""
-    result = {}
-    for page in pages:
+    result = _Scopes()
+    stated: Counter = Counter()
+    for page in (sheet for whole in pages for sheet in split_sheets(whole)):
         lines = group_lines(page.words)
         titles = [scope_in(line.text) for line in lines if match_title(line)]
+        if any(match_title(line) for line in lines[:16]):
+            stated.update(set(titles) or {None})
         header = [scope_in(line.text) for line in lines[:2] + lines[-2:] if len(line.words) <= 16]
         notes = [scope_in(m) for m in re.findall(
             r"(?:standalone|consolidated)financial(?:statements|results)", compact(page.text))]
         for group in (titles, header, notes):
             named = {s for s in group if s}
             if len(named) == 1:
-                result[page.index] = named.pop()
+                result.setdefault(page.index, named.pop())
                 break
+    if stated and not stated[STANDALONE]:
+        # Only the group's statements need the word "consolidated". A company with
+        # no subsidiaries, or a plain "Balance Sheet" beside them, is standalone.
+        result.default = STANDALONE
     return result
 
 
@@ -484,7 +767,7 @@ def _scope_of(block: _Block, scopes: dict[int, str], carry: _Carry) -> tuple[str
     index = block.page.index
     if index in scopes:
         return scopes[index], "stated"
-    if block.continued and carry.page_index == index - 1 and carry.scope != UNKNOWN:
+    if block.continued and carry.page_index in (index - 1, index) and carry.scope != UNKNOWN:
         return carry.scope, carry.basis
     # Some reports print the scope only on the facing page. Accept it only when
     # the nearest pages before and after agree.
@@ -492,29 +775,45 @@ def _scope_of(block: _Block, scopes: dict[int, str], carry: _Carry) -> tuple[str
     after = next((scopes[i] for i in range(index + 1, index + 4) if i in scopes), None)
     if after and (before == after or before is None):
         return after, "inferred"
+    just_before = next((scopes[i] for i in range(index - 1, index - 4, -1) if i in scopes), None)
+    if just_before and after is None:
+        return just_before, "inferred"
+    if scopes.default != UNKNOWN:
+        return scopes.default, "inferred"
     return UNKNOWN, "unknown"
 
 
 def _read_block(block, metrics, scopes, carry_by_statement, annual) -> list[FactCandidate]:
     page, statement = block.page, block.statement
+    if _has_space_groups(block.lines):
+        block.lines = [_join_groups(line) for line in block.lines]
     carry = carry_by_statement.setdefault(statement, _Carry())
-    columns = find_columns(block.lines, page.width)
+    columns = find_columns(block.lines, page.width, page.left)
     if not columns:
         return []
     gaps = [b.right - a.right for a, b in zip(columns, columns[1:], strict=False)]
     tolerance = min(9.0, min(gaps, default=60.0) * 0.3)
     def has_data(line: Line) -> bool:
-        return not find_dates([line]) and any(
-            _is_amount(w) and min(abs(c.right - w.x1) for c in columns) <= tolerance for w in line.words)
+        # A page number can stand above a column, so one lone number is not a row.
+        # Nor is the day in a heading such as "ended 31 / March 2026".
+        return len(line.words) > 1 and not find_dates([line]) and any(
+            _is_amount(w) and w.text.strip(",") not in ("28", "29", "30", "31")
+            and min(abs(c.right - w.x1) for c in columns) <= tolerance for w in line.words)
 
     first_data = next((i for i, line in enumerate(block.lines) if has_data(line)), 0)
     if first_data > 16:
         return []
     header = block.lines[:first_data]
-    dated = read_headers(columns, header, statement)
+    # The column of note numbers is not a column of amounts.
+    notes = [w for line in header for w in line.words if _NOTE_HEAD.match(w.text)]
+    columns = [c for c in columns if not any(w.x0 - 14 <= (c.left + c.right) / 2 <= w.x1 + 14 for w in notes)
+               or c.right - c.left > 32]
+    if not columns:
+        return []
+    dated = read_headers(columns, header, statement, block.title)
     if not dated and len(columns) == 1:
         return []
-    follows = carry.page_index == page.index - 1
+    follows = carry.page_index in (page.index - 1, page.index)
     if not dated and follows and carry.columns:
         # Continuation page without its own header: reuse columns in order.
         if len(carry.columns) == len(columns):
@@ -543,29 +842,74 @@ def _read_block(block, metrics, scopes, carry_by_statement, annual) -> list[Fact
         for index, column in enumerate(dated):
             column.translated = any(c.period_end == column.period_end and c.months == column.months
                                     for c in dated[:index])
-    carry_by_statement[statement] = _Carry(page.index, scope, basis, unit, currency, dated)
+    done: set[str] = set()
+    if follows and statement == "cash_flow" and scope == carry.scope:
+        done = carry.done  # the second page can repeat a row for discontinued operations only
+    carry_by_statement[statement] = _Carry(page.index, scope, basis, unit, currency, dated, done)
 
     facts: list[FactCandidate] = []
-    done: set[str] = set()
     section, pending = "", ""
-    for line in block.lines:
+    totals = _plain_totals(block.lines) if statement == "balance_sheet" else {}
+    parts: list[tuple[str, dict[date | None, Decimal]]] = []  # rows since the last heading, to recognise their sum
+    # Date -> rows that match no metric, but belong between the parts and their printed total.
+    one_kind = not any(re.search(r"(?<!no)discontinued", compact(line.text)) for line in block.lines)
+    income: Counter = Counter()
+    closing: dict[date | None, list[Decimal]] = {}
+    sales = None  # "Revenue from contracts with customers", used if there is no other revenue row
+    for position, line in enumerate(block.lines):
         cells, label_words = _amounts(line, dated, tolerance)
         in_header = line in header
         label = " ".join(w.text for w in _strip_notes(label_words))
         if not cells or (in_header and find_dates([line])):
-            text = compact(" ".join(w.text for w in _strip_notes(line.words)))
-            if _SECTIONS.match(text):
-                section, pending = text, ""
-            elif not in_header:
+            options = english_part(" ".join(w.text for w in _strip_notes(line.words)))
+            named = next((t for t in (compact(plain_label(o)) for o in options) if _SECTIONS.match(t)), None)
+            if named is not None or _REVENUE_HEAD.match(compact(plain_label(options[-1]))):
+                parts = []
+            if named is not None:
+                if one_kind and "earning" in named:  # there are no discontinued operations
+                    named = re.sub(r"(?:from|for)?continu(?:ing|ed)operations?", "", named)
+                section, pending = named, ""
+            elif section.startswith("earningsper|") and compact(options[-1]).startswith("totaloperations"):
+                section = "earningsper"
+            elif re.search(r"earnings?per", section) and compact(plain_label(options[-1])) in ("basic", "diluted"):
+                section = "earningsper|" + compact(plain_label(options[-1]))
+            elif re.search(r"earnings?per", section) and re.search(r"continu(?:ing|ed)", options[-1], re.I):
+                # Earnings per share are printed for continuing, discontinued and all operations.
+                section = "earningsper|" + compact(plain_label(options[-1]))
+            elif not in_header or _REVENUE_HEAD.match(compact(plain_label(options[-1]))):
                 pending = line.text
             continue
+        if (kind := section.rpartition("|")[2]) in ("basic", "diluted") and re.search(r"continu", label, re.I):
+            label = f"{kind.title()} {label}"  # "Basic" is a heading, with one row for each kind of operation
         metric = _match(metrics, statement, label, section)
         used_label = label
+        numbers = {dated[i].period_end: number for i, (number, *_) in cells.items()}
+        below = block.lines[position + 1] if position + 1 < len(block.lines) else None
+        if metric is None and (key := totals.get(id(line)) or _sum_of_rows(statement, label, numbers, parts, below)):
+            metric = next((m for m in metrics if m.key == key and key not in done), None)
+            used_label = label or "Total of the rows above (printed without a label)"
+        owners = section if "attributableto" in section and statement == "balance_sheet" else ""
+        parts.append((compact(plain_label(f"{owners} {pending} {label}")),
+                      {when: number.value or Decimal(0) for when, number in numbers.items()}))
         if metric is None and pending:
             used_label = f"{pending} {label}".strip()
             metric = _match(metrics, statement, used_label, section)
+        if metric is None and below and below.text[:1].islower() and not _amounts(below, dated, tolerance)[0]:
+            # The label runs on: "Net cash generated from operating 95,708 / activities".
+            used_label = f"{label} {below.text}"
+            metric = _match(metrics, statement, used_label, section)
         pending = ""
         if metric is None or metric.key in done:
+            if metric is None and sales is None and _SALES.match(compact(plain_label(label))):
+                sales = (label, cells, line)
+            subtotal = re.match(r"(?:total)?(?:income|revenue)fromoperations|total", compact(plain_label(label)))
+            if metric is None and not subtotal and "revenue_from_operations" in done and "total_income" not in done:
+                for index, (number, _, _) in cells.items():
+                    income[dated[index].period_end] += number.value or 0
+            if (metric is None and done & {"total_equity", "total_current_liabilities"}
+                    and "total_equity_and_liabilities" not in done):
+                for index, (number, _, _) in cells.items():
+                    closing.setdefault(dated[index].period_end, []).append(number.value or Decimal(0))
             continue
         done.add(metric.key)
         for index, (number, words, problem) in cells.items():
@@ -574,6 +918,19 @@ def _read_block(block, metrics, scopes, carry_by_statement, annual) -> list[Fact
             facts.append(_make_fact(metric, used_label, title_text, statement, scope, basis,
                                     dated[index], unit, currency, number, words, problem, page,
                                     min((w.x0 for w in label_words), default=line.x0)))
+            if metric.key == "total_income" and unit:
+                facts[-1].between = [to_crore(Decimal(income[dated[index].period_end]), unit)]
+            if metric.key == "total_equity_and_liabilities" and unit:
+                facts[-1].between = [to_crore(v, unit) for v in closing.get(dated[index].period_end, [])]
+    if sales and "revenue_from_operations" not in done:
+        metric = next((m for m in metrics if m.key == "revenue_from_operations"), None)
+        found = {(f.metric_key, f.period_end, f.months): f.raw_value or Decimal(0) for f in facts}
+        for index, (number, words, problem) in sales[1].items():
+            when = (dated[index].period_end, dated[index].months)
+            other, total = found.get(("other_income", *when)), found.get(("total_income", *when))
+            if metric and number.value and total and abs(number.value + (other or 0) - total) <= abs(total) / 1000:
+                facts.append(_make_fact(metric, sales[0], title_text, statement, scope, basis, dated[index], unit,
+                                        currency, number, words, problem, page, sales[2].x0))
     return facts
 
 
@@ -584,7 +941,7 @@ def _make_fact(metric, label, title, statement, scope, basis, column, unit, curr
     value = number.value
     if metric.kind == "money":
         if unit is None:
-            problems.append("The unit (crore, lakh, million) was not found.")
+            problems.append(_NO_UNIT)
         if currency not in (None, "INR"):
             target = original
         elif value is not None and unit:
@@ -592,7 +949,7 @@ def _make_fact(metric, label, title, statement, scope, basis, column, unit, curr
     else:
         target = original = metric.kind
     if currency is None:
-        problems.append("The currency was not found.")
+        problems.append(_NO_CURRENCY)
     if scope == UNKNOWN:
         problems.append("Consolidated or standalone could not be decided.")
     if column.period_end is None:
@@ -624,6 +981,8 @@ def _read_ratios(pages, metrics, scopes, annual) -> list[FactCandidate]:
         for i in rows:
             line = lines[i]
             values = [w for w in line.words if re.fullmatch(r"\d{1,2}\.\d{1,2}%?", w.text)]
+            if not values:
+                continue
             label_words = [w for w in line.words if w.x1 < values[0].x0]
             label = " ".join(w.text for w in label_words)
             label = re.sub(r"^\W*(?:\(?[a-z\d]{1,3}\)|[ivx\d]{1,3}[.)])\s*", "", label, flags=re.I)
@@ -674,7 +1033,13 @@ def _drop_repeats(facts: list[FactCandidate]) -> list[FactCandidate]:
         if first is None:
             kept[key] = fact
             result.append(fact)
-        elif first.value != fact.value and fact.period_end:
+        elif first.value is None or fact.value is None or first.value == fact.value:
+            continue
+        elif abs(first.value - fact.value) <= tolerance_for([first, fact]):
+            # A summary table rounds the same figure. Keep the more exact one.
+            if tolerance_for([fact]) < tolerance_for([first]):
+                result[result.index(first)] = kept[key] = fact
+        elif fact.period_end:
             note = "This report prints two different values for the same item."
             for item in (first, fact):
                 if note not in item.problems:
@@ -700,6 +1065,7 @@ _IDENTITIES = [
     ("Bank costs add up",
      ("bank_interest_expended", "bank_operating_expenses", "bank_provisions"),
      ("bank_total_expenditure",)),
+    ("Sources = application of funds", ("insurer_total_sources",), ("insurer_total_funds",)),
     ("Bank assets = capital and liabilities", ("bank_total_assets",), ("bank_total_liabilities",)),
 ]
 
@@ -726,7 +1092,11 @@ def run_checks(facts: list[FactCandidate]) -> Counter:
             if any(f is None or f.value is None for f in used):
                 continue
             total = sum((group[k].value for k in left), Decimal(0))
-            gap = abs(total - group[right[0]].value)
+            printed = group[right[0]]
+            gap = abs(total - printed.value)
+            slack = tolerance_for([*used, *used])
+            if len(left) > 1 and any(v and abs(total + v - printed.value) <= slack for v in printed.between):
+                gap = Decimal(0)  # for example "Income from financing operations"
             if gap <= tolerance_for(used):
                 outcome["passed"] += 1
                 for fact in used:

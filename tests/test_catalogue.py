@@ -89,3 +89,28 @@ def test_coverage_counts_real_reports_only(library):
     assert len(rows_) == 91
     # The stored reports are synthetic, so they must not count as coverage.
     assert all(not r.annual_years and r.status == "No reports" for r in rows_)
+
+
+# Which statement format a listed industry must use. Every other industry reports as "industrial".
+FORMATS = {"Private Sector Bank": "bank", "Public Sector Bank": "bank", "Other Bank": "bank",
+           "Life Insurance": "insurer", "Non Banking Financial Company (NBFC)": "nbfc", "Holding Company": "nbfc", "Investment Company": "nbfc",
+           "Stockbroking & Allied": "nbfc"}
+
+
+def test_company_types_agree_with_the_listed_industry():
+    with open(PROJECT_ROOT / "data" / "company_profiles.csv", encoding="utf-8", newline="") as handle:
+        profiles = list(csv.DictReader(handle))
+    assert all(r["checked_in"] for r in profiles)
+    for row in profiles:
+        if row["industry"]:
+            assert row["profile"] == FORMATS.get(row["industry"], "industrial"), row
+
+
+def test_every_company_has_an_annual_report_to_download():
+    from arthanetra.batch import read_manifest
+    from arthanetra.config import Settings
+    manifest = read_manifest(PROJECT_ROOT / "data" / "source_manifest.csv")
+    assert {r.symbol for r in manifest} == {r["symbol"] for r in rows()}
+    assert len({r.url for r in manifest}) == len(manifest)
+    hosts = Settings(_env_file=None).approved_hosts
+    assert {r.url.split("/")[2] for r in manifest if r.automatic} <= set(hosts.split(","))

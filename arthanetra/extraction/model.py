@@ -62,6 +62,7 @@ class PageText:
     method: str = DIRECT
     needs_ocr: bool = False
     printed: str | None = None
+    left: float = 0.0  # where this sheet starts, when one PDF page shows two
 
     @property
     def text(self) -> str:

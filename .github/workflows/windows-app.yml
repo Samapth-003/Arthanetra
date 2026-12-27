@@ -1,0 +1,61 @@
+# Follows the README on a clean Windows computer: installs the app, downloads real
+# reports, starts it and opens every screen. The pictures are kept with the run.
+name: Windows app
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/windows-app.yml", "scripts/check_screens.py", "arthanetra/ui/**"]
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Set up, as in the README
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\Activate.ps1
+          python -m pip install -r requirements.txt playwright
+          python -m playwright install chromium
+          python -m arthanetra init | Select-Object -First 2
+      - name: Download and read real reports
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          python -m arthanetra batch ITC HDFCBANK
+          python -m arthanetra coverage
+          python -m arthanetra ask ITC "What was consolidated profit after tax in FY2025-26?"
+      - name: Share prices
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          python -m arthanetra prices --days 120
+      - name: Headlines
+        continue-on-error: true  # GDELT is often busy
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          python -m arthanetra news ITC
+      - name: Open every screen
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          $app = Start-Process python -ArgumentList "-m arthanetra start --no-browser" -PassThru -NoNewWindow
+          foreach ($i in 1..60) {
+            try { Invoke-WebRequest http://127.0.0.1:8501/_stcore/health -UseBasicParsing | Out-Null; break } catch { Start-Sleep 1 }
+          }
+          python scripts/check_screens.py ITC
+          $code = $LASTEXITCODE
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screens
+          path: screens

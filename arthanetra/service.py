@@ -38,7 +38,7 @@ from .preview import highlighted_png
 from .qa import Answer, Filters, answer
 from .records import Point, calculate, calculated_for, metric_months, period_label, series, trusted_facts
 from .retrieval.embed import Embedder
-from .sentiment import LABELS, ReportTone, fetch_headlines, make_classifier, tone_of_report
+from .sentiment import LABELS, ReportTone, fetch_headlines, make_classifier, search_name, tone_of_report
 
 
 @dataclass
@@ -570,7 +570,11 @@ class Arthanetra:
             company = get_company(session, symbol)
             headlines = list(session.scalars(select(Headline).where(
                 Headline.company_id == company.id).order_by(Headline.published_at.desc(), Headline.id)))
-        labels = [label for label, _ in self.classifier.classify([h.title for h in headlines])] if headlines else []
+            name, symbol = search_name(company.name), company.symbol
+        labels = []
+        for headline in headlines:
+            called = name if name.lower() in headline.title.lower() else symbol
+            labels += [label for label, _ in self.classifier.classify([headline.title], called)]
         return NewsTone(self.classifier.name, {k: labels.count(k) for k in LABELS},
                         list(zip(headlines, labels, strict=True)))
 

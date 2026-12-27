@@ -68,7 +68,7 @@ def to_crore(value: Decimal, unit: str) -> Decimal:
 
 
 _UNIT_PATTERNS = [
-    ("thousand", re.compile(r"000\W{0,3}s?\s*omitted|in\W{0,4}000|thousands?", re.I)),
+    ("thousand", re.compile(r"000\W{0,3}s?\s*omitted|in\W{0,4}000|(?<![\d,.])['‘’`]\s?000\b|thousands?", re.I)),
     ("crore", re.compile(r"crore|\bcr\b\.?", re.I)),
     ("lakh", re.compile(r"\bla(?:kh|c)s?\b", re.I)),
     ("million", re.compile(r"\bmillions?\b|\bmn\b", re.I)),
@@ -86,10 +86,10 @@ def detect_unit(text: str) -> str | None:
 def detect_currency(text: str, unit: str | None) -> str | None:
     if re.search(r"US\s?\$|\bUSD\b|\$", text):
         return "USD"
-    if re.search(r"₹|`|\bRs\b\.?|\bINR\b|rupees", text, re.I):
+    if re.search(r"₹|`|\bRs\b\.?|\bINR\b|rupees?\b", text, re.I):
         return "INR"
     # Some fonts store the rupee sign as a stray letter, such as "(C in millions".
-    if re.search(r"\(\s?[A-Z] in (?:million|crore|lakh|thousand)", text):
+    if re.search(r"(?:\(|\bin )\s?[A-Z¢] (?:in )?(?:million|crore|lakh|thousand|['‘’`]?\s?000)", text):
         return "INR"
     # Crore and lakh are only used for rupee amounts in these reports.
     return "INR" if unit in {"crore", "lakh"} else None

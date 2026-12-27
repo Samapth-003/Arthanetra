@@ -9,7 +9,7 @@ import pytest
 from arthanetra.db import Headline, MarketDay, Price, Tone
 from arthanetra.errors import BlockedSource, InvalidDocument, NotAuthorised
 from arthanetra.market import SOURCE, analyse, scrip_codes, update_prices
-from arthanetra.sentiment import WordList
+from arthanetra.sentiment import TrainedModel, WordList, features
 from tests.conftest import add
 from tests.factory import standard
 
@@ -142,6 +142,20 @@ def test_word_list(text, label):
     assert WordList().classify([text])[0][0] == label
 
 
+@pytest.mark.parametrize("text,company,label", [
+    ("Infosys profit rises on strong demand", "Infosys", "positive"),
+    ("TCS gains 3% as Infosys falls on weak outlook", "Infosys", "negative"),
+    ("Net profit margin is lower for the year due to lower revenue", "", "negative"),
+    ("The Company has a policy on related party transactions", "", "neutral"), ("", "", "neutral")])
+def test_trained_model(text, company, label):
+    assert TrainedModel().classify([text], company)[0][0] == label
+
+
+def test_the_model_never_sees_the_company_name():
+    assert features("Infosys gains", "Infosys") == features("Wipro gains", "Wipro")
+    assert "gains" in features("Infosys gains", "Infosys") and "infosys" not in features("INFOSYS gains", "Infosys")
+
+
 COMMENTARY = [("Business outlook", (
     "Our revenue grew strongly because customers increased their orders in every market. "
     "However, weak demand and a sharp decline in exports put pressure on margins in Europe. "
@@ -149,6 +163,7 @@ COMMENTARY = [("Business outlook", (
 
 
 def test_report_tone_has_pages_and_disappears_with_the_report(app):
+    app.classifier = WordList()
     report = add(app, standard(notes=COMMENTARY))
     tone = app.report_tone("INFY")
     assert tone is None or tone.total == 0  # the only passage tries to instruct an AI, so it is not used

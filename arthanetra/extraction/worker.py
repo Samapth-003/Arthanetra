@@ -23,13 +23,37 @@ def page_count(path: str) -> int:
         document.close()
 
 
-def read_pages(path: str, first: int, last: int) -> list[dict]:
-    import pdfplumber
+_curves = 0
 
+
+def _count_shape(_device, _state, _stroke, _fill, _evenodd, path) -> None:
+    """Stands in for pdfminer's drawing step, which is slow and not needed here.
+
+    Some reports draw thousands of decorative shapes on every page. Only their
+    number matters: letters drawn as shapes are a sign of a hidden text layer.
+    """
+    global _curves
+    curved = False
+    for step in path:
+        if step[0] == "m":
+            _curves += curved
+            curved = False
+        elif step[0] in "cvy":
+            curved = True
+    _curves += curved
+
+
+def read_pages(path: str, first: int, last: int) -> list[dict]:
+    global _curves
+    import pdfplumber
+    from pdfminer.converter import PDFLayoutAnalyzer
+
+    PDFLayoutAnalyzer.paint_path = _count_shape
     logging.getLogger("pdfminer").setLevel(logging.ERROR)
     pages = []
     with pdfplumber.open(path) as pdf:
         for index in range(first, last + 1):
+            _curves = 0
             page = pdf.pages[index - 1]
             words = [
                 [w["text"], round(w["x0"], 1), round(w["top"], 1), round(w["x1"], 1),
@@ -43,8 +67,7 @@ def read_pages(path: str, first: int, last: int) -> list[dict]:
                 default=0.0)
             pages.append({"index": index, "width": float(page.width), "height": float(page.height),
                           "words": words, "image_share": round(min(image_share, 1.0), 3),
-                          # Letters drawn as shapes, with a hidden text layer behind them.
-                          "outlined": len(page.curves) > max(1000, len(page.chars) * 0.8)})
+                          "curves": _curves, "characters": len(page.chars)})
             page.close()  # frees memory on long reports
     return pages
 

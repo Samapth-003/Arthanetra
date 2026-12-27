@@ -18,7 +18,7 @@ import httpx
 from .config import Settings
 from .errors import BlockedSource, InvalidDocument
 
-USER_AGENT = "ARTHANETRA/1.0 (local research tool)"
+USER_AGENT = "report-reader/1.0 (local research tool)"
 _last_request: dict[str, float] = {}
 
 

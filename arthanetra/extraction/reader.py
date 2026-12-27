@@ -58,9 +58,25 @@ def read_pdf(path: Path, settings: Settings) -> list[PageText]:
     with ThreadPoolExecutor(settings.parser_workers) as pool:
         parts = list(pool.map(
             lambda r: _run_worker(path, [str(r[0]), str(r[1])], deadline), ranges))
-    pages = [_to_page(raw) for part in parts for raw in part]
+    pages = pages_from([raw for part in parts for raw in part])
     assign_printed_pages(pages)
     return pages
+
+
+def pages_from(raws: list[dict]) -> list[PageText]:
+    """Mark pages whose letters are drawn as shapes, with a hidden text layer behind them.
+
+    A border or logo repeats on many pages with about the same number of shapes, so
+    that number is taken away first. Otherwise a decorated report looks scanned.
+    """
+    common = Counter(round(raw["curves"], -2) for raw in raws)
+    usual = [n for n, count in common.items() if count >= max(3, len(raws) * 0.04)]
+
+    def outlined(raw: dict) -> bool:
+        decoration = max((n for n in usual if n <= raw["curves"] + 50), default=0)
+        return raw["curves"] - decoration > max(1000, raw["characters"] * 0.8)
+
+    return [_to_page({**raw, "outlined": outlined(raw)}) for raw in raws]
 
 
 def _to_page(raw: dict) -> PageText:

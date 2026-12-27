@@ -1,17 +1,106 @@
 symbol,filing_type,period_end,url,published_on,corrected_edition,automatic_download,note
+IDEA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/516471f1-18a0-44e7-9726-f8366bebceb4.pdf,2026-08-04,no,yes,Annual report 2025-26 filed with BSE
+YESBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/69d53e41-cb81-4ab7-8d92-7693edd96daf.pdf,2026-07-25,no,yes,Annual report 2025-26 filed with BSE
+SUZLON,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/984e4598-0b42-4377-a49f-2749dc392f06.pdf,2026-08-15,no,yes,Annual report 2025-26 filed with BSE
+SAGILITY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/e9cbeb9a-b0bc-4e06-9ee3-33279702b78f.pdf,2026-07-27,no,yes,Annual report 2025-26 filed with BSE
+IDFCFIRSTB,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/345b121c-5c1b-485a-bdcc-de3e4d475baf.pdf,2026-08-08,no,yes,Annual report 2025-26 filed with BSE
+PNB,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/2be9c223-c5bb-46ad-a57d-975eb6c28902.pdf,2026-05-27,no,yes,Annual report 2025-26 filed with BSE
+UJJIVANSFB,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/10ea1154-b9a1-40f8-a785-af1ba9872cd7.pdf,2026-06-30,no,yes,Annual report 2025-26 filed with BSE
+GMRAIRPORT,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/7dbdd4db-2744-40b5-9e75-a277c33b1b9a.pdf,2026-08-27,no,yes,Annual report 2025-26 filed with BSE
+NHPC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/e6d91f5c-880c-40c9-93ff-2d2146a206ba.pdf,2026-08-05,no,yes,Annual report 2025-26 filed with BSE
+CANBK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/864b8993-7923-4f0d-b6b9-9c07c39dc5da.pdf,2026-05-27,no,yes,Annual report 2025-26 filed with BSE
+NMDC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/3ba2efa9-af6e-4f79-ba34-fa96bf07e0aa.pdf,2026-09-06,no,yes,Annual report 2025-26 filed with BSE
+MAHABANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/64e29deb-0cbb-40d4-8b6f-8faec063462e.pdf,2026-06-06,no,yes,Annual report 2025-26 filed with BSE
+NBCC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/2624da86-168f-45cc-93cd-dbb7bcf7b4bf.pdf,2026-08-20,no,yes,Annual report 2025-26 filed with BSE
+INOXWIND,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/4c391ed9-a85c-47f3-af38-b497c92e3e8e.pdf,2026-09-03,no,yes,Annual report 2025-26 filed with BSE
+MOTHERSON,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9215f9ac-ff95-424a-94a5-d02e672f8e57.pdf,2026-07-07,no,yes,Annual report 2025-26 filed with BSE
+IRFC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/16fd1408-46ca-4822-ba70-07264552f85b.pdf,2026-08-01,no,yes,Annual report 2025-26 filed with BSE
+BANKINDIA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/68b91cae-d3e5-4c79-9414-09dec50e6f77.pdf,2026-05-22,no,yes,Annual report 2025-26 filed with BSE
+ASHOKLEY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f76e42f9-86c6-4fad-a880-8b9b12ed2dd6.pdf,2026-07-20,no,yes,Annual report 2025-26 filed with BSE
+IOC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f26d8d3-83d0-402f-87d1-8c9aad405031.pdf,2026-08-07,no,yes,Annual report 2025-26 filed with BSE
+VMM,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/db915033-63ec-405b-aab3-5b72ad2edd4a.pdf,2026-08-24,no,yes,Annual report 2025-26 filed with BSE
+SAIL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/7b61f123-3ca7-4727-b61e-4ded4d17c848.pdf,2026-09-01,no,yes,Annual report 2025-26 filed with BSE
+UNIONBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/893ae5a6-593c-4bbb-bd88-d74ed86e47b3.pdf,2026-06-18,no,yes,Annual report 2025-26 filed with BSE
+BANDHANBNK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/1b100e17-3f31-4382-82d7-cfeb3d1bb8a0.pdf,2026-07-31,no,yes,Annual report 2025-26 filed with BSE
+ADANIPOWER,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f2a8b8cf-200b-4319-b6f9-5cf247f06010.pdf,2026-05-29,no,yes,Annual report 2025-26 filed with BSE
+GAIL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/474d7528-dc8d-40e6-bc63-d81008cbb813.pdf,2026-08-05,no,yes,Annual report 2025-26 filed with BSE
+RBLBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/8437e7be-d2dc-4499-8d3b-5637bf998658.pdf,2026-08-07,no,yes,Annual report 2025-26 filed with BSE
+NYKAA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/e96ee6b3-76bd-448f-aba2-15ac8c042994.pdf,2026-08-01,no,yes,Annual report 2025-26 filed with BSE
+MANAPPURAM,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/0900b84d-b5aa-4acc-b925-fc15373b8482.pdf,2026-07-20,no,yes,Annual report 2025-26 filed with BSE
+WIPRO,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/bad4d97f-e94b-486a-b1ab-c50cd7ae0c75.pdf,2025-06-21,no,yes,Integrated Annual Report 2024-25 filed with BSE
+WIPRO,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/d4ffaa08-a47a-487b-b136-eb4f26c1bace.pdf,2026-06-22,no,yes,Annual report 2025-26 filed with BSE
+BANKBARODA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/12b37c40-fbd0-4f9d-98d8-d59d5d485cb9.pdf,2026-05-29,no,yes,Annual report 2025-26 filed with BSE
+TATASTEEL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/eb836c3a-cf5f-427d-bc71-e368d5861e02.pdf,2026-06-03,no,yes,Annual report 2025-26 filed with BSE
+BHEL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf,2026-07-10,no,yes,Annual report 2025-26 filed with BSE
+ANGELONE,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf,2026-05-20,no,yes,Annual report 2025-26 filed with BSE
+BIOCON,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9aba3fcb-dde3-468b-bf62-f3f17a0434e0.pdf,2026-07-15,no,yes,Annual report 2025-26 filed with BSE
+FEDERALBNK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/ad830431-1737-419d-84ec-a40aa969637e.pdf,2026-07-30,no,yes,Annual report 2025-26 filed with BSE
+ETERNAL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/4b6a4218-6bde-4c99-b10c-39ec7553cc42.pdf,2026-07-29,no,yes,Annual report 2025-26 filed with BSE
+JIOFIN,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/158fc548-0512-416f-9667-89ca35117647.pdf,2026-08-03,no,yes,Annual report 2025-26 filed with BSE
+CUB,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/bfe2be23-efbf-466a-905e-7312b4d5f8e5.pdf,2026-07-20,no,yes,Annual report 2025-26 filed with BSE
+LTF,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9c1891f8-e461-4f6c-b5f0-df5821e6acd1.pdf,2026-05-04,no,yes,Annual report 2025-26 filed with BSE
+ONGC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/a521f688-6bf3-465c-8f05-b20ed08b2f32.pdf,2026-08-07,no,yes,Annual report 2025-26 filed with BSE
+CROMPTON,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/685e1a8a-ced3-47bd-a15e-3509e7db4bd3.pdf,2026-07-08,no,yes,Annual report 2025-26 filed with BSE
+DELHIVERY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f2df7720-e670-4a6a-9dcf-fea3c31421a0.pdf,2026-08-27,no,yes,Annual report 2025-26 filed with BSE
+HINDPETRO,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f1214176-9f1e-4788-b748-fa356cd72b25.pdf,2026-07-31,no,yes,Annual report 2025-26 filed with BSE
+KOTAKBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/c1b719fb-23e9-4cb8-b303-720eb0e31cc4.pdf,2026-09-16,no,yes,Annual report 2025-26 filed with BSE
+POWERGRID,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/5bfc82cf-cf35-4f6d-9d47-c00b6583a3bc.pdf,2026-07-29,no,yes,Annual report 2025-26 filed with BSE
+ITC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/590b42ae-15c9-44cf-be69-e58053128a6b.pdf,2026-06-26,no,yes,Annual report 2025-26 filed with BSE
+TMPV,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/b37e4ca4-826d-4b6c-b250-fcdf423e6bc4.pdf,2026-06-15,no,yes,Annual report 2025-26 filed with BSE
+NTPC,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/dbc69766-f1e1-4ecc-9fa9-7599477167db.pdf,2026-08-04,no,yes,Annual report 2025-26 filed with BSE
+BEL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/fe7510ea-01e4-4f93-99bd-b41007aebe1d.pdf,2026-08-05,no,yes,Annual report 2025-26 filed with BSE
+COALINDIA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/0a545232-5986-454c-b936-70e14712b84e.pdf,2026-08-07,no,yes,Annual report 2025-26 filed with BSE
+TECHM,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/758bed2c-792d-434f-a326-118a8b4e7989.pdf,2026-06-23,no,yes,Annual report 2025-26 filed with BSE
+HDFCLIFE,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/87058873-f32d-4ce7-af23-5b6fc65815e1.pdf,2026-06-24,no,yes,Annual report 2025-26 filed with BSE
+SHRIRAMFIN,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/281fe009-9bb2-4e56-864b-f6a00da8725c.pdf,2026-06-17,no,yes,Annual report 2025-26 filed with BSE
+BAJFINANCE,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/a2357f0b-2828-4790-8a02-61064bd1929b.pdf,2026-07-07,no,yes,Annual report 2025-26 filed with BSE
+SBIN,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9c6a98f8-f882-4c06-9cb1-7f3b6ae1159f.pdf,2025-05-21,no,yes,Annual Report 2024-25 filed with BSE
+SBIN,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/faa17496-838f-432d-a39f-32d82156799c.pdf,2026-05-26,no,yes,Annual report 2025-26 filed with BSE
+HINDALCO,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/bb3b7080-855f-4cde-b688-d97575a72f3f.pdf,2026-06-30,no,yes,Annual report 2025-26 filed with BSE
+ICICIBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/01c30537-c969-4503-bbae-a07d51eb09a5.pdf,2026-07-18,no,yes,Annual report 2025-26 filed with BSE
+INDUSINDBK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9d812711-189d-437a-824d-a068b3211fea.pdf,2026-08-05,no,yes,Annual report 2025-26 filed with BSE
+JSWSTEEL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/e44105ed-fc16-4d0a-a1a1-4521dc30b148.pdf,2026-07-02,no,yes,Annual report 2025-26 filed with BSE
+HDFCBANK,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/411e22d2-0720-4cec-b659-9ccd639f0f1a.pdf,2025-07-14,no,yes,Integrated Annual Report 2024-25 filed with BSE
+HDFCBANK,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f93b8c16-f2e4-49b3-9280-6c399a753158.pdf,2025-07-25,yes,yes,Revised edition of the 2024-25 report
+HDFCBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/7d621500-082a-4342-b98d-ba677d3890c5.pdf,2026-07-11,no,yes,Annual report 2025-26 filed with BSE
+AXISBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/854bc96b-9951-492e-ad95-d44fcc856195.pdf,2026-06-25,no,yes,Annual report 2025-26 filed with BSE
+DRREDDY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/b4d586a3-1dea-4aca-9bdc-143fa8564ad1.pdf,2026-06-30,no,yes,Annual report 2025-26 filed with BSE
+TATACONSUM,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9065880b-665c-4296-8e23-cea7822e2668.pdf,2026-05-17,no,yes,Annual report 2025-26 filed with BSE
+MAXHEALTH,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/ff687278-4b63-403b-ab82-e9ae0259eead.pdf,2026-07-08,no,yes,Annual report 2025-26 filed with BSE
+AUBANK,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/eb30e818-86e4-4b67-a119-bd7044a02b22.pdf,2026-08-13,no,yes,Annual report 2025-26 filed with BSE
+NESTLEIND,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf,2026-06-05,no,yes,Annual report 2025-26 filed with BSE
+RELIANCE,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/cc08294f-ec68-4f15-aaa4-c14a3c4bdfb2.pdf,2026-05-28,no,yes,Annual report 2025-26 filed with BSE
+ADANIPORTS,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/aaa81a60-9ae5-42c6-870c-2abb13d032bb.pdf,2026-05-29,no,yes,Annual report 2025-26 filed with BSE
+BHARTIARTL,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f8f6a174-8601-4747-9d0d-bd6b85fe53fc.pdf,2026-07-11,no,yes,Annual report 2025-26 filed with BSE
+CIPLA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/4070b137-2a68-4790-8821-268ff7c4e408.pdf,2026-06-01,no,yes,Annual report 2025-26 filed with BSE
+HCLTECH,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/4bc45f66-7fb5-4fab-a87a-b32321b63059.pdf,2026-07-20,no,yes,Annual report 2025-26 filed with BSE
 INFY,annual_report,2023-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/3ba3c011-0411-49ba-a250-f746a5b9d940.pdf,2023-06-02,no,yes,Integrated Annual Report 2022-23 filed with BSE
 INFY,annual_report,2024-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/25cc7fbc-154b-4463-928d-c95f2d8c5c9c.pdf,2024-06-03,no,yes,Integrated Annual Report 2023-24 filed with BSE
 INFY,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/4527f4d2-dac4-4528-a1dc-5070fd9e140d.pdf,2025-06-02,no,yes,Integrated Annual Report 2024-25 filed with BSE
+INFY,annual_report,2025-03-31,https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/2024-25/consolidated.pdf,,no,no,infosys.com refuses automated downloads (status 403). Open the link in a browser and save the PDF
 INFY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/19dd605c-2b6b-4084-8dca-9d578a3eb7a0.pdf,2026-05-29,no,yes,Integrated Annual Report 2025-26 filed with BSE
 INFY,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/089c483b-7ab1-476a-8314-45bca94336f2.pdf,2026-05-30,yes,yes,Revised edition of the 2025-26 report: an AGM note was added
-INFY,annual_report,2025-03-31,https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/2024-25/consolidated.pdf,,no,no,infosys.com refuses automated downloads (status 403). Open the link in a browser and save the PDF
+SBILIFE,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/14b49afc-218e-4be7-8bce-e5fb86f2a632.pdf,2026-07-23,no,yes,Annual report 2025-26 filed with BSE
+SUNPHARMA,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/511405ab-48e8-4d89-84af-aaa2e083e816.pdf,2025-07-04,no,yes,Annual Report 2024-25 filed with BSE
+SUNPHARMA,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/cb65dea5-416a-4f98-95e2-0b58761b7442.pdf,2026-07-06,no,yes,Annual report 2025-26 filed with BSE
+ADANIENT,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/a859a404-0859-451c-b8aa-f163631188c3.pdf,2026-05-29,no,yes,Annual report 2025-26 filed with BSE
+BAJAJFINSV,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/10f5cbe1-4794-4934-9219-da6586f3fe74.pdf,2026-07-08,no,yes,Annual report 2025-26 filed with BSE
+HINDUNILVR,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/881493e4-75af-4a7f-8c64-9d0886e63f1d.pdf,2026-06-02,no,yes,Annual report 2025-26 filed with BSE
+ASIANPAINT,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/aeefecce-2626-4370-9455-c7c6dd94d670.pdf,2026-06-12,no,yes,Annual report 2025-26 filed with BSE
+GRASIM,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/cb984eea-0f01-4339-9cf9-b1946e60f65a.pdf,2026-07-16,no,yes,Annual report 2025-26 filed with BSE
 TCS,annual_results,2024-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/28481708-ddff-4f4b-82b3-0e5b36a642dc.pdf,2024-04-12,no,yes,Audited results for the year ended March 2024
-TCS,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/ad42e748-d73c-4c79-8c52-bcf1b1399bc1.pdf,2026-05-15,no,yes,Integrated Annual Report 2025-26 filed with BSE
 TCS,quarterly_results,2024-12-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/926fc16f-b8c0-47f0-99e8-75d5e2e5c5e0.pdf,2025-01-09,no,yes,Results for the quarter ended December 2024
 TCS,quarterly_results,2025-09-30,https://www.bseindia.com/xml-data/corpfiling/AttachHis/b5a9119d-5d7f-4030-a898-879287327a87.pdf,2025-10-09,no,yes,Results for the quarter ended September 2025 (scanned)
-WIPRO,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/bad4d97f-e94b-486a-b1ab-c50cd7ae0c75.pdf,2025-06-21,no,yes,Integrated Annual Report 2024-25 filed with BSE
-HDFCBANK,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/411e22d2-0720-4cec-b659-9ccd639f0f1a.pdf,2025-07-14,no,yes,Integrated Annual Report 2024-25 filed with BSE
-HDFCBANK,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f93b8c16-f2e4-49b3-9280-6c399a753158.pdf,2025-07-25,yes,yes,Revised edition of the 2024-25 report
-SBIN,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/9c6a98f8-f882-4c06-9cb1-7f3b6ae1159f.pdf,2025-05-21,no,yes,Annual Report 2024-25 filed with BSE
-SUNPHARMA,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/511405ab-48e8-4d89-84af-aaa2e083e816.pdf,2025-07-04,no,yes,Annual Report 2024-25 filed with BSE
+TCS,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/ad42e748-d73c-4c79-8c52-bcf1b1399bc1.pdf,2026-05-15,no,yes,Integrated Annual Report 2025-26 filed with BSE
+TRENT,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/c3f6fa4a-3c51-453e-b634-3c3ef98f7361.pdf,2026-05-30,no,yes,Annual report 2025-26 filed with BSE
+BSE,annual_report,2026-03-31,https://nsearchives.nseindia.in/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf,2026-07-23,no,yes,Annual report 2025-26 filed with NSE
+M&M,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/44de8025-5ba1-4dfd-b7ef-ed83aa31bd7e.pdf,2026-07-04,no,yes,Annual report 2025-26 filed with BSE
+LT,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/825f9859-e7f2-4e90-8583-01a38850f795.pdf,2026-05-14,no,yes,Annual report 2025-26 filed with BSE
 TITAN,annual_report,2025-03-31,https://www.bseindia.com/xml-data/corpfiling/Attachhis/92f76ec9-cc9b-4534-ad82-2cbd920a55b7.pdf,2025-06-27,no,yes,Annual Report 2024-25 filed with BSE
+TITAN,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/1e85b157-d3b6-44c8-ab75-4776048dab00.pdf,2026-07-03,no,yes,Annual report 2025-26 filed with BSE
+INDIGO,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/b45f7180-78f4-4e39-9335-03cb2daa1a11.pdf,2026-07-28,no,yes,Annual report 2025-26 filed with BSE
+APOLLOHOSP,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/f9b40997-8116-48ba-949a-ca2e7775e3c2.pdf,2026-08-01,no,yes,Annual report 2025-26 filed with BSE
+EICHERMOT,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/d17e4c7d-5ef6-4135-b0f3-cc7bb1ca7f09.pdf,2026-07-25,no,yes,Annual report 2025-26 filed with BSE
+BAJAJ-AUTO,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/5cfa2fc3-ea76-452d-a3a9-71d3c9bf5ad6.pdf,2026-06-25,no,yes,Annual report 2025-26 filed with BSE
+MARUTI,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/09d38ee6-9c30-4892-b483-8d7c34697a7a.pdf,2026-08-08,no,yes,Annual report 2025-26 filed with BSE
+ULTRACEMCO,annual_report,2026-03-31,https://www.bseindia.com/xml-data/corpfiling/AttachHis/1551898a-ebd8-40be-960b-1b16f0a1af60.pdf,2026-07-24,no,yes,Annual report 2025-26 filed with BSE

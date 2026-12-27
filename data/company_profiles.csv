@@ -1,92 +1,92 @@
-symbol,profile
-IDEA,industrial
-YESBANK,bank
-SUZLON,industrial
-SAGILITY,industrial
-IDFCFIRSTB,bank
-PNB,bank
-UJJIVANSFB,bank
-GMRAIRPORT,industrial
-NHPC,industrial
-CANBK,bank
-NMDC,industrial
-MAHABANK,bank
-NBCC,industrial
-INOXWIND,industrial
-MOTHERSON,industrial
-IRFC,nbfc
-BANKINDIA,bank
-ASHOKLEY,industrial
-IOC,industrial
-VMM,industrial
-SAIL,industrial
-UNIONBANK,bank
-BANDHANBNK,bank
-ADANIPOWER,industrial
-GAIL,industrial
-RBLBANK,bank
-NYKAA,industrial
-MANAPPURAM,nbfc
-WIPRO,industrial
-BANKBARODA,bank
-TATASTEEL,industrial
-BHEL,industrial
-ANGELONE,nbfc
-BIOCON,industrial
-FEDERALBNK,bank
-ETERNAL,industrial
-JIOFIN,nbfc
-CUB,bank
-LTF,nbfc
-ONGC,industrial
-CROMPTON,industrial
-DELHIVERY,industrial
-HINDPETRO,industrial
-KOTAKBANK,bank
-POWERGRID,industrial
-ITC,industrial
-TMPV,industrial
-NTPC,industrial
-BEL,industrial
-COALINDIA,industrial
-TECHM,industrial
-HDFCLIFE,insurer
-SHRIRAMFIN,nbfc
-BAJFINANCE,nbfc
-SBIN,bank
-HINDALCO,industrial
-ICICIBANK,bank
-INDUSINDBK,bank
-JSWSTEEL,industrial
-HDFCBANK,bank
-AXISBANK,bank
-DRREDDY,industrial
-TATACONSUM,industrial
-MAXHEALTH,industrial
-AUBANK,bank
-NESTLEIND,industrial
-RELIANCE,industrial
-ADANIPORTS,industrial
-BHARTIARTL,industrial
-CIPLA,industrial
-HCLTECH,industrial
-INFY,industrial
-SBILIFE,insurer
-SUNPHARMA,industrial
-ADANIENT,industrial
-BAJAJFINSV,nbfc
-HINDUNILVR,industrial
-ASIANPAINT,industrial
-GRASIM,industrial
-TCS,industrial
-TRENT,industrial
-BSE,industrial
-M&M,industrial
-LT,industrial
-TITAN,industrial
-INDIGO,industrial
-APOLLOHOSP,industrial
-EICHERMOT,industrial
-BAJAJ-AUTO,industrial
-MARUTI,industrial
-ULTRACEMCO,industrial
+symbol,profile,industry,checked_in
+IDEA,industrial,Telecom - Cellular & Fixed line services,Annual report 2025-26
+YESBANK,bank,Private Sector Bank,Annual report 2025-26
+SUZLON,industrial,Heavy Electrical Equipment,Annual report 2025-26
+SAGILITY,industrial,IT Enabled Services,Annual report 2025-26
+IDFCFIRSTB,bank,Private Sector Bank,Annual report 2025-26
+PNB,bank,Public Sector Bank,Annual report 2025-26
+UJJIVANSFB,bank,,Annual report 2025-26
+GMRAIRPORT,industrial,Airport & Airport services,Annual report 2025-26
+NHPC,industrial,Power Generation,Annual report 2025-26
+CANBK,bank,Public Sector Bank,Annual report 2025-26
+NMDC,industrial,Industrial Minerals,Annual report 2025-26
+MAHABANK,bank,Public Sector Bank,Annual report 2025-26
+NBCC,industrial,Civil Construction,Annual report 2025-26
+INOXWIND,industrial,Heavy Electrical Equipment,Annual report 2025-26
+MOTHERSON,industrial,Auto Components & Equipments,Annual report 2025-26
+IRFC,nbfc,,Annual report 2025-26
+BANKINDIA,bank,Public Sector Bank,Annual report 2025-26
+ASHOKLEY,industrial,Commercial Vehicles,Annual report 2025-26
+IOC,industrial,Refineries & Marketing,Annual report 2025-26
+VMM,industrial,Diversified Retail,Annual report 2025-26
+SAIL,industrial,Iron & Steel,Annual report 2025-26
+UNIONBANK,bank,Public Sector Bank,Annual report 2025-26
+BANDHANBNK,bank,,Annual report 2025-26
+ADANIPOWER,industrial,Integrated Power Utilities,Annual report 2025-26
+GAIL,industrial,Gas Transmission/Marketing,Annual report 2025-26
+RBLBANK,bank,Private Sector Bank,Annual report 2025-26
+NYKAA,industrial,E-Retail/ E-Commerce,Annual report 2025-26
+MANAPPURAM,nbfc,Non Banking Financial Company (NBFC),Annual report 2025-26
+WIPRO,industrial,Computers - Software & Consulting,Annual report 2025-26
+BANKBARODA,bank,Public Sector Bank,Annual report 2025-26
+TATASTEEL,industrial,Iron & Steel,Annual report 2025-26
+BHEL,industrial,Heavy Electrical Equipment,Annual report 2025-26
+ANGELONE,nbfc,Stockbroking & Allied,Annual report 2025-26
+BIOCON,industrial,Pharmaceuticals,Annual report 2025-26
+FEDERALBNK,bank,Private Sector Bank,Annual report 2025-26
+ETERNAL,industrial,E-Retail/ E-Commerce,Annual report 2025-26
+JIOFIN,nbfc,Investment Company,Annual report 2025-26
+CUB,bank,,Annual report 2025-26
+LTF,nbfc,Non Banking Financial Company (NBFC),Annual report 2025-26
+ONGC,industrial,Oil Exploration & Production,Annual report 2025-26
+CROMPTON,industrial,Household Appliances,Annual report 2025-26
+DELHIVERY,industrial,Logistics Solution Provider,Annual report 2025-26
+HINDPETRO,industrial,Refineries & Marketing,Annual report 2025-26
+KOTAKBANK,bank,Private Sector Bank,Annual report 2025-26
+POWERGRID,industrial,Power - Transmission,Annual report 2025-26
+ITC,industrial,Diversified FMCG,Annual report 2025-26
+TMPV,industrial,Passenger Cars & Utility Vehicles,Annual report 2025-26
+NTPC,industrial,Power Generation,Annual report 2025-26
+BEL,industrial,Aerospace & Defense,Annual report 2025-26
+COALINDIA,industrial,Coal,Annual report 2025-26
+TECHM,industrial,Computers - Software & Consulting,Annual report 2025-26
+HDFCLIFE,insurer,Life Insurance,Annual report 2025-26
+SHRIRAMFIN,nbfc,Non Banking Financial Company (NBFC),Annual report 2025-26
+BAJFINANCE,nbfc,Non Banking Financial Company (NBFC),Annual report 2025-26
+SBIN,bank,Public Sector Bank,Annual report 2025-26
+HINDALCO,industrial,Aluminium,Annual report 2025-26
+ICICIBANK,bank,Private Sector Bank,Annual report 2025-26
+INDUSINDBK,bank,Private Sector Bank,Annual report 2025-26
+JSWSTEEL,industrial,Iron & Steel,Annual report 2025-26
+HDFCBANK,bank,Private Sector Bank,Annual report 2025-26
+AXISBANK,bank,Private Sector Bank,Annual report 2025-26
+DRREDDY,industrial,Pharmaceuticals,Annual report 2025-26
+TATACONSUM,industrial,Tea & Coffee,Annual report 2025-26
+MAXHEALTH,industrial,Hospital,Annual report 2025-26
+AUBANK,bank,Other Bank,Annual report 2025-26
+NESTLEIND,industrial,Packaged Foods,Annual report 2025-26
+RELIANCE,industrial,Refineries & Marketing,Annual report 2025-26
+ADANIPORTS,industrial,Port & Port services,Annual report 2025-26
+BHARTIARTL,industrial,Telecom - Cellular & Fixed line services,Annual report 2025-26
+CIPLA,industrial,Pharmaceuticals,Annual report 2025-26
+HCLTECH,industrial,Computers - Software & Consulting,Annual report 2025-26
+INFY,industrial,Computers - Software & Consulting,Annual report 2025-26
+SBILIFE,insurer,,Annual report 2025-26
+SUNPHARMA,industrial,Pharmaceuticals,Annual report 2025-26
+ADANIENT,industrial,Trading - Minerals,Annual report 2025-26
+BAJAJFINSV,nbfc,Holding Company,Annual report 2025-26
+HINDUNILVR,industrial,Diversified FMCG,Annual report 2025-26
+ASIANPAINT,industrial,Paints,Annual report 2025-26
+GRASIM,industrial,Cement & Cement Products,Annual report 2025-26
+TCS,industrial,Computers - Software & Consulting,Annual report 2025-26
+TRENT,industrial,Speciality Retail,Annual report 2025-26
+BSE,industrial,Exchange and Data Platform,Annual report 2025-26
+M&M,industrial,Passenger Cars & Utility Vehicles,Annual report 2025-26
+LT,industrial,Civil Construction,Annual report 2025-26
+TITAN,industrial,"Gems, Jewellery And Watches",Annual report 2025-26
+INDIGO,industrial,Airline,Annual report 2025-26
+APOLLOHOSP,industrial,Hospital,Annual report 2025-26
+EICHERMOT,industrial,2/3 Wheelers,Annual report 2025-26
+BAJAJ-AUTO,industrial,2/3 Wheelers,Annual report 2025-26
+MARUTI,industrial,Passenger Cars & Utility Vehicles,Annual report 2025-26
+ULTRACEMCO,industrial,Cement & Cement Products,Annual report 2025-26

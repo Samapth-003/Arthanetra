@@ -1,14 +1,17 @@
 """Tone of report sentences and news headlines: positive, neutral or negative.
 
-Two classifiers are available. "words" is a small finance word list that needs
-nothing extra. "finbert" is a neural network trained on financial text and needs
-requirements-ml.txt. Tone describes wording only. It does not predict a price.
+Three classifiers are available. "trained" is a logistic regression that learned
+from labelled Indian headlines and annual reports (scripts/train_sentiment.py).
+"words" is a small finance word list. "finbert" is a neural network trained on
+American financial text and needs requirements-ml.txt. Tone describes wording
+only. It does not predict a price.
 """
 
 from __future__ import annotations
 
 import importlib.util
 import json
+import math
 import os
 import re
 import tempfile
@@ -35,7 +38,56 @@ LABELS = ("positive", "neutral", "negative")
 class Classifier(Protocol):
     name: str
 
-    def classify(self, texts: list[str]) -> list[tuple[str, float]]: ...
+    def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]: ...
+
+
+# ---------------------------------------------------------------- trained model
+
+MODEL_FILE = Path(__file__).with_name("sentiment_model.json")
+_WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|\d+(?:\.\d+)?%?")
+_NAME = "coname"  # stands for the company, so that the model cannot learn which companies had good news
+
+
+def features(text: str, company: str = "") -> set[str]:
+    """Words, pairs of words, and the words just before and after the company's name.
+
+    "TCS gains as Infosys falls" is better news for TCS than for Infosys, so words
+    near the company count again. Headlines about two companies stay the hardest.
+    """
+    if company:
+        text = re.sub(rf"(?<!\w){re.escape(company)}(?!\w)", f" {_NAME} ", text, flags=re.I)
+    # Every number counts as the same word, and every percentage as another.
+    words = [("0%" if w.endswith("%") else "0") if w[0].isdigit() else w for w in _WORD.findall(text.lower())]
+    found = {*words, *(f"{a} {b}" for a, b in zip(words, words[1:], strict=False))}
+    if _NAME in words:
+        k = words.index(_NAME)
+        found.update(f"<{w}" for w in words[max(0, k - 5):k])
+        found.update(f">{w}" for w in words[k + 1:k + 7])
+    return found
+
+
+class TrainedModel:
+    """Logistic regression. Each feature adds its weight to the score of each label."""
+
+    name = "trained model v1"
+
+    def __init__(self, path: Path = MODEL_FILE):
+        stored = json.loads(path.read_text("utf-8"))
+        self.labels: list[str] = stored["labels"]
+        self.bias: list[float] = stored["bias"]
+        self.weights: dict[str, list[float]] = stored["weights"]
+
+    def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]:
+        return [self._one(t, company) for t in texts]
+
+    def _one(self, text: str, company: str) -> tuple[str, float]:
+        if not text.strip():
+            return "neutral", 0.0
+        known = [self.weights[f] for f in features(text, company) if f in self.weights]
+        totals = [sum(column) for column in zip(self.bias, *known, strict=True)]
+        best = max(range(len(totals)), key=totals.__getitem__)
+        chance = 1 / sum(math.exp(t - totals[best]) for t in totals)  # softmax
+        return self.labels[best], round(chance, 3)
 
 
 # ---------------------------------------------------------------- word list
@@ -75,7 +127,7 @@ _ORDINARY = re.compile(
 class WordList:
     name = "word list v2"
 
-    def classify(self, texts: list[str]) -> list[tuple[str, float]]:
+    def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]:
         return [self._one(t) for t in texts]
 
     @staticmethod
@@ -128,7 +180,7 @@ class FinBert:
                 raise NotAvailable(f"The sentiment model could not be loaded: {error}") from error
         return self._loaded
 
-    def classify(self, texts: list[str]) -> list[tuple[str, float]]:
+    def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]:
         import torch
 
         with self._lock:
@@ -148,11 +200,13 @@ class FinBert:
 
 
 def make_classifier(settings: Settings) -> Classifier:
+    if settings.sentiment_backend == "trained":
+        return TrainedModel()
     if settings.sentiment_backend == "words":
         return WordList()
     if settings.sentiment_backend == "finbert":
         return FinBert(settings)
-    raise ValueError("ARTHANETRA_SENTIMENT_BACKEND must be 'words' or 'finbert'")
+    raise ValueError("ARTHANETRA_SENTIMENT_BACKEND must be 'trained', 'words' or 'finbert'")
 
 
 # ---------------------------------------------------------------- report tone
@@ -272,20 +326,20 @@ def _tidy(title: str) -> str:
 
 
 @lru_cache
-def _search_name(name: str) -> str:
+def search_name(name: str) -> str:
     return re.sub(r"\s*\(.*?\)", "", name).strip()
 
 
 def _about(title: str, company: Company) -> bool:
     """The headline itself must name the company. A mention in the article is not enough."""
     folded = f" {re.sub(r'[^a-z0-9&]+', ' ', title.lower())} "
-    name = re.sub(r"[^a-z0-9&]+", " ", _search_name(company.name).lower()).strip()
+    name = re.sub(r"[^a-z0-9&]+", " ", search_name(company.name).lower()).strip()
     return f" {name} " in folded or bool(re.search(rf"(?<![\w&-]){re.escape(company.symbol)}(?![\w&-])", title))
 
 
 def fetch_headlines(session: Session, company: Company, settings: Settings, fetch=download) -> int:
     """Replace the stored headlines with those of the last 30 days. Returns how many."""
-    query = quote(f'"{_search_name(company.name)}" sourcelang:english sourcecountry:IN')
+    query = quote(f'"{search_name(company.name)}" sourcelang:english sourcecountry:IN')
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "news.json"
         for attempt in range(1, 5):

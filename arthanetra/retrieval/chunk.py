@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from statistics import median
 
 from ..extraction.model import Line, PageText, Word, group_lines
-from ..extraction.statements import match_title, scope_in
+from ..extraction.statements import match_title, scope_in, split_sheets
 from ..numbers import parse_number
 
 # all-MiniLM-L6-v2 reads 256 word pieces. About 900 characters of report text
@@ -43,27 +43,57 @@ def _is_prose(lines: list[Line]) -> bool:
     return numeric < 0.3 and len(words) / len(lines) >= 3
 
 
+def _separate(sides: list[list[Line]]) -> bool:
+    """True when the two sides are different texts, False when they are one table."""
+    prose = [_is_prose(side) for side in sides]
+    if all(prose):
+        return True
+    if not any(prose):
+        return False
+    # Text beside a chart. In a table, each number stands level with its label.
+    # Labels in a chart have their own spacing, so most are not level with the text.
+    text, other = sides if prose[0] else sides[::-1]
+    if len(text) < 4 or not other or sum(len(line.words) for line in text) / len(text) < 5:
+        return False
+    middles = [(line.top + line.bottom) / 2 for line in text]
+    level = sum(min(abs((line.top + line.bottom) / 2 - m) for m in middles) < 1.2 for line in other)
+    return level < len(other) * 0.5
+
+
+def _widest_break(lines: list[Line]) -> int | None:
+    """Position of the largest empty band between lines, if it is clearly larger than usual."""
+    gaps = [after.top - before.bottom for before, after in zip(lines, lines[1:], strict=False)]
+    if len(gaps) < 4:
+        return None
+    place = max(range(1, len(gaps) - 1), key=lambda i: gaps[i])
+    return place + 1 if gaps[place] > max(6.0, 2.2 * median(gaps)) else None
+
+
 def reading_order(words: list[Word], depth: int = 0) -> list[Line]:
     """Lines in the order a person reads them, one column after another."""
     lines = group_lines(words)
-    if depth >= 5 or len(words) < 40:
+    if depth >= 8 or len(words) < 30:
         return lines
     left, right = min(w.x0 for w in words), max(w.x1 for w in words)
-    best = None
+    options = []
     for step in range(20, 81):
         x = left + (right - left) * step / 100
         crossing = [any(w.x0 < x + 3 and w.x1 > x - 3 for w in line.words) for line in lines]
         share = sum(crossing) / len(lines)
-        if share <= 0.35 and (best is None or (share, abs(step - 50)) < best[0]):
-            best = ((share, abs(step - 50)), x, crossing)
-    if best is None:
-        return lines
-    _, x, crossing = best
-    split = [line for line, crossed in zip(lines, crossing, strict=True) if not crossed]
-    sides = [[Line(part) for line in split if (part := [w for w in line.words if side(w)])]
-             for side in (lambda w: w.x1 <= x, lambda w: w.x0 >= x)]
-    if not all(_is_prose(side) for side in sides):
-        return lines  # a table: its rows must stay whole
+        if share <= 0.35:
+            options.append((share, abs(step - 50), x, crossing))
+    for _, _, x, crossing in sorted(options, key=lambda o: o[:2])[:3]:
+        members = [w for line, crossed in zip(lines, crossing, strict=True) if not crossed for w in line.words]
+        sides = [group_lines([w for w in members if w.x1 <= x]), group_lines([w for w in members if w.x0 >= x])]
+        if all(sides) and _separate(sides):
+            break
+    else:
+        # No column runs down the whole area. Its upper and lower parts may still have columns.
+        place = _widest_break(lines) if options or depth == 0 or len(lines) > 12 else None
+        if place is None:
+            return lines
+        return [line for part in (lines[:place], lines[place:])
+                for line in reading_order([w for x in part for w in x.words], depth + 1)]
     ordered: list[Line] = []
     run: list[Line] = []
 
@@ -110,7 +140,7 @@ def _make_chunk(page: PageText, heading: str, page_scope: str, lines: list[Line]
 def chunk_pages(pages: list[PageText]) -> list[Chunk]:
     chunks: list[Chunk | None] = []
     heading = ""  # carried over page breaks, so a long note keeps its title
-    for page in pages:
+    for page in (sheet for whole in pages for sheet in split_sheets(whole)):
         lines = reading_order(page.words)
         if not lines:
             continue

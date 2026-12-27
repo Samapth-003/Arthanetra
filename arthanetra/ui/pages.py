@@ -216,8 +216,8 @@ def _sentiment(chosen) -> None:
     core = service()
     st.divider()
     st.header("Sentiment analysis")
-    st.caption("Whether the wording is positive, neutral or negative. A computer judges each sentence and often gets "
-               "it wrong. Good wording does not mean a good investment.")
+    st.caption("Whether the wording is positive, neutral or negative. A computer judges each sentence and gets about "
+               "one in five wrong. Good wording does not mean a good investment.")
     st.subheader("Recent news")
     if is_admin() and st.button("Get recent headlines"):
         with st.spinner("Asking the GDELT news index"):
