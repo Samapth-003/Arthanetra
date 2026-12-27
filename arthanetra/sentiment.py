@@ -347,9 +347,11 @@ def fetch_headlines(session: Session, company: Company, settings: Settings, fetc
                 # GDELT allows one request every five seconds, and is often busy.
                 fetch(NEWS_URL.format(query=query), path, settings, starts_with=b"{", kind="news list", pause=8.0)
                 break
-            except BlockedSource as error:
-                if attempt == 4 or "429" not in str(error):
+            except (BlockedSource, InvalidDocument) as error:
+                if isinstance(error, BlockedSource) and "429" not in str(error):
                     raise
+                if attempt == 4:
+                    raise BlockedSource("The news service is busy. Try again in a few minutes.") from error
         try:
             articles = json.loads(path.read_text("utf-8"), strict=False).get("articles", [])
         except (json.JSONDecodeError, AttributeError) as error:

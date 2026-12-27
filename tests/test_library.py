@@ -47,14 +47,26 @@ def test_similar_bank_names_are_told_apart(app):
     assert add(app, standard("State Bank of India", cover="Other"), "BANKINDIA").status == "quarantined"
 
 
-def test_a_hindi_edition_in_front_does_not_hide_the_name():
-    def page(index, line):
-        return PageText(index, 600, 800, [Word(w, i * 60, i * 60 + 50, 100, 112) for i, w in enumerate(line.split())])
+def page(index, line):
+    return PageText(index, 600, 800, [Word(w, i * 60, i * 60 + 50, 100, 112) for i, w in enumerate(line.split())])
 
+
+def test_a_hindi_edition_in_front_does_not_hide_the_name():
     pages = [page(i, "यूनियन बैंक ऑफ इंडिया वार्षिक रिपोर्ट 2026") for i in range(1, 21)]
     pages.append(page(21, "Union Bank of India annual report 2026"))
     names = [("UNIONBANK", "Union Bank of India"), ("INFY", "Infosys Limited")]
     assert check_issuer(pages, "UNIONBANK", names).confirmed
+
+
+def test_a_subsidiary_may_name_its_parent_more_often():  # HDFC Life
+    names = [("HDFCLIFE", "HDFC Life Insurance Company"), ("HDFCBANK", "HDFC Bank")]
+    own = [page(1, "HDFC Life Insurance Company annual report")] + [
+        page(i, "HDFC Life Insurance Company sells through HDFC Bank and HDFC Bank branches" if i > 20
+             else "HDFC Life Insurance Company and HDFC Bank") for i in range(2, 30)]
+    assert check_issuer(own, "HDFCLIFE", names).confirmed
+    parents = [page(1, "HDFC Bank annual report")] + [page(i, "HDFC Bank and its group") for i in range(2, 30)]
+    parents.append(page(30, "HDFC Life Insurance Company is a subsidiary of HDFC Bank"))
+    assert not check_issuer(parents, "HDFCLIFE", names).confirmed
 
 
 def test_wrong_year_is_quarantined(app):

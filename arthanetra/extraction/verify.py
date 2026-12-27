@@ -43,7 +43,8 @@ def check_issuer(pages: list[PageText], symbol: str, companies: list[tuple[str, 
     text = f" {_plain(' '.join(p.text for p in pages))} "
     # A public bank's report can begin with a Hindi edition of the whole text.
     english = [p for p in pages if not _mostly_other_script(p.text)]
-    opening = f" {_plain(' '.join(p.text for p in english[:15]))} "
+    first = {p.index: p.text for p in pages[:15] + english[:15]}
+    opening = f" {_plain(' '.join(first.values()))} "
     forms = {other: _legal_forms(name) for other, name in companies}
     counts, early = {}, {}
     for other in forms:
@@ -64,7 +65,8 @@ def check_issuer(pages: list[PageText], symbol: str, companies: list[tuple[str, 
     if mine == 0:
         found = f" It mentions {names[rival]} instead." if counts[rival] else ""
         return IssuerCheck(False, f"{names[symbol]} is not named in this document.{found}", mentions)
-    if counts[rival] >= mine:
+    # A subsidiary can name its parent a little more often than itself, as HDFC Life does.
+    if counts[rival] >= mine * 1.5 or counts[rival] >= mine and early[rival] > early[symbol]:
         return IssuerCheck(False, f"This looks like a report by {names[rival]}, "
                            f"not {names[symbol]}.", mentions)
     if early[symbol] == 0:
