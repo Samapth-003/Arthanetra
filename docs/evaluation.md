@@ -52,13 +52,21 @@ the other 42, whose reports it had never met.
 
 **Were the found figures right?** They were compared with the numbers that
 [screener.in](https://www.screener.in) publishes, which it takes from the companies' filings.
-Every difference was then checked on the page of the report. Two figures were wrong: Larsen &
+The differences were then looked into, with the reports open. Two figures were wrong: Larsen &
 Toubro's profit for both years, taken from a summary in the directors' report. The app now
 ignores such summaries. The other differences are matters of definition. For example,
 screener.in leaves excise duty out of revenue, and adjusts old earnings per share for bonus
 shares. Figures that screener.in does not publish, such as equity, were not checked this way.
 
-**After more fixes**, all 89 reports: @@ALL@@. This is not an unseen score.
+**After more fixes**, all 89 reports: 1,012 of 1,068 figures found (95%), 26 held for
+review and 30 missing. 73 of the 89 reports have all 12. This is not an unseen score.
+
+**Beyond the main figures.** The app reads about 20 more items, such as borrowings, and these
+were checked less closely. Pictures of the app showed that ITC's borrowings of one
+year were printed under the wrong year, and that Titan's short-term borrowings were missing,
+which made its debt look tiny. Both causes were fixed. All 89 reports were then read again and
+compared with the reading before: only ITC had a wrong figure, and 11 companies gained figures
+that had been missing. Other faults of this kind may remain.
 
 What is still missing:
 
@@ -139,7 +147,7 @@ the F1 scores of the three classes, so each class counts equally.
 | Always "neutral" | 549 (39%), macro F1 0.19 | 93 (72%), macro F1 0.28 |
 | Word list, the first version | 918 (65%), macro F1 0.65 | 85 (65%), macro F1 0.55 |
 | FinBERT | 66%, macro F1 0.66 | 80 (62%), macro F1 0.67 |
-| **Trained model, now the default** | **1,130 (80%), macro F1 0.79** | **102 (78%), macro F1 0.52** |
+| **Trained model, now the default** | **1,131 (80%), macro F1 0.80** | **102 (78%), macro F1 0.52** |
 
 - The headlines are the test part of
   [SEntFiN](https://huggingface.co/datasets/tasksource/sentfin), labelled by people.
@@ -148,6 +156,10 @@ the F1 scores of the three classes, so each class counts equally.
 - On report sentences the model beats "always neutral" by only 9 sentences of 130. It misses
   most of the negative ones (F1 0.17). FinBERT finds more of them, but calls many neutral
   sentences positive or negative.
+- When the model is unsure and the word list says the opposite, the answer is neutral. The page
+  quotes only sentences on which both agree. In four-fold tests on the 446 training sentences,
+  84% to 89% of such sentences had the right label, against 77% to 80% of all sentences that
+  the model called positive or negative.
 - Headlines about two companies are the hardest. "TCS gains 3% as Infosys falls" is wrongly
   negative for TCS.
 - The SEntFiN headlines are several years old, so recent topics are missing from the
@@ -172,7 +184,13 @@ sentences. The two examples found earlier in HDFC Bank's 2024-25 report, on PDF 
 
 ## The app on Windows
 
-@@WIN@@
+On 27 December 2026 GitHub Actions followed the README on a clean Windows computer. It installed
+the app, imported four real reports of ITC and HDFC Bank, answered a question, downloaded
+120 days of prices, and opened all eight screens in a browser without an error. The news service
+was busy each time, so headlines were not tested on Windows. The workflow is
+`.github/workflows/windows-app.yml`, and each run keeps its pictures.
+
+A person has not used the app on Windows yet.
 
 ## Not tested
 

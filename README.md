@@ -164,7 +164,7 @@ Measured on Linux with 4 processor cores and 16 GB of memory, without a graphics
 | A number question | under 0.1 second |
 | A narrative question | under 1 second |
 | A language model answer | about 40 seconds |
-| 15 reports | 154 MB of PDFs and 83 MB of database |
+| 104 reports | 1.7 GB of PDFs and 0.3 GB of database |
 
 ## Tests
 

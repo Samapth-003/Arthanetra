@@ -237,12 +237,17 @@ of words. Each one has three weights, learned from the examples: one for each cl
 weights are added, and the class with the largest sum wins. The weights are in
 `sentiment_model.json`, so you can open the file and see what it learned.
 
-Two details matter:
+Three details matter:
 
 - **The company's name is replaced by "coname".** Otherwise the model would learn that
   some companies usually have good news, which is not sentiment.
 - **Report sentences count eight times.** There are 25 times fewer of them than headlines,
   and they are written differently.
+- **Two methods must agree before a sentence is quoted.** On the first try, Infosys's "most
+  positive sentences" included "the operating margin has dropped by 0.8%". Headlines say
+  "drops", so the model had never learned "dropped". The word list knows it. Showing only the
+  sentences on which both methods agree removed such mistakes. Combining models that make
+  different mistakes is called an **ensemble**.
 
 **Results on text that was never used for training:**
 
@@ -251,7 +256,7 @@ Two details matter:
 | Always answer "neutral" | 39%, macro F1 0.19 | 72%, macro F1 0.28 |
 | Word list | 65%, macro F1 0.65 | 65%, macro F1 0.55 |
 | FinBERT | 66%, macro F1 0.66 | 62%, macro F1 0.67 |
-| **Trained model** | **80%, macro F1 0.79** | **78%, macro F1 0.52** |
+| **Trained model** | **80%, macro F1 0.80** | **78%, macro F1 0.52** |
 
 Look at the second column. Most report sentences are neutral, so a program that does nothing
 useful already gets 72%. This is why **accuracy alone misleads when classes are unbalanced**.

@@ -71,7 +71,7 @@ One row is one cell of a financial statement.
 | prices | Open, high, low, close and volume of each company on each BSE trading day, as published |
 | market_days | Which daily price files were read, and which days were holidays |
 | headlines | News headlines that name the company: title, site, link and time |
-| tones | Tone of each report sentence that was classified, with its method (`trained model v1`, `word list` or FinBERT). Deleted with the report |
+| tones | Tone of each report sentence that was classified, with its method (`trained model v2`, `word list` or FinBERT). Deleted with the report |
 | batch_items | Result of each row of the last batch import |
 | audit_log | Imports, deletions, releases and reviews |
 

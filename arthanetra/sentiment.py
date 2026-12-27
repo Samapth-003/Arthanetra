@@ -41,55 +41,6 @@ class Classifier(Protocol):
     def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]: ...
 
 
-# ---------------------------------------------------------------- trained model
-
-MODEL_FILE = Path(__file__).with_name("sentiment_model.json")
-_WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|\d+(?:\.\d+)?%?")
-_NAME = "coname"  # stands for the company, so that the model cannot learn which companies had good news
-
-
-def features(text: str, company: str = "") -> set[str]:
-    """Words, pairs of words, and the words just before and after the company's name.
-
-    "TCS gains as Infosys falls" is better news for TCS than for Infosys, so words
-    near the company count again. Headlines about two companies stay the hardest.
-    """
-    if company:
-        text = re.sub(rf"(?<!\w){re.escape(company)}(?!\w)", f" {_NAME} ", text, flags=re.I)
-    # Every number counts as the same word, and every percentage as another.
-    words = [("0%" if w.endswith("%") else "0") if w[0].isdigit() else w for w in _WORD.findall(text.lower())]
-    found = {*words, *(f"{a} {b}" for a, b in zip(words, words[1:], strict=False))}
-    if _NAME in words:
-        k = words.index(_NAME)
-        found.update(f"<{w}" for w in words[max(0, k - 5):k])
-        found.update(f">{w}" for w in words[k + 1:k + 7])
-    return found
-
-
-class TrainedModel:
-    """Logistic regression. Each feature adds its weight to the score of each label."""
-
-    name = "trained model v1"
-
-    def __init__(self, path: Path = MODEL_FILE):
-        stored = json.loads(path.read_text("utf-8"))
-        self.labels: list[str] = stored["labels"]
-        self.bias: list[float] = stored["bias"]
-        self.weights: dict[str, list[float]] = stored["weights"]
-
-    def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]:
-        return [self._one(t, company) for t in texts]
-
-    def _one(self, text: str, company: str) -> tuple[str, float]:
-        if not text.strip():
-            return "neutral", 0.0
-        known = [self.weights[f] for f in features(text, company) if f in self.weights]
-        totals = [sum(column) for column in zip(self.bias, *known, strict=True)]
-        best = max(range(len(totals)), key=totals.__getitem__)
-        chance = 1 / sum(math.exp(t - totals[best]) for t in totals)  # softmax
-        return self.labels[best], round(chance, 3)
-
-
 # ---------------------------------------------------------------- word list
 
 _GOOD = """achieve achieved achievement advance advanced beat beats benefit benefited best better boost boosted
@@ -151,6 +102,66 @@ class WordList:
         # The extra 1 ranks a sentence with several clear words above a sentence with only one.
         share = abs(good - bad) / (good + bad + 1)
         return ("positive" if good > bad else "negative"), round(share, 3)
+
+
+def word_label(text: str) -> str:
+    return WordList().classify([text])[0][0]
+
+
+# ---------------------------------------------------------------- trained model
+
+MODEL_FILE = Path(__file__).with_name("sentiment_model.json")
+_WORD = re.compile(r"[a-z]+(?:'[a-z]+)?|\d+(?:\.\d+)?%?")
+_NAME = "coname"  # stands for the company, so that the model cannot learn which companies had good news
+
+
+def features(text: str, company: str = "") -> set[str]:
+    """Words, pairs of words, and the words just before and after the company's name.
+
+    "TCS gains as Infosys falls" is better news for TCS than for Infosys, so words
+    near the company count again. Headlines about two companies stay the hardest.
+    """
+    if company:
+        text = re.sub(rf"(?<!\w){re.escape(company)}(?!\w)", f" {_NAME} ", text, flags=re.I)
+    # Every number counts as the same word, and every percentage as another.
+    words = [("0%" if w.endswith("%") else "0") if w[0].isdigit() else w for w in _WORD.findall(text.lower())]
+    found = {*words, *(f"{a} {b}" for a, b in zip(words, words[1:], strict=False))}
+    if _NAME in words:
+        k = words.index(_NAME)
+        found.update(f"<{w}" for w in words[max(0, k - 5):k])
+        found.update(f">{w}" for w in words[k + 1:k + 7])
+    return found
+
+
+class TrainedModel:
+    """Logistic regression. Each feature adds its weight to the score of each label.
+
+    When it is unsure and the word list says the opposite, the answer is neutral. In tests on
+    the training text this cost no accuracy, and avoided some answers that were plainly wrong.
+    """
+
+    name = "trained model v2"
+    unsure = 0.6
+
+    def __init__(self, path: Path = MODEL_FILE):
+        stored = json.loads(path.read_text("utf-8"))
+        self.labels: list[str] = stored["labels"]
+        self.bias: list[float] = stored["bias"]
+        self.weights: dict[str, list[float]] = stored["weights"]
+
+    def classify(self, texts: list[str], company: str = "") -> list[tuple[str, float]]:
+        return [self._one(t, company) for t in texts]
+
+    def _one(self, text: str, company: str) -> tuple[str, float]:
+        if not text.strip():
+            return "neutral", 0.0
+        known = [self.weights[f] for f in features(text, company) if f in self.weights]
+        totals = [sum(column) for column in zip(self.bias, *known, strict=True)]
+        best = max(range(len(totals)), key=totals.__getitem__)
+        chance = 1 / sum(math.exp(t - totals[best]) for t in totals)  # softmax
+        if chance < self.unsure and {self.labels[best], word_label(text)} == {"positive", "negative"}:
+            return "neutral", round(chance, 3)
+        return self.labels[best], round(chance, 3)
 
 
 # ---------------------------------------------------------------- FinBERT
@@ -301,8 +312,9 @@ def tone_of_report(session: Session, report: Report, classifier: Classifier, lim
         Passage.id.in_({t.passage_id for t in stored})))}
 
     def examples(label: str) -> list[ToneItem]:
+        # Quote only sentences on which the word list agrees, because far fewer of those are wrong.
         # Show ones about results first, then the most certain. One from each page, for variety.
-        ranked = sorted((t for t in stored if t.label == label),
+        ranked = sorted((t for t in stored if t.label == label == word_label(t.sentence)),
                         key=lambda t: (not _RESULTS.search(t.sentence), -t.score, -len(t.sentence)))
         best = list({pages[t.passage_id].page_index: t for t in reversed(ranked)}.values())[::-1][:3]
         return [ToneItem(t.sentence, t.label, t.score, t.passage_id, pages[t.passage_id].page_index,

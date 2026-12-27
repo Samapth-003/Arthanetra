@@ -271,3 +271,11 @@ def test_a_busy_news_site_is_tried_again_but_a_refusal_is_not(app, monkeypatch):
     with pytest.raises(BlockedSource):
         app.update_news("INFY")
     assert len(calls) == 1 and len(app.news_tone("INFY").items) == 1  # the old headlines are kept
+
+
+def test_an_unsure_answer_against_the_word_list_becomes_neutral():
+    text = "Consequently the operating margin has dropped by 0.8% on a standalone and consolidated basis."
+    model = TrainedModel()
+    assert WordList().classify([text])[0][0] == "negative" and model.classify([text])[0][0] != "positive"
+    model.unsure = 0
+    assert model.classify([text])[0][0] == "positive"  # what the weights alone say
