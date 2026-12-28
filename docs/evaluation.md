@@ -244,14 +244,11 @@ sentences. The two examples found earlier in HDFC Bank's 2024-25 report, on PDF 
 
 ## The app on Windows
 
-On 27 December 2026 GitHub Actions followed the README of **version 1** on a clean Windows computer.
-It installed the app, imported four real reports, answered a question, downloaded 120 days of
-prices, and opened all eight screens in a browser without an error. The workflow is
-`.github/workflows/windows-app.yml`, and each run keeps its pictures.
-
-**Version 2 has not run on Windows yet.** The same workflow, changed for the new pages, tests it when
-it is pushed to GitHub. On Linux, `scripts/check_screens.py` opened all seven screens without an
-error, starting from an empty library.
+On 28 December 2026 GitHub Actions followed the README on a clean Windows computer. It installed
+version 2, downloaded 120 days of prices, answered a question about ITC, and opened all seven screens
+in a browser without an error. The news service was busy, so headlines were not tested there. The
+workflow is `.github/workflows/windows-app.yml`, and each run keeps its pictures. On Linux,
+`scripts/check_screens.py` opened the same screens without an error.
 
 A person has not used the app on Windows yet.
 

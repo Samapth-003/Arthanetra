@@ -65,10 +65,11 @@ Results are filed mostly from the middle of January, April, July and October, fo
 [Streamlit Community Cloud](https://streamlit.io/cloud) runs this app from GitHub at no cost.
 
 1. Sign in at <https://share.streamlit.io> with GitHub.
-2. Choose **Create app**, then the option for an app that is already on GitHub.
-3. Repository `Samapth-003/Arthanetra`, branch `main`, main file path `arthanetra/ui/app.py`.
-4. Under **Advanced settings**, choose Python 3.12. No secrets are needed.
-5. Choose **Deploy**. The first start takes a few minutes.
+2. Click **Create app**, then **Yup, I have an app**.
+3. Click **Paste GitHub URL** and paste
+   `https://github.com/Samapth-003/Arthanetra/blob/main/arthanetra/ui/app.py`.
+4. In **App URL**, type the name you want. The Python version is 3.12, and no secrets are needed.
+5. Click **Deploy**. The first start takes a few minutes.
 
 Every change on the `main` branch reaches the online app by itself. A free app goes to sleep after
 12 hours without visitors, and any visitor can wake it with one click. It then fetches the share
