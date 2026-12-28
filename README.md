@@ -1,5 +1,7 @@
 # ARTHANETRA
 
+**[Open the app](https://arthanetra.streamlit.app/)** (free hosting: if it is asleep, click the button to wake it)
+
 ARTHANETRA shows how 91 Indian companies are doing, quarter by quarter and year by year.
 It fetches the companies' official results by itself, reads the figures from the PDFs,
 and compares each period with an earlier one.
@@ -60,9 +62,10 @@ Results are filed mostly from the middle of January, April, July and October, fo
 2. **Company.** Choose a quarter or a financial year, and the period to compare it with.
 3. **Ask.** Questions about one company, answered from its annual report with page numbers.
 
-## Put it online for free
+## How it is online for free
 
-[Streamlit Community Cloud](https://streamlit.io/cloud) runs this app from GitHub at no cost.
+[Streamlit Community Cloud](https://streamlit.io/cloud) runs <https://arthanetra.streamlit.app/>
+from this repository at no cost. To put up a copy of your own:
 
 1. Sign in at <https://share.streamlit.io> with GitHub.
 2. Click **Create app**, then **Yup, I have an app**.
