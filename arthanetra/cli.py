@@ -56,10 +56,16 @@ def cmd_collect(args) -> int:
     """Used by .github/workflows/new-results.yml, so that the online app has every filing without being open."""
     service = _service()
     service.load_starter()
-    found = [filing for filing, status in service.fetch_new_results() if status == "imported"]
-    for filing in found:
-        print(f"New: {filing.symbol} {filing.title}")
-    if not found:
+    # Many announcements hold no results. The workflow keeps this list from one run to the next.
+    seen = service.settings.var_dir / "without-results.txt"
+    known = seen.read_text("utf-8").split() if seen.is_file() else []
+    service.skip_filings(known)
+    looked_at = list(service.fetch_new_results())
+    for filing, status in looked_at:
+        print(f"{status:15} {filing.symbol:12} {filing.title}", flush=True)
+    without = [filing.url for filing, status in looked_at if status in ("failed", "duplicate")]
+    seen.write_text("\n".join((known + without)[-2000:]), "utf-8")
+    if not any(status == "imported" for _, status in looked_at):
         print("No new results.")
         return 0
     return cmd_save_starter(args)

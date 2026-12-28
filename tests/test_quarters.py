@@ -11,7 +11,7 @@ from sqlalchemy import update
 from arthanetra import cli, feeds, starter
 from arthanetra.changes import DOWN, FLAT, UP, change, quarters, short_label, tiny_label, years
 from arthanetra.db import Database, Report
-from arthanetra.errors import BlockedSource, InvalidDocument
+from arthanetra.errors import BlockedSource, InvalidDocument, NotAvailable
 from arthanetra.extraction.ocr import tilt_of, words_from_boxes
 from arthanetra.extraction.reader import read_pdf
 from arthanetra.extraction.results import (
@@ -376,14 +376,84 @@ def test_new_results_are_read_once(app):
     assert app.company_history("INFY").periods("consolidated", QUARTER)[0] == NOW
 
 
-@pytest.mark.parametrize("status,saved", [("imported", 1), ("failed", 0)])
-def test_the_evening_job_saves_only_new_figures(monkeypatch, status, saved):
+def test_a_filing_that_could_not_be_downloaded_is_tried_again(app):
+    filing = feeds.read_feed(FEED, {"500209": "INFY"})[0]
+    answers = [BlockedSource("BSE is busy."), None]
+
+    def fetch(url, target, settings):
+        if problem := answers.pop(0):
+            raise problem
+        target.write_bytes(build(results_filing()))
+
+    rounds = [[status for _, status in feeds.import_filings(app.importer, app.database, [filing], fetch)]
+              for _ in range(3)]
+    assert rounds == [["not downloaded"], ["imported"], []]
+
+
+def test_a_filing_that_came_with_the_app_is_not_downloaded_again(app):
+    add(app, results_filing(), filing_type="quarterly_results", source_url=SOURCE.replace("AttachLive", "AttachHis"))
     filing = feeds.Filing("INFY", SOURCE, "Results", None)
-    service = SimpleNamespace(load_starter=lambda: 0, fetch_new_results=lambda: iter([(filing, status)]))
-    calls = []
+    assert list(feeds.import_filings(app.importer, app.database, [filing], fetch=None)) == []
+
+
+@pytest.mark.parametrize("status,saved", [("imported", 1), ("failed", 0)])
+def test_the_collecting_job_saves_only_new_figures(tmp_path, monkeypatch, status, saved):
+    filing = feeds.Filing("INFY", SOURCE, "Results", None)
+    skipped, calls = [], []
+    service = SimpleNamespace(load_starter=lambda: 0, fetch_new_results=lambda: iter([(filing, status)]),
+                              skip_filings=skipped.append, settings=SimpleNamespace(var_dir=tmp_path))
     monkeypatch.setattr(cli, "_service", lambda: service)
     monkeypatch.setattr(cli, "cmd_save_starter", lambda _args: calls.append(1) or 0)
-    assert cli.main(["collect"]) == 0 and len(calls) == saved
+    assert cli.main(["collect"]) == cli.main(["collect"]) == 0 and len(calls) == 2 * saved
+    assert skipped == [[], [] if saved else [SOURCE]]
+
+
+def test_a_scan_is_not_read_without_ocr(app, monkeypatch):
+    """The hidden text of a scanned Infosys filing gave the group's revenue to the company alone."""
+    from arthanetra import ingest
+    from arthanetra.extraction.model import EMBEDDED_OCR
+
+    def scanned(path, settings):
+        pages = read_pdf(path, settings)
+        for page in pages:
+            page.method = EMBEDDED_OCR
+        return pages
+
+    monkeypatch.setattr(ingest, "read_pdf", scanned)
+    with pytest.raises(NotAvailable, match="scan"):
+        add(app, results_filing(), filing_type="quarterly_results")
+
+
+def test_new_results_appear_without_a_restart(library, monkeypatch):
+    """Found on the first day online: Streamlit had kept the figures of the first visit."""
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    from arthanetra.ui import pages, shared
+    monkeypatch.setattr(shared, "service", lambda: library)
+    monkeypatch.setattr(pages, "service", lambda: library)
+    st.cache_data.clear()
+    home = AppTest.from_string("from arthanetra.ui import pages\npages.home()\n", default_timeout=30).run()
+
+    def company() -> list[str]:
+        page = AppTest.from_string("from arthanetra.ui import pages\npages.company()\n", default_timeout=30)
+        page.query_params["company"] = "INFY"
+        page.run()
+        assert not page.exception
+        return [heading.value for heading in page.subheader]
+
+    def period() -> str:
+        table = home.dataframe[0].value
+        return table[table["Company"] == "Infosys"]["Period"].item()
+
+    assert period() == "No results yet" and "Q2 FY26 against Q2 FY25" not in company()
+    filing = feeds.Filing("INFY", SOURCE, "Results", NOW)
+    fetch = lambda url, target, settings: target.write_bytes(build(results_filing()))  # noqa: E731
+    assert [s for _, s in feeds.import_filings(library.importer, library.database, [filing], fetch)] == ["imported"]
+    with library.database.session() as session:
+        session.execute(update(Report).values(is_synthetic=False))  # the list leaves out invented reports
+    home.run()
+    assert period() == "Q2 FY26" and "Q2 FY26 against Q2 FY25" in company()
 
 
 def test_a_failed_round_is_said_and_does_not_stop_the_app(app, monkeypatch):

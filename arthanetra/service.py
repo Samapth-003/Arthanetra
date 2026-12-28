@@ -19,7 +19,7 @@ from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
 from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, MarketDay, Passage, Report, india_now
 from .errors import ArthanetraError, InvalidDocument, NotFound
-from .feeds import import_filings, new_filings
+from .feeds import import_filings, new_filings, remember
 from .fetch import download, download_report
 from .ingest import (
     FILING_TYPES,
@@ -254,6 +254,9 @@ class Arthanetra:
     def fetch_new_results(self):
         """Look in BSE's feed for results that were filed today, and read them. Yields (filing, status)."""
         return import_filings(self.importer, self.database, new_filings(self.settings))
+
+    def skip_filings(self, urls: list[str]) -> None:
+        remember(self.database, urls)
 
     def load_starter(self) -> int:
         """Add the figures that come with the app, if they are not stored yet."""

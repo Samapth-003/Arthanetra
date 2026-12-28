@@ -1,13 +1,14 @@
-# Looks for new quarterly results on BSE three times every weekday evening (India time)
-# and adds their figures to data/starter. The online app then restarts with them, so it
+# Looks for new quarterly results on BSE every half hour while companies file them, and adds
+# their figures to data/starter. The online app receives that folder and shows them, so it
 # stays up to date even when nobody has it open.
 name: New results
 on:
   workflow_dispatch:
   schedule:
-    - cron: "5 12 * * 1-6"  # 17:35 in India
-    - cron: "5 15 * * 1-6"  # 20:35
-    - cron: "5 18 * * 1-6"  # 23:35
+    # In UTC. BSE's list starts again at midnight in India, which is 18:30 here. GitHub often
+    # starts late, so there are three looks in the last hour.
+    - cron: "7,37 4-17 * * *"  # 09:37 to 23:07 in India
+    - cron: "4,14,23 18 * * *"  # 23:34, 23:44 and 23:53
 permissions:
   contents: write
 concurrency: new-results
@@ -23,6 +24,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: python -m pip install -r requirements.txt
+      - uses: actions/cache@v4  # the filings that earlier runs looked at
+        with:
+          path: var/without-results.txt
+          key: looked-at-${{ github.run_id }}
+          restore-keys: looked-at-
       - run: python -m arthanetra collect
       - name: Save the new figures
         run: |

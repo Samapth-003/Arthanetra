@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
 import pytest
+
+os.environ["ARTHANETRA_AUTO_UPDATE"] = "false"  # no test may fetch anything by itself
 
 from arthanetra.config import PROJECT_ROOT, Settings
 from arthanetra.service import Arthanetra, ImportRequest

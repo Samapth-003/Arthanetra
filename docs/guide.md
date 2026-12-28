@@ -375,7 +375,12 @@ Streamlit Community Cloud runs the app from the GitHub repository. Three things 
   the last two weeks, then for one day of every week, and then for the rest. A year can be compared
   after about a minute instead of five.
 - **Nobody may have the app open** on the day results come out. So GitHub Actions runs
-  `python -m arthanetra collect` every evening and saves new figures in `data/starter`.
+  `python -m arthanetra collect` every half hour and saves new figures in `data/starter`.
+- **The app runs for weeks, and many people open it.** Streamlit keeps the result of a slow function
+  with `@st.cache_data` and compares the arguments to know when to work it out again. It leaves out
+  arguments that begin with an underscore. Version 2 had `_version` there, so an app that was already
+  running never showed new figures. On your own computer you restart the app often, so nobody
+  noticed. `test_new_results_appear_without_a_restart` now watches over this.
 - **The computer stands in another country.** So `india_now()` in `db.py` gives the date in India.
 
 **Try it:** set `NEUTRAL` to 5 in `changes.py`, restart, and see how many companies turn grey on

@@ -35,22 +35,24 @@ from arthanetra.ui.shared import (
 )
 
 PLAIN = {"displayModeBar": False}
+# In the cached functions below, `version` must not begin with an underscore: Streamlit leaves such
+# names out of the comparison, and new figures would stay invisible until the app is restarted.
 VIEWS = {QUARTER: "Quarterly", YEAR: "Yearly"}
 SIGN = " "  # the first column of the list: up, down or little changed
 
 
 @st.cache_data(show_spinner="Reading the figures", max_entries=8)
-def _summaries(_version: tuple, months: int, year_ago: bool):
+def _summaries(version: tuple, months: int, year_ago: bool):
     return service().summaries(months, year_ago)
 
 
 @st.cache_data(show_spinner=False, max_entries=200)
-def _year_change(_version: tuple, symbol: str) -> Decimal | None:
+def _year_change(version: tuple, symbol: str) -> Decimal | None:
     return service().stock(symbol).returns.get("1 year")
 
 
 @st.cache_data(show_spinner="Reading the figures", max_entries=30)
-def _history(_version: tuple, symbol: str) -> History:
+def _history(version: tuple, symbol: str) -> History:
     return service().company_history(symbol)
 
 
@@ -96,7 +98,7 @@ def home() -> None:
         st.switch_page(COMPANY, query_params={"company": rows[picked.selection.cells[0][0]].company.symbol})
     st.caption("Click a company to open it. Click a heading to sort. Sales and profit are in ₹ crore. "
                "Sales means total income for a bank and premium for an insurer.")
-    _status(core.prices_stage())
+    _status(_stored())
 
 
 def _line(core, version, row, months: int) -> dict:
@@ -146,10 +148,15 @@ def _change_colour(value: float) -> str:
     return "" if pd.isna(value) else f"color: {WORDS[_direction(value)]}; font-weight: 600"
 
 
+def _stored() -> tuple:
+    figures, last_report, *_ = service().version()
+    return figures, last_report, service().prices_stage()
+
+
 @st.fragment(run_every=20)
-def _status(stage: int | None = None) -> None:
-    """What the app is fetching by itself. A page that gives a stage is drawn again when more prices are there."""
-    if stage is not None and service().prices_stage() != stage:
+def _status(shown: tuple) -> None:
+    """What the app is fetching by itself. The page is drawn again when there is something new to show."""
+    if _stored() != shown:
         st.rerun()
     if text := updater().text:
         st.caption(text)
@@ -173,7 +180,7 @@ def company() -> None:
     _sentiment(chosen)
     st.caption("Everything here describes the past, from company filings, BSE prices and news headlines. "
                "It is not a prediction, and not advice to buy or sell.")
-    _status()
+    _status(_stored())
 
 
 def _why_nothing(chosen) -> str:

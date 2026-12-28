@@ -71,6 +71,11 @@ then looked at. About 40 costs, taxes and provisions in 17 filings were wrong, s
 interest paid of ₹21 crore, or a depreciation with a lost decimal point. Revenue and net profit had
 no such fault. A new check, `plausible.py`, now corrects these figures or leaves them out.
 
+**The whole path, with a real filing.** On 28 December the Infosys results for July to September were
+taken out of a copy of the project. The collecting job then downloaded the filing from BSE, read it
+with OCR and saved it in 53 seconds. All 23,295 figures in `data/starter` came out the same as before. The
+new results of January 2027 will be the first ones that arrive this way without a rehearsal.
+
 **What is still missing:** the group's profit of Inox Wind, because the scan lost two rows.
 The quarters that are not in the app are listed in the README.
 

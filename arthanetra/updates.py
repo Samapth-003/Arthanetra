@@ -23,6 +23,7 @@ class Updater:
         self._asked: dict[str, float] = {}
         self._problem: dict[str, str] = {}
         self._started = False
+        self._stopped = threading.Event()
 
     def start(self) -> None:
         if not self._started:
@@ -30,12 +31,16 @@ class Updater:
             for work in (self._prices_and_results, self._headlines):
                 threading.Thread(target=work, daemon=True, name=work.__name__).start()
 
+    def stop(self) -> None:
+        self._stopped.set()
+        self._news.put("")
+
     # ------------------------------------------------------------ prices and results
 
     def _prices_and_results(self) -> None:
-        while True:
+        while not self._stopped.is_set():
             self.run_once()
-            time.sleep(self.core.settings.check_results_minutes * 60)
+            self._stopped.wait(self.core.settings.check_results_minutes * 60)
 
     def run_once(self) -> None:
         notes = [self._try(self.update_results, "New results"), self._try(self.update_prices, "Share prices")]
@@ -79,8 +84,7 @@ class Updater:
         return self._problem.get(symbol, "")
 
     def _headlines(self) -> None:
-        while True:
-            symbol = self._news.get()
+        while symbol := self._news.get():
             try:
                 self.core.update_news(symbol)
                 self._problem.pop(symbol, None)

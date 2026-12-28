@@ -5,10 +5,12 @@ from __future__ import annotations
 import html
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
 
+import arthanetra
 from arthanetra.changes import DOWN, FLAT, UP, Change, Figure, tiny_label
 from arthanetra.config import get_settings
 from arthanetra.errors import ArthanetraError
@@ -30,6 +32,9 @@ CSS = f"""
  .block-container {{ max-width: 1160px; padding-top: 4.6rem; }}
  h1, h2, h3 {{ letter-spacing: -0.01em; }}
  :focus-visible {{ outline: 3px solid {LINE} !important; outline-offset: 2px; }}
+ /* The free host puts links to the source code here. Its menu can also switch to a light theme that these
+    colours are not made for. */
+ [data-testid=stToolbarActions], [data-testid=stMainMenu] {{ display: none; }}
  button[kind=primaryFormSubmit] {{ background: #2f6fd0; border-color: #2f6fd0; }}
  .chip {{ display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-weight: 600; white-space: nowrap; }}
  .chip.up {{ color: {WORDS[UP]}; background: {SOFT[UP]}; }}
@@ -70,19 +75,32 @@ CSS = f"""
 """
 
 
-@st.cache_resource(show_spinner="Opening the library")
-def service() -> Arthanetra:
+# The online app receives new code while it runs. This number changes with the code, so that the objects
+# below are then made again instead of working on with the old code.
+_CODE = max(path.stat().st_mtime for path in Path(arthanetra.__file__).parent.rglob("*.py"))
+
+
+@st.cache_resource(show_spinner="Opening the library", max_entries=1)
+def _library(code: float) -> Arthanetra:
     core = Arthanetra(get_settings())
     core.load_starter()
     return core
 
 
-@st.cache_resource
-def updater() -> Updater:
+@st.cache_resource(show_spinner=False, max_entries=1, on_release=Updater.stop)
+def _worker(code: float) -> Updater:
     worker = Updater(service())
     if get_settings().auto_update:
         worker.start()
     return worker
+
+
+def service() -> Arthanetra:
+    return _library(_CODE)
+
+
+def updater() -> Updater:
+    return _worker(_CODE)
 
 
 def pick_company(label: str = "Company"):

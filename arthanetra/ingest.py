@@ -179,11 +179,15 @@ class Importer:
                    and (looks_like_results(p) if quarterly
                         else any(match_title(line) for line in group_lines(p.words)[:16]))]
         wanted = (blank + scanned)[: self.settings.ocr_max_pages]
-        if not (self.settings.ocr_enabled and self._ocr_available and wanted):
-            return pages, 0, len(blank)
+        if not wanted:
+            return pages, 0, 0
         try:
+            if not (self.settings.ocr_enabled and self._ocr_available):
+                raise NotAvailable("This filing is a scan, and the part of the app that reads scans is not installed.")
             self._engine = self._engine or self._ocr_factory()
         except NotAvailable:
+            if quarterly and scanned:  # the text layer inside such a scan mixes up the columns
+                raise
             return pages, 0, len(blank)
         by_index = {p.index: p for p in pages}
         for index in wanted:

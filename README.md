@@ -45,14 +45,16 @@ On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate
 | What | Where it comes from | When |
 |---|---|---|
 | Quarterly and yearly figures | Official filings on BSE. The figures come with the app in `data/starter`, each with its link and page | At the first start |
-| New quarterly results | BSE's announcements feed and the filing it points to | Every 30 minutes while the app is open, and three times every evening on GitHub |
+| New quarterly results | BSE's announcements feed and the filing it points to | Every 30 minutes, on GitHub and in every open app |
 | Share prices | BSE's daily price files | While the app is open. The first time, one year can be compared after about a minute, and every day is there after about five |
 | Headlines | [GDELT](https://www.gdeltproject.org/), a free public news index | When you open a company |
 | The text of an annual report | The official filing | The first time you ask a question about that company |
 
-**BSE's feed holds only today's filings.** So GitHub looks at it at 17:35, 20:35 and 23:35 India
-time, from Monday to Saturday ([new-results.yml](.github/workflows/new-results.yml)). It adds new
-figures to `data/starter`. Your own copy gets them with `git pull`, or by being open on that day.
+**BSE's feed holds only today's filings.** So GitHub looks at it every half hour from 09:37 to 23:53
+India time, every day ([new-results.yml](.github/workflows/new-results.yml)). It reads each new
+filing, checks it and saves the figures in `data/starter`. The online app shows them by itself.
+A copy on your computer gets them with `git pull`, or by being open on that day.
+The results for January to March also hold the full year, so the yearly pages grow by themselves too.
 Results are filed mostly from the middle of January, April, July and October, for about a month.
 
 ## The three pages
@@ -145,7 +147,7 @@ on a clean Windows computer, opens every page and keeps the pictures.
 - **Not every company has a long history.** 31 companies have only three or four quarters. The
   others have six or more.
 - **New results are found only on the day they are filed**, because BSE's feed holds one day. If
-  GitHub's three looks in the evening fail, that filing is missed. GitHub also stops scheduled work
+  GitHub cannot read a filing on that day, it is missed. GitHub also stops scheduled work
   when nothing changes in the repository for 60 days. You can turn it on again under **Actions**.
 - **A figure that fails a check is left out.** A dash means that the app could not read or could not
   confirm it. About 2% of the main figures of the latest quarter are missing for this reason.

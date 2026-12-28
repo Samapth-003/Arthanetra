@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 from sqlalchemy import select
 
 from .config import Settings
-from .db import BatchItem, Database, now
+from .db import BatchItem, Database, Report, now
 from .errors import ArthanetraError, DuplicateReport
 from .fetch import download, download_report
 from .ingest import Importer, ImportRequest
@@ -60,25 +60,41 @@ def new_filings(settings: Settings, fetch=download) -> list[Filing]:
         return read_feed(path.read_bytes(), scrip_codes(settings.seed_dir))
 
 
+def remember(database: Database, urls: list[str]) -> None:
+    """Filings that an earlier run looked at. They are not downloaded again."""
+    with database.session() as session:
+        session.add_all(BatchItem(source_url=url, symbol="", status="failed", detail="No results table",
+                                  updated_at=now()) for url in urls)
+
+
 def import_filings(importer: Importer, database: Database, filings: list[Filing],
                    fetch=download_report) -> Iterator[tuple[Filing, str]]:
-    """Read each filing once. Those without a results table are remembered and left out next time."""
+    """Read each filing once. Those without a results table are remembered and left out next time.
+
+    A filing that could not be downloaded is not remembered, so the next round tries it again.
+    """
     for filing in filings:
+        name = filing.url.rsplit("/", 1)[-1]  # BSE moves older filings to another folder, with the same name
         with database.session() as session:
-            if session.scalar(select(BatchItem.id).where(BatchItem.source_url == filing.url)):
+            if session.scalar(select(BatchItem.id).where(BatchItem.source_url == filing.url)) \
+                    or session.scalar(select(Report.id).where(Report.source_url.endswith("/" + name, autoescape=True))):
                 continue
         report_id = None
-        try:
-            with tempfile.TemporaryDirectory() as folder:
-                target = Path(folder) / "filing.pdf"
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "filing.pdf"
+            try:
                 fetch(filing.url, target, importer.settings)
+            except ArthanetraError:
+                yield filing, "not downloaded"
+                continue
+            try:
                 report_id = importer.run(target, ImportRequest(
                     filing.symbol, "quarterly_results", published_on=filing.published_on, source_url=filing.url))
-            status, detail = "imported", "New results"
-        except DuplicateReport as error:
-            status, detail = "duplicate", str(error)
-        except ArthanetraError as error:
-            status, detail = "failed", str(error)
+                status, detail = "imported", "New results"
+            except DuplicateReport as error:
+                status, detail = "duplicate", str(error)
+            except ArthanetraError as error:
+                status, detail = "failed", str(error)
         with database.session() as session:
             session.add(BatchItem(source_url=filing.url, symbol=filing.symbol, status=status, detail=detail,
                                   report_id=report_id, updated_at=now()))
