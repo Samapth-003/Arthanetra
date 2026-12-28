@@ -376,6 +376,9 @@ Streamlit Community Cloud runs the app from the GitHub repository. Three things 
   after about a minute instead of five.
 - **Nobody may have the app open** on the day results come out. So GitHub Actions runs
   `python -m arthanetra collect` every half hour and saves new figures in `data/starter`.
+  `update()` in `starter.py` fetches that folder from GitHub, so every running app gets them. Each
+  figure carries the first twelve characters of its filing's checksum, not a row number. If the app
+  reads the two files a moment apart, a figure can then never land on the wrong company.
 - **The app runs for weeks, and many people open it.** Streamlit keeps the result of a slow function
   with `@st.cache_data` and compares the arguments to know when to work it out again. It leaves out
   arguments that begin with an underscore. Version 2 had `_version` there, so an app that was already

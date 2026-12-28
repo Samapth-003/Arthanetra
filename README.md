@@ -52,8 +52,8 @@ On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate
 
 **BSE's feed holds only today's filings.** So GitHub looks at it every half hour from 09:37 to 23:53
 India time, every day ([new-results.yml](.github/workflows/new-results.yml)). It reads each new
-filing, checks it and saves the figures in `data/starter`. The online app shows them by itself.
-A copy on your computer gets them with `git pull`, or by being open on that day.
+filing, checks it and saves the figures in `data/starter`. The online app and every copy on a
+computer fetch them from there while they are open, and show them without a restart.
 The results for January to March also hold the full year, so the yearly pages grow by themselves too.
 Results are filed mostly from the middle of January, April, July and October, for about a month.
 

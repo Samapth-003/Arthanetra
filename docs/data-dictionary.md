@@ -103,7 +103,7 @@ Per-share values and percentages are never converted.
 | File | Meaning |
 |---|---|
 | reports.csv | One row for each official filing: company, period, link, checksum and number of pages |
-| figures.csv | One row for each figure: filing number, metric, scope, period, months, the printed number and unit, and its page and position |
+| figures.csv | One row for each figure: the first 12 characters of the checksum of its filing, metric, scope, period, months, the printed number and unit, and its page and position |
 | tone.json | The tone summary of each annual report |
 
 ## Metrics

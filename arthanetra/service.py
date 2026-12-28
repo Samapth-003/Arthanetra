@@ -18,7 +18,7 @@ from .calculations import Calculation, growth, ratio
 from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
 from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, MarketDay, Passage, Report, india_now
-from .errors import ArthanetraError, InvalidDocument, NotFound
+from .errors import ArthanetraError, BlockedSource, InvalidDocument, NotFound
 from .feeds import import_filings, new_filings, remember
 from .fetch import download, download_report
 from .ingest import (
@@ -261,6 +261,13 @@ class Arthanetra:
     def load_starter(self) -> int:
         """Add the figures that come with the app, if they are not stored yet."""
         return starter.load(self.database, self.settings.seed_dir / "starter")
+
+    def update_starter(self) -> int:
+        """Add the filings that were collected on GitHub since this copy of the app was made."""
+        try:
+            return starter.update(self.database, self.settings)
+        except (BlockedSource, InvalidDocument):
+            return 0  # today's filings still come straight from BSE
 
     def batch(self, symbols: set[str] | None = None, retry: bool = False):
         manifest = read_manifest(self.settings.seed_dir / "source_manifest.csv")

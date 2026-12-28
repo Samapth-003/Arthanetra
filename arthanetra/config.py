@@ -40,7 +40,8 @@ class Settings(BaseSettings):
 
     # Remote downloads. Only these HTTPS hosts can ever be contacted.
     approved_hosts: str = (
-        "www.bseindia.com,nsearchives.nseindia.in,www.infosys.com,www.tcs.com,www.wipro.com,api.gdeltproject.org")
+        "www.bseindia.com,nsearchives.nseindia.in,www.infosys.com,www.tcs.com,www.wipro.com,api.gdeltproject.org,"
+        "raw.githubusercontent.com")
     download_timeout_seconds: int = 120
     download_pause_seconds: float = 3.0
 
@@ -49,6 +50,9 @@ class Settings(BaseSettings):
     ocr_max_pages: int = 30
     ocr_dpi: int = 200
     ocr_min_confidence: float = 0.95
+
+    # Every filing that the collecting job on GitHub has read. Leave it empty to read new filings only from BSE.
+    starter_url: str = "https://raw.githubusercontent.com/Samapth-003/Arthanetra/main/data/starter"
 
     # What the app fetches by itself while it is open: share prices and new results.
     auto_update: bool = True

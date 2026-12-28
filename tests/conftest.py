@@ -16,7 +16,7 @@ from tests.factory import build, standard
 def make_settings(folder: Path, **changes) -> Settings:
     values = {"var_dir": folder, "seed_dir": PROJECT_ROOT / "data", "admin_password": "test-password",
               "semantic_enabled": False, "ocr_enabled": False, "llm_backend": "none", "parser_workers": 2,
-              "download_pause_seconds": 0}
+              "download_pause_seconds": 0, "starter_url": ""}
     return Settings(_env_file=None, **{**values, **changes})
 
 

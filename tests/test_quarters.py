@@ -320,6 +320,26 @@ def test_the_starter_gives_the_same_pages_without_any_pdf(filed, tmp_path):
     other.close()
 
 
+def test_filings_collected_on_github_reach_a_running_app(filed, tmp_path):
+    folder, asked = tmp_path / "online", []
+    app = Arthanetra(make_settings(tmp_path / "other"))
+    starter.save(filed.database, folder)
+    settings = make_settings(tmp_path, starter_url="https://raw.githubusercontent.com/a/b")
+
+    def fetch(url, target, _settings, **_):
+        asked.append(url.rsplit("/", 1)[-1])
+        target.write_bytes((folder / asked[-1]).read_bytes())
+
+    figures = (folder / "figures.csv").read_text("utf-8")
+    (folder / "figures.csv").write_text(figures.splitlines()[0] + "\n", "utf-8")
+    assert starter.update(app.database, settings, fetch) == 0  # the list was newer than the figures: wait
+    (folder / "figures.csv").write_text(figures, "utf-8")
+    assert starter.update(app.database, settings, fetch) == 2 and app.company_history("INFY").scopes(QUARTER)
+    asked.clear()
+    assert starter.update(app.database, settings, fetch) == 0 and asked == ["reports.csv"]
+    app.close()
+
+
 def test_the_pdf_is_fetched_when_a_page_is_wanted(filed, monkeypatch):
     report = next(r for r in filed.reports("INFY") if r.filing_type == "quarterly_results")
     stored = filed.stored_pdf(report)

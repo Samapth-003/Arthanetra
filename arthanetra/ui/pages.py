@@ -204,7 +204,8 @@ def _results(history: History) -> None:
         scope = fourth.selectbox("Covers", scopes, format_func=names.get, key=f"scope-{symbol}-{months}")
     periods = history.periods(scope, months)
     now = second.selectbox("Quarter" if months == QUARTER else "Financial year", periods,
-                           format_func=lambda d: short_label(d, months), key=f"now-{symbol}-{months}-{scope}")
+                           format_func=lambda d: short_label(d, months),
+                           key=f"now-{symbol}-{months}-{scope}-{periods[0]}")  # a newer period is chosen when it comes
     choices = history.earlier(scope, months, now)
     if not choices:
         third.selectbox("Compared with", ["No earlier figures"], disabled=True, key=f"none-{symbol}-{months}")

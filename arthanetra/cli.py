@@ -38,6 +38,7 @@ def cmd_password(_args) -> int:
 
 def cmd_update(_args) -> int:
     service = _service()
+    print(f"{service.update_starter()} filings came from the project on GitHub.")
     for filing, status in service.fetch_new_results():
         print(f"{status:12} {filing.symbol:12} {filing.title}", flush=True)
     return cmd_prices(argparse.Namespace(days=380))
