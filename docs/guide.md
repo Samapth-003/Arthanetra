@@ -275,7 +275,7 @@ own training sentences and run `python scripts/train_sentiment.py --train`.
 ## Version 2: quarters, changes, and no uploading
 
 **Read:** `extraction/results.py`, `changes.py`, `picture.py`, `feeds.py`, `updates.py`,
-`starter.py`, `ui/pages.py`, and `tests/test_quarters.py`
+`starter.py`, `ui/pages.py`, `tests/test_quarters.py` and `tests/test_annual_updates.py`
 
 Version 1 was built around annual reports, and it could do many things that few people need.
 Version 2 answers one question fast: **is this company doing better or worse than before?**
@@ -334,7 +334,15 @@ a figure with a star.
   not in the project. When you ask for a page, the app downloads that filing, and compares its
   checksum with the one that was read.
 - **Feed.** `feeds.py` reads the list of today's announcements that BSE publishes for automatic
-  use, and picks the results of the 91 companies.
+  use, and picks the results and annual reports of the 91 companies. Each company words its
+  announcements freely, so the words only decide what is worth opening. The document itself decides
+  the rest. An annual report is taken only if it has at least 100 pages, names the company, holds
+  financial statements, and is for a later year than the stored one.
+- **A second look at a new annual report.** Nobody checks it before it is shown. But it prints the
+  year before as well, and the results for the new year were filed weeks earlier.
+  `doubt_changed_rows()` in `plausible.py` compares both with the stored figures. A row that is
+  more than three times too large or too small waits for a review. If nothing fits, it is the
+  report of another company, and it is refused.
 - **Background work.** `updates.py` runs two threads, one for prices and results and one for
   headlines. A thread lets the page open at once while the work goes on.
 

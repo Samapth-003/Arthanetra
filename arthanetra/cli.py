@@ -67,7 +67,7 @@ def cmd_collect(args) -> int:
     without = [filing.url for filing, status in looked_at if status in ("failed", "duplicate")]
     seen.write_text("\n".join((known + without)[-2000:]), "utf-8")
     if not any(status == "imported" for _, status in looked_at):
-        print("No new results.")
+        print("Nothing new.")
         return 0
     return cmd_save_starter(args)
 

@@ -1,4 +1,4 @@
-# Looks for new quarterly results on BSE every half hour while companies file them, and adds
+# Looks for new quarterly results and annual reports on BSE every half hour, and adds
 # their figures to data/starter. The online app receives that folder and shows them, so it
 # stays up to date even when nobody has it open.
 name: New results
@@ -36,7 +36,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Add new quarterly results"
+            git commit -m "Add new results"
             git pull --rebase origin main
             git push
           fi

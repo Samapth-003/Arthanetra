@@ -46,6 +46,10 @@ def _run_worker(path: Path, args: list[str], deadline: float):
         return json.loads(out.read_text(encoding="utf-8"))
 
 
+def count_pages(path: Path, settings: Settings) -> int:
+    return _run_worker(path, ["count", "0"], time.monotonic() + settings.parser_timeout_seconds)
+
+
 def read_pdf(path: Path, settings: Settings) -> list[PageText]:
     check_signature(path, settings)
     deadline = time.monotonic() + settings.parser_timeout_seconds

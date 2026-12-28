@@ -16,7 +16,7 @@ from urllib.parse import urljoin, urlsplit
 import httpx
 
 from .config import Settings
-from .errors import BlockedSource, InvalidDocument
+from .errors import BlockedSource, InvalidDocument, TooLarge
 
 USER_AGENT = "report-reader/1.0 (local research tool)"
 _last_request: dict[str, float] = {}
@@ -44,6 +44,8 @@ def download_report(url: str, target: Path, settings: Settings, fetch=None) -> N
     fetch = fetch or download
     try:
         fetch(url, target, settings)
+    except TooLarge:
+        raise
     except (BlockedSource, InvalidDocument):
         pairs = (("/AttachLive/", "/AttachHis/"), ("/AttachHis/", "/AttachLive/"))
         other = next((url.replace(a, b) for a, b in pairs if a in url), None)
@@ -82,7 +84,7 @@ def download(url: str, target: Path, settings: Settings, transport: httpx.BaseTr
                                 raise InvalidDocument(f"The address did not return a {kind}.")
                             received += len(block)
                             if received > limit:
-                                raise InvalidDocument(
+                                raise TooLarge(
                                     f"The file is larger than the {settings.max_pdf_mb} MB limit.")
                             handle.write(block)
                     return

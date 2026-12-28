@@ -65,7 +65,8 @@ class Updater:
     def update_results(self) -> str:
         self.text = "Looking for new results on BSE."
         self.core.update_starter()
-        found = [f.symbol for f, status in self.core.fetch_new_results() if status == "imported"]
+        found = [f"{f.symbol} (annual report)" if f.filing_type == "annual_report" else f.symbol
+                 for f, status in self.core.fetch_new_results() if status == "imported"]
         more = f" New today: {', '.join(found)}." if found else ""
         return f"Last look for new results: {india_now():%d %b, %H:%M}.{more}"
 

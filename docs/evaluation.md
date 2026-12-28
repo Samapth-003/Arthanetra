@@ -76,6 +76,25 @@ taken out of a copy of the project. The collecting job then downloaded the filin
 with OCR and saved it in 53 seconds. All 23,295 figures in `data/starter` came out the same as before. The
 new results of January 2027 will be the first ones that arrive this way without a rehearsal.
 
+**New annual reports.** On 29 December the reports for 2025-26 of Infosys, HDFC Bank, SBI, Sun Pharma,
+Titan and Wipro were taken out of a copy, which then held only their older reports. All six were
+read again as new ones, in 24 to 109 seconds each. All 486 figures came out the same as before, and so did
+the sentiment, except for one neutral sentence of Titan. The collecting job also did it with HDFC Bank's
+real announcement, "Notice of the 32nd Annual General Meeting and Integrated Annual Report for FY 2025-26".
+
+| Given instead of the new annual report | Refused because |
+|---|---|
+| Infosys: its report for 2023-24 | A later one is stored |
+| Infosys: the report of TCS | Infosys is not named |
+| HDFC Bank: the report of HDFC Life | The figures do not fit |
+| HDFC Bank: its results for March, 32 pages | Too short |
+| Infosys and HDFC Bank: a newspaper notice and a letter about the meeting | Too short |
+| Infosys: the reports of two companies that are not in the app | Infosys is not named, or too short |
+
+The first version of the check of earlier figures held back eight correct figures, because SBI and Sun
+Pharma had restated the year before. So it now allows for restated years. No report of 2026-27 exists yet,
+and the wording of the announcements was known from a few examples only. The first real test is in 2027.
+
 **What is still missing:** the group's profit of Inox Wind, because the scan lost two rows.
 The quarters that are not in the app are listed in the README.
 

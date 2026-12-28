@@ -14,7 +14,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from .catalogue import get_company
@@ -23,16 +23,17 @@ from .db import AnswerCache, AuditEntry, BatchItem, Company, Database, Embedding
 from .errors import DuplicateReport, InvalidDocument, NotAvailable, NotFound
 from .extraction import ocr
 from .extraction.model import EMBEDDED_OCR, PageText, group_lines
-from .extraction.reader import assign_printed_pages, check_signature, read_pdf
+from .extraction.reader import assign_printed_pages, check_signature, count_pages, read_pdf
 from .extraction.results import belongs_to_another, looks_like_results, read_results, stated_quarter
 from .extraction.statements import FactCandidate, extract_facts, fiscal_year_of, match_title
 from .extraction.verify import check_issuer, is_synthetic, reporting_standard
 from .numbers import to_crore
-from .plausible import hold_back
+from .plausible import doubt_changed_rows, hold_back
 from .retrieval.chunk import chunk_pages
 
 FILING_TYPES = {"annual_report": "Annual report", "quarterly_results": "Quarterly results",
                 "annual_results": "Annual results"}
+SHORTEST_ANNUAL_REPORT = 100  # pages. Notices and results are shorter, and no report read so far has under 140.
 
 
 @dataclass
@@ -45,6 +46,7 @@ class ImportRequest:
     source_url: str | None = None
     file_name: str | None = None
     corrected_edition: bool = False
+    automatic: bool = False  # nobody checks it, so a document with a problem is refused instead of set aside
 
 
 def checksum_of(path: Path) -> str:
@@ -80,8 +82,10 @@ class Importer:
             symbol, profile, company_id = company.symbol, company.profile, company.id
             catalogue = [(c.symbol, c.name) for c in session.scalars(select(Company))]
 
-        pages = read_pdf(path, self.settings)
         quarterly = request.filing_type == "quarterly_results"
+        if request.automatic and not quarterly and count_pages(path, self.settings) < SHORTEST_ANNUAL_REPORT:
+            raise InvalidDocument("This document is too short for an annual report.")
+        pages = read_pdf(path, self.settings)
         pages, ocr_count, unread = self._read_scans(path, pages, quarterly)
         if quarterly:
             quarter = request.period_end or stated_quarter(pages)
@@ -96,6 +100,8 @@ class Importer:
                                       "probably the filing of another one.")
         else:
             facts = extract_facts(pages, profile, annual=True)
+            if request.automatic:
+                self._check_new_annual(company_id, facts)
         issuer = check_issuer(pages, symbol, catalogue)
         chunks = chunk_pages(pages)
 
@@ -115,6 +121,8 @@ class Importer:
                     problems.append(
                         f"Report {older.id} already covers this period. If this is a corrected "
                         "edition, release it as one. Otherwise delete it.")
+                if problems and request.automatic:
+                    raise InvalidDocument(" ".join(problems))
                 fiscal_year = fiscal_year_of(period_end, 12 if period_end and period_end.month == 3 else 3)
                 report = Report(
                     company_id=company_id, title="", filing_type=request.filing_type,
@@ -157,6 +165,21 @@ class Importer:
             session.add_all(_to_passage(c, report.company_id, report_id) for c in chunks)
         self.embed_report(report_id)
         return len(chunks)
+
+    def _check_new_annual(self, company_id: int, facts: list[FactCandidate]) -> None:
+        """Refuse a long document that is not the next annual report of this company."""
+        year = max((f.period_end for f in facts if f.period_end), default=None)
+        if year is None or len({f.metric_key for f in facts}) < 3:
+            raise InvalidDocument("No annual report with financial statements was found in this document.")
+        with self.database.session() as session:
+            newest = session.scalar(select(func.max(Report.period_end)).where(
+                Report.company_id == company_id, Report.filing_type == "annual_report",
+                Report.status.in_(("ready", "needs_review"))))
+            if newest and newest >= year:
+                raise InvalidDocument(f"The annual report for the year to {newest:%d %b %Y} is already stored.")
+            if doubt_changed_rows(session, company_id, facts):
+                raise InvalidDocument("The figures do not fit the earlier filings of this company, so this is "
+                                      "probably the report of another one.")
 
     def _yearly_figures(self, company_id: int, quarter: date) -> dict[str, dict[str, Decimal]]:
         """Figures of the last full year from the annual report, used to check the results table."""

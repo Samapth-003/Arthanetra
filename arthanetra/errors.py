@@ -23,6 +23,10 @@ class InvalidDocument(ArthanetraError):
     http_status = 422
 
 
+class TooLarge(InvalidDocument):
+    """Trying again does not help."""
+
+
 class DuplicateReport(ArthanetraError):
     code = "duplicate_report"
     http_status = 409

@@ -45,16 +45,18 @@ On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate
 | What | Where it comes from | When |
 |---|---|---|
 | Quarterly and yearly figures | Official filings on BSE. The figures come with the app in `data/starter`, each with its link and page | At the first start |
-| New quarterly results | BSE's announcements feed and the filing it points to | Every 30 minutes, on GitHub and in every open app |
+| New quarterly results and annual reports | BSE's announcements feed and the filing it points to | Every 30 minutes, on GitHub and in every open app |
 | Share prices | BSE's daily price files | While the app is open. The first time, one year can be compared after about a minute, and every day is there after about five |
 | Headlines | [GDELT](https://www.gdeltproject.org/), a free public news index | When you open a company |
-| The text of an annual report | The official filing | The first time you ask a question about that company |
+| The text of the latest annual report | The official filing | The first time you ask a question about that company |
 
 **BSE's feed holds only today's filings.** So GitHub looks at it every half hour from 09:37 to 23:53
 India time, every day ([new-results.yml](.github/workflows/new-results.yml)). It reads each new
 filing, checks it and saves the figures in `data/starter`. The online app and every copy on a
 computer fetch them from there while they are open, and show them without a restart.
 The results for January to March also hold the full year, so the yearly pages grow by themselves too.
+Annual reports follow, mostly from May to September. A new one renews the yearly figures, the
+sentiment of the report and the answers on the Ask page.
 Results are filed mostly from the middle of January, April, July and October, for about a month.
 
 ## The three pages
@@ -149,6 +151,10 @@ on a clean Windows computer, opens every page and keeps the pictures.
 - **New results are found only on the day they are filed**, because BSE's feed holds one day. If
   GitHub cannot read a filing on that day, it is missed. GitHub also stops scheduled work
   when nothing changes in the repository for 60 days. You can turn it on again under **Actions**.
+- **An annual report is found by the words of its announcement.** From May to September the app also
+  looks at announcements that say nothing, such as "General update". If a report is still missed, the
+  yearly figures come from the results for March, and Ask and the report sentiment keep using the
+  report before. You can add it with `python -m arthanetra import INFY report.pdf`.
 - **A figure that fails a check is left out.** A dash means that the app could not read or could not
   confirm it. About 2% of the main figures of the latest quarter are missing for this reason.
 - **Checked does not mean certain.** Compare a figure with its source page before you rely on it.

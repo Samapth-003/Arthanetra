@@ -252,8 +252,14 @@ class Arthanetra:
                 yield title, f"{report.status}. {report.status_note}".strip()
 
     def fetch_new_results(self):
-        """Look in BSE's feed for results that were filed today, and read them. Yields (filing, status)."""
-        return import_filings(self.importer, self.database, new_filings(self.settings))
+        """Look in BSE's feed for results and annual reports that were filed today, and read them.
+
+        Yields (filing, status).
+        """
+        for filing, status in import_filings(self.importer, self.database, new_filings(self.settings)):
+            if status == "imported" and filing.filing_type == "annual_report":
+                self.report_tone(filing.symbol)  # now, so that it is saved for the other copies of the app too
+            yield filing, status
 
     def skip_filings(self, urls: list[str]) -> None:
         remember(self.database, urls)

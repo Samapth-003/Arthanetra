@@ -15,10 +15,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from .db import TRUSTED, Fact, Report
+from .extraction.statements import FactCandidate
 
 NEGATIVE = "A cost cannot be below zero."
 OUT_OF_LINE = "Far from the usual size of this item for the company."
 WRONG_BEFORE_TAX = "Income less costs, or net profit plus tax, gives another profit before tax."
+CHANGED = "A figure in this row is far from the one in an earlier filing."
 WRONG_TAX = "Does not fit the profit before and after tax."
 
 # Items that move slowly. Other income, tax and provisions can jump, so they are not on this list.
@@ -144,3 +146,32 @@ def hold_back(session: Session, company_id: int) -> set[Report]:
         fact.value, fact.raw_value = -fact.value, -fact.raw_value
         changed.add(fact.report)
     return changed
+
+
+def doubt_changed_rows(session: Session, company_id: int, facts: list[FactCandidate]) -> bool:
+    """Compare a new annual report with what is already stored, before anybody relies on it.
+
+    The results for the new year were filed weeks earlier, and the report prints the year before as well.
+    If the newest year that can be compared has the other sign or is more than three times the stored
+    figure, or less than a third of it, the wrong row was probably read, and the whole row waits for a
+    review. Smaller differences are normal, because companies restate the year before, for example after
+    a merger. Returns True when no figure is close: then it is the report of another company.
+    """
+    stored: dict[tuple, list[Decimal]] = {}
+    for f in session.scalars(select(Fact).join(Report).where(
+            Fact.company_id == company_id, Fact.unit == "crore", Fact.value.is_not(None),
+            Fact.review_status.in_(TRUSTED), Report.superseded.is_(False),
+            Report.status.in_(("ready", "needs_review")))):
+        stored.setdefault((f.metric_key, f.scope, f.period_end, f.months), []).append(f.value)
+    close: list[bool] = []
+    newest: dict[tuple, bool] = {}
+    for f in sorted((f for f in facts if f.period_end), key=lambda f: f.period_end):
+        known = stored.get((f.metric_key, f.scope, f.period_end, f.months))
+        if known and f.unit == "crore" and f.value is not None:
+            close.append(any(_close(f.value, value, "0.15") for value in known))
+            newest[f.metric_key, f.scope] = any(
+                f.value == value or f.value * value > 0 and 1 <= 3 * f.value / value <= 9 for value in known)
+    for fact in facts:
+        if not newest.get((fact.metric_key, fact.scope), True):
+            fact.problems.append(CHANGED)
+    return len(close) >= 3 and not any(close)
