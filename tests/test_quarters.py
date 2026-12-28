@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import update
 
-from arthanetra import feeds, starter
+from arthanetra import cli, feeds, starter
 from arthanetra.changes import DOWN, FLAT, UP, change, quarters, short_label, tiny_label, years
 from arthanetra.db import Database, Report
 from arthanetra.errors import BlockedSource, InvalidDocument
@@ -374,6 +374,16 @@ def test_new_results_are_read_once(app):
         found = list(feeds.import_filings(app.importer, app.database, [filing, empty], fetch))
     assert found == [] and calls == [filing.url, empty.url]
     assert app.company_history("INFY").periods("consolidated", QUARTER)[0] == NOW
+
+
+@pytest.mark.parametrize("status,saved", [("imported", 1), ("failed", 0)])
+def test_the_evening_job_saves_only_new_figures(monkeypatch, status, saved):
+    filing = feeds.Filing("INFY", SOURCE, "Results", None)
+    service = SimpleNamespace(load_starter=lambda: 0, fetch_new_results=lambda: iter([(filing, status)]))
+    calls = []
+    monkeypatch.setattr(cli, "_service", lambda: service)
+    monkeypatch.setattr(cli, "cmd_save_starter", lambda _args: calls.append(1) or 0)
+    assert cli.main(["collect"]) == 0 and len(calls) == saved
 
 
 def test_a_failed_round_is_said_and_does_not_stop_the_app(app, monkeypatch):

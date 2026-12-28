@@ -16,13 +16,14 @@ from pathlib import Path
 from sqlalchemy import select
 
 from .config import Settings
-from .db import Company, Database, MarketDay, Price
+from .db import Company, Database, MarketDay, Price, india_now
 from .errors import InvalidDocument
 from .fetch import download
 
 SOURCE = "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_{day:%Y%m%d}_F_0000.CSV"
 ONE_YEAR = 365
 # Price after a split or bonus issue, as a share of the price before it.
+LONGEST_BREAK = 6  # days without trading. A longer gap means that price files are missing.
 _SPLITS = [Decimal(a) / b for a, b in ((2, 3), (1, 2), (2, 5), (1, 3), (1, 4), (1, 5), (1, 6), (1, 10))]
 
 
@@ -61,18 +62,22 @@ def read_price_file(path: Path, day: date, codes: dict[str, str]) -> dict[str, d
 
 
 def missing_days(database: Database, days: int = 380, today: date | None = None) -> list[date]:
-    """Weekdays whose price file was not read yet, newest first."""
-    today = today or date.today()
+    """Weekdays whose price file was not read yet: the last two weeks, then one day of every week, then the rest.
+
+    After a fresh start the changes over a month and a year are known within about a minute.
+    """
+    today = today or india_now().date()
     with database.session() as session:
         known = set(session.scalars(select(MarketDay.day)))
     every = (today - timedelta(days=back) for back in range(days + 1))
-    return [day for day in every if day.weekday() < 5 and day not in known]
+    days_left = [day for day in every if day.weekday() < 5 and day not in known]
+    return sorted(days_left, key=lambda day: 0 if (today - day).days <= 14 else 1 if day.weekday() == 2 else 2)
 
 
 def update_prices(database: Database, settings: Settings, days: int = 380, today: date | None = None,
                   fetch=download) -> Iterator[tuple[date, str]]:
-    """Read each missing weekday file, newest first. Yields (day, status) as it goes."""
-    today = today or date.today()
+    """Read each missing weekday file. Yields (day, status) as it goes."""
+    today = today or india_now().date()
     codes = scrip_codes(settings.seed_dir)
     with database.session() as session:
         ids = {c.symbol: c.id for c in session.scalars(select(Company))}
@@ -82,7 +87,7 @@ def update_prices(database: Database, settings: Settings, days: int = 380, today
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "prices.csv"
             try:
-                fetch(SOURCE.format(day=day), path, settings, starts_with=b"TradDt,", kind="price file")
+                fetch(SOURCE.format(day=day), path, settings, starts_with=b"TradDt,", kind="price file", pause=1.0)
             except InvalidDocument:  # a holiday, or a file that is not published yet
                 empty_in_a_row += 1
                 if empty_in_a_row > 6:
@@ -151,7 +156,9 @@ def adjusted(prices: list[Price], confirmed: dict[date, tuple[Decimal, str]] | N
     for i in range(len(prices) - 1, 0, -1):
         factors[i] = factor
         ratio = prices[i].open / prices[i - 1].close
-        if known := (confirmed or {}).get(prices[i].day):
+        known = next((known for day, known in (confirmed or {}).items() if prices[i - 1].day < day <= prices[i].day),
+                     None)
+        if known:
             last_event = last_event or prices[i].day
             factor *= known[0]
             notes.append(f"{known[1]} on {prices[i].day:%d %b %Y}. Earlier prices were scaled to match.")
@@ -160,6 +167,10 @@ def adjusted(prices: list[Price], confirmed: dict[date, tuple[Decimal, str]] | N
         # A single odd opening trade is not an event: the price must still be far away at the close.
         if any(Decimal("0.85") <= r <= Decimal("1.25") for r in (ratio, closing)):
             continue
+        if (prices[i].day - prices[i - 1].day).days > LONGEST_BREAK:
+            start = i
+            notes.append(f"The prices before {prices[i].day:%d %b %Y} are still being fetched.")
+            break
         last_event = last_event or prices[i].day
         match = next((s for s in _SPLITS if abs(ratio / s - 1) <= Decimal("0.035")), None)
         if match is None:

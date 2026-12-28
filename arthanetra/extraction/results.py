@@ -441,6 +441,8 @@ def name_row(row: Row, keys: tuple[str, ...], following: str = "") -> tuple[str,
                     score = 0.9 * weight  # a formula such as "(III + IV)" follows the name
                 if score >= 0.86 and (best is None or score > best[1]):
                     best = (key, score)
+    if best and best[0] == "bank_provisions" and skeleton(row.before).endswith("excludlng"):
+        return None  # "Total expenditure excluding" stands on the line above "provisions and contingencies"
     return best
 
 

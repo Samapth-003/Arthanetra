@@ -348,6 +348,36 @@ NSE's website forbids automatic collection in its terms, so the app does not use
 | Compare, Export | The list of companies shows all 91 side by side |
 | Formulas, volatility, volume, deepest fall | They took space and did not answer the question |
 
+### Checking one period against the others
+**Read:** `plausible.py` and `tests/test_plausible.py`
+
+The sums inside one filing cannot find every mistake. If OCR loses the decimal point in depreciation,
+nothing in that column has to add up to it. But the company's other quarters show that it is a
+hundred times too large. `find()` compares each cost with the **median** of the other periods, not the
+average, because one wrong value moves an average and hardly moves a median. It holds a cost back
+only if it is far off both as an amount and as a share of income. A company that doubles its
+sales also doubles its costs, and that is not a mistake.
+
+This check was added after every company page was compared with every period it can show: 1,768
+comparisons. It found about 40 wrong costs, taxes and provisions that the older checks had missed.
+
+### The dark theme
+The colours are in `ui/shared.py` and `.streamlit/config.toml`. The background is a very dark
+blue-grey, not black, and the text is soft white, because the strongest contrast tires the eyes. The
+text still has more than six times the brightness of the background, above the 4.5 that the web
+accessibility rules ask for. Green, red and grey have two versions: one for large bars and a
+lighter one for text. Buttons are blue, so that green only ever means "went up".
+
+### Online, for free
+Streamlit Community Cloud runs the app from the GitHub repository. Three things had to change:
+
+- **The host forgets files** when the app sleeps. So `missing_days()` in `market.py` first asks for
+  the last two weeks, then for one day of every week, and then for the rest. A year can be compared
+  after about a minute instead of five.
+- **Nobody may have the app open** on the day results come out. So GitHub Actions runs
+  `python -m arthanetra collect` every evening and saves new figures in `data/starter`.
+- **The computer stands in another country.** So `india_now()` in `db.py` gives the date in India.
+
 **Try it:** set `NEUTRAL` to 5 in `changes.py`, restart, and see how many companies turn grey on
 the first page. Then run the tests, and see which one notices.
 
@@ -359,6 +389,7 @@ the first page. Then run the tests, and see which one notices.
 |---|---|
 | Add an older filing | A row in `data/source_manifest.csv`, then `python -m arthanetra batch SYMBOL` |
 | Change what counts as "little changed" | `NEUTRAL` in `changes.py` |
+| Change a colour | `ui/shared.py`, and the same colour in `.streamlit/config.toml` |
 | Show another row on the company page | `ROWS` in `picture.py`, for a metric that is in `metrics.py` |
 | Fix a results table that is not read | A test in `tests/test_quarters.py` first, then the rule in `extraction/results.py` |
 | Add a metric | An entry in `METRICS` in `metrics.py`, a phrase in `SYNONYMS`, and a test |

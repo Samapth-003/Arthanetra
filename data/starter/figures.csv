@@ -829,7 +829,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 10,eps_basic,consolidated,2025-06-30,3,1.27,per_share,9,Basic EPS (Rs.),482.4,548.3,496.8,556.1,33.9,embedded_ocr
 10,eps_diluted,consolidated,2025-06-30,3,1.23,per_share,9,Diluted EPS (RS.),482.1,557.9,496.1,565.7,33.7,embedded_ocr
 10,finance_costs,consolidated,2025-06-30,3,828.81,million,9,(a) Finance costs,475.1,235.3,496.0,243.1,36.9,embedded_ocr
-10,profit_before_tax,consolidated,2025-06-30,3,1,million,9,VII Profit before tax (V-Vl=VII),465.6,329.7,469.5,337.5,22.3,embedded_ocr
 10,profit_for_year,consolidated,2025-06-30,3,1144.68,million,9,IX Profit for the period/ year (VII-Vlll=IX),465.4,407.3,496.2,414.6,23.4,embedded_ocr
 10,tax_expense,consolidated,2025-06-30,3,499.68,million,9,Total Income tax expense (VIII),471.8,386.6,495.9,393.9,35.2,embedded_ocr
 10,total_expenses,consolidated,2025-06-30,3,9786.57,million,9,Total expenses,465.5,292.1,496.9,299.4,36.0,embedded_ocr
@@ -838,11 +837,9 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 10,eps_diluted,consolidated,2026-03-31,3,3.44,per_share,9,Diluted EPS (RS.),400.2,557.9,414.8,565.7,33.7,embedded_ocr
 10,finance_costs,consolidated,2026-03-31,3,1335.77,million,9,(a) Finance costs,387.6,235.6,416.4,243.4,36.9,embedded_ocr
 10,other_income,consolidated,2026-03-31,3,78.24,million,9,II (d) Other income,398.1,197.2,416.7,205.0,26.1,embedded_ocr
-10,profit_before_tax,consolidated,2026-03-31,3,4,million,9,VII Profit before tax (V-Vl=VII),383.7,330.0,387.8,337.3,22.3,embedded_ocr
 10,profit_for_year,consolidated,2026-03-31,3,3202.37,million,9,IX Profit for the period/ year (VII-Vlll=IX),383.9,407.2,415.5,415.0,23.4,embedded_ocr
 10,revenue_from_operations,consolidated,2026-03-31,3,14594.22,million,9,Total revenue from operations,381.2,188.4,416.8,195.7,36.7,embedded_ocr
 10,tax_expense,consolidated,2026-03-31,3,1196.50,million,9,Total Income tax expense (VIII),384.1,386.6,415.3,393.9,35.2,embedded_ocr
-10,total_expenses,consolidated,2026-03-31,3,10,million,9,Total expenses,380.5,292.1,388.9,299.4,36.0,embedded_ocr
 10,total_income,consolidated,2026-03-31,3,14672.46,million,9,Ill Total income (1+11),380.9,207.3,416.3,214.6,25.2,embedded_ocr
 10,depreciation,consolidated,2026-06-30,3,350.60,million,9,"(e) Depreciation, amortization and impairment",315.5,273.0,337.4,280.8,36.4,embedded_ocr
 10,eps_basic,consolidated,2026-06-30,3,2.54,per_share,9,Basic EPS (Rs.),321.6,548.3,335.6,556.1,33.9,embedded_ocr
@@ -853,7 +850,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 10,profit_for_year,consolidated,2026-06-30,3,2313.98,million,9,IX Profit for the period/ year (VII-Vlll=IX),305.2,407.5,336.1,414.8,23.4,embedded_ocr
 10,revenue_from_operations,consolidated,2026-06-30,3,14296.91,million,9,Total revenue from operations,302.5,188.6,337.1,195.9,36.7,embedded_ocr
 10,tax_expense,consolidated,2026-06-30,3,932.73,million,9,Total Income tax expense (VIII),312.2,386.9,336.1,394.2,35.2,embedded_ocr
-10,total_expenses,consolidated,2026-06-30,3,90.46,million,9,Total expenses,312.6,292.1,337.1,299.4,36.0,embedded_ocr
 10,total_income,consolidated,2026-06-30,3,14337.18,million,9,Ill Total income (1+11),302.2,207.3,337.6,214.6,25.2,embedded_ocr
 10,depreciation,consolidated,2026-03-31,12,1249.99,million,9,"(e) Depreciation, amortization and impairment",550.5,273.3,579.0,281.1,36.4,embedded_ocr
 10,eps_basic,consolidated,2026-03-31,12,10.09,per_share,9,Basic EPS (Rs.),559.6,548.5,577.5,556.3,33.9,embedded_ocr
@@ -1152,7 +1148,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 13,profit_before_tax,consolidated,2026-09-30,3,9033,million,11,7 Profit before tax from continuing operations,284.6,299.1,301.5,306.7,45.3,ocr
 13,profit_for_year,consolidated,2026-09-30,3,6595,million,11,11 Profit after tax for the period/vear,283.8,368.6,301.5,375.8,44.0,ocr
 13,revenue_from_operations,consolidated,2026-09-30,3,76149,million,11,(a) Revenue from operations,284.6,187.1,302.8,194.7,51.6,ocr
-13,tax_expense,consolidated,2026-09-30,3,-38,million,17,Tax expenses,223.3,375.4,244.9,389.9,128.6,ocr
 13,total_expenses,consolidated,2026-09-30,3,67683,million,11,Total expenses,282.1,260.9,301.5,268.1,51.6,ocr
 13,total_income,consolidated,2026-09-30,3,76597,million,11,Total Income (a + b),282.1,199.4,301.9,206.6,52.0,ocr
 13,depreciation,consolidated,2025-09-30,6,4072,million,11,(f) Depreciation and amortisation expense,493.1,248.8,509.2,256.4,51.6,ocr
@@ -1173,7 +1168,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 13,profit_before_tax,consolidated,2026-09-30,6,17111,million,11,7 Profit before tax from continuing operations,437.3,299.4,456.7,306.7,45.3,ocr
 13,profit_for_year,consolidated,2026-09-30,6,12699,million,11,11 Profit after tax for the period/vear,436.9,368.6,456.7,375.8,44.0,ocr
 13,revenue_from_operations,consolidated,2026-09-30,6,145468,million,13,Revenue from operations,433.0,250.3,464.3,258.8,35.5,ocr
-13,tax_expense,consolidated,2026-09-30,6,-38,million,17,Tax expenses,403.4,375.9,423.7,389.0,128.6,ocr
 13,total_expenses,consolidated,2026-09-30,6,129537,million,11,Total expenses,432.6,261.3,457.2,268.5,51.6,ocr
 13,total_income,consolidated,2026-09-30,6,146395,million,11,Total Income (a + b),433.0,199.8,457.6,207.0,52.0,ocr
 13,depreciation,consolidated,2026-03-31,12,8260,million,11,(f) Depreciation and amortisation expense,546.4,249.1,562.5,256.7,51.6,ocr
@@ -3244,7 +3238,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 38,bank_total_liabilities,consolidated,2026-03-31,0,11795515889,thousand,277,kegÀue TOTAL,426.8,246.0,478.5,253.5,36.2,direct_text
 38,bank_interest_earned,consolidated,2025-03-31,12,713077088,thousand,278,Deep| ele Dee³e Interest earned,527.1,150.9,560.5,157.9,64.1,direct_text
 38,bank_interest_expended,consolidated,2025-03-31,12,465941808,thousand,278,J³e³e ekf eÀ³ee ie³ee y³eepe Interest expended,527.1,188.9,560.5,195.9,64.1,direct_text
-38,bank_net_profit,consolidated,2025-03-31,12,95521726,thousand,278,DeuhemeKb ³ekeÀe s keÀs enf le keÀe r keÀìelwee r keÀs heJt e & Je<e & keÀs euf ,530.4,235.0,560.5,242.0,64.1,direct_text
+38,bank_net_profit,consolidated,2025-03-31,12,95521726,thousand,278,DeuhemeKb ³ekeÀe s keÀs enf le keÀe r keÀìelwee r keÀs heJt e & Je<e & keÀs euf,530.4,235.0,560.5,242.0,64.1,direct_text
 38,bank_net_profit_group,consolidated,2025-03-31,12,95482800,thousand,278,Consolidated Net Profit/(Loss) for the year attributable,529.0,269.5,560.5,276.5,227.5,direct_text
 38,bank_operating_expenses,consolidated,2025-03-31,12,172099099,thousand,278,heejf ®eeueve J³e³e Operating expenses,527.1,197.9,560.5,204.9,64.1,direct_text
 38,bank_other_income,consolidated,2025-03-31,12,91047344,thousand,278,Dev³e Dee³e Other income,530.4,159.9,560.5,166.9,64.1,direct_text
@@ -3253,7 +3247,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 38,eps_basic,consolidated,2025-03-31,12,20.97,per_share,278,Òeelfe Me³s ej Dee³e (₹) (yeesmf ekeÀ Deejw [e³eu³eìt [s ) Earnings Per Share (B,545.4,427.3,560.5,434.3,64.1,direct_text
 38,bank_interest_earned,consolidated,2026-03-31,12,756132752,thousand,278,Deep| ele Dee³e Interest earned,454.1,150.9,487.6,157.9,64.1,direct_text
 38,bank_interest_expended,consolidated,2026-03-31,12,501394943,thousand,278,J³e³e ekf eÀ³ee ie³ee y³eepe Interest expended,454.1,188.9,487.6,195.9,64.1,direct_text
-38,bank_net_profit,consolidated,2026-03-31,12,103092470,thousand,278,DeuhemeKb ³ekeÀe s keÀs enf le keÀe r keÀìelwee r keÀs heJt e & Je<e & keÀs euf ,452.5,235.0,487.6,242.0,64.1,direct_text
+38,bank_net_profit,consolidated,2026-03-31,12,103092470,thousand,278,DeuhemeKb ³ekeÀe s keÀs enf le keÀe r keÀìelwee r keÀs heJt e & Je<e & keÀs euf,452.5,235.0,487.6,242.0,64.1,direct_text
 38,bank_net_profit_group,consolidated,2026-03-31,12,103062992,thousand,278,Consolidated Net Profit/(Loss) for the year attributable,452.5,269.5,487.6,276.5,227.5,direct_text
 38,bank_operating_expenses,consolidated,2026-03-31,12,182505544,thousand,278,heejf ®eeueve J³e³e Operating expenses,454.1,197.9,487.6,204.9,64.1,direct_text
 38,bank_other_income,consolidated,2026-03-31,12,100362868,thousand,278,Dev³e Dee³e Other income,454.1,159.9,487.6,166.9,64.1,direct_text
@@ -3268,8 +3262,8 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 38,bank_provisions,standalone,2025-03-31,12,71930897,thousand,152,He´eJeOeeve SJeb DeekeÀeqmcekeÀleeSb Provisions and Contingencies,522.3,224.9,559.3,231.9,60.8,direct_text
 38,bank_total_expenditure,standalone,2025-03-31,12,706009009,thousand,152,kegÀue TOTAL,518.5,235.3,559.3,242.3,60.8,direct_text
 38,bank_total_income,standalone,2025-03-31,12,798199208,thousand,152,kegÀue TOTAL,518.5,185.3,559.3,192.3,60.8,direct_text
-38,cash_flow_financing,standalone,2025-03-31,12,-772215,thousand,154,efJeÊehees<eCe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (meer) Net Cash ,526.7,150.6,558.6,157.6,66.3,direct_text
-38,cash_flow_investing,standalone,2025-03-31,12,-8208142,thousand,153,efveJesMe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (yeer) Net Cash Flow ,511.2,593.9,547.0,600.9,54.7,direct_text
+38,cash_flow_financing,standalone,2025-03-31,12,-772215,thousand,154,efJeÊehees<eCe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (meer) Net Cash,526.7,150.6,558.6,157.6,66.3,direct_text
+38,cash_flow_investing,standalone,2025-03-31,12,-8208142,thousand,153,efveJesMe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (yeer) Net Cash Flow,511.2,593.9,547.0,600.9,54.7,direct_text
 38,cash_flow_operating,standalone,2025-03-31,12,182418113,thousand,153,Net Cash Flow from Operating Activities (A),506.5,482.7,547.0,489.7,248.6,direct_text
 38,eps_basic,standalone,2025-03-31,12,20.25,per_share,152,he´efle Mes³ej Depe&ve (cetueYetle SJeb levegke=Àle) ₹ Earnings Per Share in ₹ (,541.8,405.0,559.3,412.0,60.8,direct_text
 38,bank_interest_earned,standalone,2026-03-31,12,751612687,thousand,152,Deefpe&le y³eepe Interest earned,449.6,164.3,490.4,171.3,61.7,direct_text
@@ -3280,8 +3274,8 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 38,bank_provisions,standalone,2026-03-31,12,65215786,thousand,152,He´eJeOeeve SJeb DeekeÀeqmcekeÀleeSb Provisions and Contingencies,453.4,224.9,490.4,231.9,60.8,direct_text
 38,bank_total_expenditure,standalone,2026-03-31,12,745083918,thousand,152,kegÀue TOTAL,449.6,235.3,490.4,242.3,60.8,direct_text
 38,bank_total_income,standalone,2026-03-31,12,850355443,thousand,152,kegÀue TOTAL,449.6,185.3,490.4,192.3,60.8,direct_text
-38,cash_flow_financing,standalone,2026-03-31,12,-57951344,thousand,154,efJeÊehees<eCe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (meer) Net Cash ,452.4,150.6,494.1,157.6,66.3,direct_text
-38,cash_flow_investing,standalone,2026-03-31,12,-2072583,thousand,153,efveJesMe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (yeer) Net Cash Flow ,446.6,593.9,482.4,600.9,54.7,direct_text
+38,cash_flow_financing,standalone,2026-03-31,12,-57951344,thousand,154,efJeÊehees<eCe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (meer) Net Cash,452.4,150.6,494.1,157.6,66.3,direct_text
+38,cash_flow_investing,standalone,2026-03-31,12,-2072583,thousand,153,efveJesMe ieefleefJeefOe³eeW mes efveJeue vekeÀoer he´Jeen (yeer) Net Cash Flow,446.6,593.9,482.4,600.9,54.7,direct_text
 38,cash_flow_operating,standalone,2026-03-31,12,46263420,thousand,153,Net Cash Flow from Operating Activities (A),445.5,482.7,482.4,489.7,248.6,direct_text
 38,eps_basic,standalone,2026-03-31,12,23.12,per_share,152,he´efle Mes³ej Depe&ve (cetueYetle SJeb levegke=Àle) ₹ Earnings Per Share in ₹ (,472.9,405.0,490.4,412.0,60.8,direct_text
 39,bank_interest_earned,consolidated,2025-09-30,3,1852148,lakh,3,1 Interest earned (a )+( b )+(c)+(d),637.6,148.9,668.6,157.7,25.5,ocr
@@ -3814,7 +3808,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 45,profit_before_tax,consolidated,2026-03-31,12,451727,million,2,Profit before tax,507.8,387.3,536.1,396.2,56.7,ocr
 45,profit_for_year,consolidated,2026-03-31,12,338228,million,2,Profit for the quarter /year,506.9,446.3,536.1,455.2,55.4,ocr
 45,revenue_from_operations,consolidated,2026-03-31,12,2109728,million,2,Revenue from operations,506.9,214.6,537.8,223.5,58.0,ocr
-45,tax_expense,consolidated,2026-03-31,12,35,million,29,Income tax expense,393.3,350.3,409.9,358.4,56.8,direct_text
 45,total_income,consolidated,2026-03-31,12,2109728,million,3,Total revenue,491.7,268.2,534.0,279.7,58.0,ocr
 45,eps_basic,standalone,2025-06-30,3,6.49,per_share,5,Basic,463.4,674.0,482.4,685.4,58.0,ocr
 45,eps_diluted,standalone,2025-06-30,3,6.26,per_share,5,Diluted,463.4,684.6,482.4,696.0,58.0,ocr
@@ -4491,7 +4484,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 54,eps_basic,consolidated,2026-03-31,12,21.73,per_share,4,"of tax expense) for the period, for the year to date and for",478.3,612.3,498.1,620.8,97.4,embedded_ocr
 54,bank_gross_npa_pct,standalone,2025-03-31,3,2.94,percent,2,(c) Percentage of Gross Non Performing Assets,390.2,631.4,412.7,639.3,91.6,embedded_ocr
 54,bank_interest_earned,standalone,2025-03-31,3,31002.04,crore,2,1 INTEREST EARNED {a)+{b)+{c)+{d),378.9,167.9,414.8,175.9,73.7,embedded_ocr
-54,bank_interest_expended,standalone,2025-03-31,3,21,crore,2,4 Interest Expended,377.9,244.8,385.6,252.7,72.7,embedded_ocr
 54,bank_net_npa_pct,standalone,2025-03-31,3,0.70,percent,2,{d) Percentage of Net Non Performing Assets,390.2,644.4,412.7,652.3,91.4,embedded_ocr
 54,bank_net_profit,standalone,2025-03-31,3,5002.66,crore,2,14 Net Profit{+)/ Loss(-) for the period (12-13),380.8,427.2,412.2,435.1,69.4,embedded_ocr
 54,bank_operating_expenses,standalone,2025-03-31,3,7509.01,crore,2,5 Operating Expenses {i)+{ii),382.7,254.8,412.9,262.7,72.7,embedded_ocr
@@ -6331,7 +6323,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 75,profit_before_tax,consolidated,2026-03-31,3,228,crore,9,VII Profil before tax (V-VI),312.4,316.7,321.6,321.8,44.6,embedded_ocr
 75,profit_for_year,consolidated,2026-03-31,3,174,crore,9,IX Profit for the period/ year (VII-VIII),313.4,360.8,321.7,366.6,46.0,embedded_ocr
 75,revenue_from_operations,consolidated,2026-03-31,3,7292,crore,9,I Revenue from operations I,307.7,158.9,320.8,164.7,47.1,embedded_ocr
-75,total_expenses,consolidated,2026-03-31,3,17406,crore,9,Total expenses,305.5,271.7,321.4,276.8,61.5,embedded_ocr
 75,depreciation,consolidated,2025-03-31,12,863,crore,9,Depreciation and amonisation expenses,537.0,233.0,545.5,238.8,61.5,embedded_ocr
 75,eps_basic,consolidated,2025-03-31,12,0.60,per_share,9,(a) Basic,537.4,616.8,548.0,622.6,68.0,embedded_ocr
 75,eps_diluted,consolidated,2025-03-31,12,0.58,per_share,9,(h) Diluted,537.4,624.4,548.0,630.2,68.3,embedded_ocr
@@ -6358,7 +6349,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 75,profit_before_tax,standalone,2025-03-31,3,649,crore,18,VII Profit before tax (V-VO,428.0,312.4,437.5,317.9,48.6,embedded_ocr
 75,profit_for_year,standalone,2025-03-31,3,575,crore,18,IX Profit ror the period/ year (VII-VIIJ),428.3,361.0,437.8,366.5,50.4,embedded_ocr
 75,revenue_from_operations,standalone,2025-03-31,3,2192,crore,18,I Revenue from operations,422.2,165.8,436.9,172.0,51.4,embedded_ocr
-75,total_expenses,standalone,2025-03-31,3,936,crore,18,Total expenses,427.6,263.0,437.5,269.2,66.2,embedded_ocr
 75,total_income,standalone,2025-03-31,3,2593,crore,18,Ill Total income (l+I(),422.6,182.8,437.1,188.3,49.3,embedded_ocr
 75,depreciation,standalone,2025-12-31,3,55,crore,18,Depreciation and amortisation expenses,372.2,223.0,378.1,229.2,66.2,embedded_ocr
 75,eps_basic,standalone,2025-12-31,3,0.72,per_share,18,(a) Basic,368.9,539.8,380.2,546.0,73.0,embedded_ocr
@@ -6378,7 +6368,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 75,profit_before_tax,standalone,2026-03-31,3,774,crore,18,VII Profit before tax (V-VO,311.0,312.8,320.5,318.3,48.6,embedded_ocr
 75,profit_for_year,standalone,2026-03-31,3,705,crore,18,IX Profit ror the period/ year (VII-VIIJ),311.3,361.4,320.8,366.9,50.4,embedded_ocr
 75,revenue_from_operations,standalone,2026-03-31,3,2953,crore,18,I Revenue from operations,305.2,166.1,319.8,172.3,51.4,embedded_ocr
-75,total_expenses,standalone,2026-03-31,3,716,crore,18,Total expenses,310.6,264.2,320.5,269.7,66.2,embedded_ocr
 75,total_income,standalone,2026-03-31,3,3490,crore,18,Ill Total income (l+I(),305.2,183.2,319.8,188.7,49.3,embedded_ocr
 75,depreciation,standalone,2025-03-31,12,97,crore,18,Depreciation and amortisation expenses,547.9,222.3,554.5,228.5,66.2,embedded_ocr
 75,finance_costs,standalone,2025-03-31,12,16,crore,18,Fina nee costs,548.4,214.0,554.2,220.2,66.2,embedded_ocr
@@ -6997,7 +6986,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 81,tax_expense,standalone,2026-03-31,12,1995.37,crore,5,Total Tax Expenses (i+ii),510.3,322.6,536.6,331.5,84.6,ocr
 81,total_expenses,standalone,2026-03-31,12,132519.62,crore,5,Total Expenses,502.3,253.0,536.6,261.4,84.6,ocr
 81,total_income,standalone,2026-03-31,12,141483.29,crore,5,Total Income,503.1,159.6,537.4,168.1,85.5,ocr
-82,depreciation,consolidated,2024-09-30,3,47423,crore,7,5. Depreciation and amortisation expenses,362.4,394.5,384.4,403.4,40.6,ocr
 82,finance_costs,consolidated,2024-09-30,3,1030.95,crore,7,4. Finance costs,357.8,382.2,384.4,391.1,40.2,ocr
 82,other_income,consolidated,2024-09-30,3,102.63,crore,7,b) Other income,363.3,202.4,384.8,211.3,38.9,ocr
 82,profit_before_tax,consolidated,2024-09-30,3,-386.02,crore,7,10. Profit/ (loss) before tax,358.6,488.7,384.4,497.6,38.9,ocr
@@ -7098,7 +7086,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 83,tax_expense,consolidated,2024-12-31,3,44.18,crore,15,11. Tax expense (net),370.5,512.5,389.1,521.4,40.6,ocr
 83,total_expenses,consolidated,2024-12-31,3,1661.53,crore,15,Total expenses,361.2,349.6,388.2,358.1,40.6,ocr
 83,total_income,consolidated,2024-12-31,3,2748.22,crore,15,Total income,362.0,222.7,389.5,231.6,41.0,ocr
-83,depreciation,consolidated,2025-09-30,3,31134,crore,15,5. Depreciation and amortisation expenses,306.2,403.4,328.2,412.4,41.9,ocr
 83,eps_basic,consolidated,2025-09-30,3,-0.04,per_share,16,Basic,308.7,147.2,330.7,158.7,50.3,ocr
 83,finance_costs,consolidated,2025-09-30,3,1042.58,crore,15,4. Fimance costs,301.9,391.1,327.7,400.1,41.4,ocr
 83,profit_before_tax,consolidated,2025-09-30,3,103.14,crore,15,10. Profit/ (loss) before tax,306.6,497.6,328.2,506.5,40.6,ocr
@@ -7109,7 +7096,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 83,total_income,consolidated,2025-09-30,3,3754.38,crore,15,Total income,301.1,222.7,328.2,231.6,41.0,ocr
 83,depreciation,consolidated,2025-12-31,3,464.59,crore,15,5. Depreciation and amortisation expenses,243.2,403.9,264.3,411.5,41.9,ocr
 83,eps_basic,consolidated,2025-12-31,3,0.12,per_share,16,Basic,250.4,148.5,266.4,158.2,50.3,ocr
-83,finance_costs,consolidated,2025-12-31,3,16916,crore,15,4. Fimance costs,242.7,391.1,264.7,400.1,41.4,ocr
 83,profit_before_tax,consolidated,2025-12-31,3,245.69,crore,15,10. Profit/ (loss) before tax,242.7,497.6,264.7,506.5,40.6,ocr
 83,profit_for_year,consolidated,2025-12-31,3,173.96,crore,15,12. Profit/ (loss) after tax,243.2,528.2,264.3,537.1,41.0,ocr
 83,revenue_from_operations,consolidated,2025-12-31,3,3994.03,crore,15,a) Revenue from operations,237.7,181.1,264.7,190.1,40.2,ocr
@@ -7367,7 +7353,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 86,depreciation,consolidated,2025-06-30,3,1810.36,crore,18,Depreciation and Amortisation Expense,436.4,450.0,467.7,461.5,101.5,ocr
 86,eps_basic,consolidated,2025-06-30,3,20.93,per_share,19,(a) Basic (),447.0,467.8,468.6,478.4,99.8,ocr
 86,eps_diluted,consolidated,2025-06-30,3,20.91,per_share,19,(b) Diluted (₹),447.0,480.1,468.1,490.7,100.2,ocr
-86,finance_costs,consolidated,2025-06-30,3,-816.23,crore,20,Finance Costs,427.5,418.9,455.0,429.1,118.0,ocr
 86,other_income,consolidated,2025-06-30,3,342.10,crore,18,2 Other Income,441.5,234.0,466.9,244.6,80.8,ocr
 86,profit_before_tax,consolidated,2025-06-30,3,3837.13,crore,18,9 Profit Before Tax,436.4,590.9,467.7,601.5,82.5,ocr
 86,profit_for_year,consolidated,2025-06-30,3,2770.63,crore,18,11 Net Profit For The Period (9-,436.9,668.6,467.7,679.2,81.6,ocr
@@ -7378,7 +7363,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 86,depreciation,consolidated,2026-03-31,3,2041.71,crore,18,Depreciation and Amortisation Expense,384.0,451.0,414.4,461.6,101.5,ocr
 86,eps_basic,consolidated,2026-03-31,3,27.96,per_share,19,(a) Basic (),394.6,467.7,416.1,478.3,99.8,ocr
 86,eps_diluted,consolidated,2026-03-31,3,27.93,per_share,19,(b) Diluted (₹),395.0,480.0,415.7,490.6,100.2,ocr
-86,finance_costs,consolidated,2026-03-31,3,-922.11,crore,20,Finance Costs,378.5,418.9,406.8,429.1,118.0,ocr
 86,other_income,consolidated,2026-03-31,3,227.54,crore,18,2 Other Income,389.1,234.2,414.9,244.4,80.8,ocr
 86,profit_before_tax,consolidated,2026-03-31,3,4960.41,crore,18,9 Profit Before Tax,384.4,591.1,414.9,601.7,82.5,ocr
 86,profit_for_year,consolidated,2026-03-31,3,3684.19,crore,18,11 Net Profit For The Period (9-,384.4,668.8,415.7,678.9,81.6,ocr
@@ -7389,7 +7373,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 86,depreciation,consolidated,2026-06-30,3,1988.35,crore,18,Depreciation and Amortisation Expense,332.4,450.8,362.4,461.4,101.5,ocr
 86,eps_basic,consolidated,2026-06-30,3,31.64,per_share,19,(a) Basic (),342.5,468.4,363.7,477.7,99.8,ocr
 86,eps_diluted,consolidated,2026-06-30,3,31.60,per_share,19,(b) Diluted (₹),342.5,480.7,363.3,490.1,100.2,ocr
-86,finance_costs,consolidated,2026-06-30,3,-918.90,crore,20,Finance Costs,329.4,418.9,357.3,429.1,118.0,ocr
 86,other_income,consolidated,2026-06-30,3,305.15,crore,18,2 Other Income,337.5,233.9,362.4,244.5,80.8,ocr
 86,profit_before_tax,consolidated,2026-06-30,3,5183.12,crore,18,9 Profit Before Tax,332.4,590.8,363.3,601.4,82.5,ocr
 86,profit_for_year,consolidated,2026-06-30,3,3846.28,crore,18,11 Net Profit For The Period (9-,332.4,668.9,363.7,679.1,81.6,ocr
@@ -7400,7 +7383,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 86,depreciation,consolidated,2026-03-31,12,7725.94,crore,18,Depreciation and Amortisation Expense,491.0,450.3,521.9,461.7,101.5,ocr
 86,eps_basic,consolidated,2026-03-31,12,73.28,per_share,19,(a) Basic (),502.0,467.5,523.1,478.1,99.8,ocr
 86,eps_diluted,consolidated,2026-03-31,12,73.20,per_share,19,(b) Diluted (₹),502.4,480.6,522.7,490.0,100.2,ocr
-86,finance_costs,consolidated,2026-03-31,12,-3539.92,crore,20,Finance Costs,471.1,418.5,503.2,429.1,118.0,ocr
 86,other_income,consolidated,2026-03-31,12,1180.12,crore,18,2 Other Income,490.6,233.4,521.0,245.3,80.8,ocr
 86,profit_before_tax,consolidated,2026-03-31,12,14482.48,crore,18,9 Profit Before Tax,487.6,590.3,522.3,601.8,82.5,ocr
 86,profit_for_year,consolidated,2026-03-31,12,10310.02,crore,18,11 Net Profit For The Period (9-,488.4,668.9,522.7,679.0,81.6,ocr
@@ -8420,7 +8402,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 98,depreciation,consolidated,2026-06-30,3,2337,crore,15,Depreciation and amortization expense,327.3,255.5,348.5,266.5,63.4,ocr
 98,eps_basic,consolidated,2026-06-30,3,31.58,per_share,15,Basic (),326.9,650.6,348.5,662.9,69.8,ocr
 98,eps_diluted,consolidated,2026-06-30,3,31.51,per_share,15,Diluted (天),327.3,659.5,348.5,670.6,69.4,ocr
-98,finance_costs,consolidated,2026-06-30,3,-966,crore,16,Finance cost,352.7,316.2,372.1,327.6,59.2,ocr
 98,other_income,consolidated,2026-06-30,3,1057,crore,15,Other income,327.3,168.1,348.9,179.1,63.4,ocr
 98,profit_before_tax,consolidated,2026-06-30,3,9393,crore,16,Profit/ (loss) before tax,349.7,359.9,371.3,370.9,59.6,ocr
 98,profit_for_year,consolidated,2026-06-30,3,7013,crore,15,Profit/ (loss) for the period,327.3,380.3,348.9,390.9,63.0,ocr
@@ -8430,7 +8411,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 98,depreciation,consolidated,2026-09-30,3,2524,crore,15,Depreciation and amortization expense,280.8,254.6,302.8,267.0,63.4,ocr
 98,eps_basic,consolidated,2026-09-30,3,3.93,per_share,15,Basic (),280.8,650.6,302.4,662.9,69.8,ocr
 98,eps_diluted,consolidated,2026-09-30,3,33.85,per_share,15,Diluted (天),281.2,659.5,301.9,670.6,69.4,ocr
-98,finance_costs,consolidated,2026-09-30,3,-933,crore,16,Finance cost,305.8,315.3,326.1,328.1,59.2,ocr
 98,other_income,consolidated,2026-09-30,3,943,crore,15,Other income,285.9,167.6,302.8,179.1,63.4,ocr
 98,profit_before_tax,consolidated,2026-09-30,3,10594,crore,16,Profit/ (loss) before tax,299.8,359.9,324.8,370.5,59.6,ocr
 98,profit_for_year,consolidated,2026-09-30,3,7533,crore,15,Profit/ (loss) for the period,281.2,380.3,302.4,390.9,63.0,ocr
@@ -9133,7 +9113,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,consolidated,2025-03-31,3,36647.64,crore,13,5 Operating expenses (g)+(h)+(i),406.2,356.1,450.2,367.5,47.0,ocr
 106,bank_other_income,consolidated,2025-03-31,3,31360.85,crore,13,2 Other income (e)+(f),407.1,292.0,450.2,302.2,46.1,ocr
 106,bank_profit_before_tax,consolidated,2025-03-31,3,19143.00,crore,13,(10)+(11),406.2,548.8,449.4,559.0,66.9,ocr
-106,bank_provisions,consolidated,2025-03-31,3,59694.96,crore,13,PROVISIONS AND CONTINGENCIES (4)+(5),405.8,431.2,450.2,442.7,66.0,ocr
+106,bank_provisions,consolidated,2025-03-31,3,940.13,crore,13,8 Provisions (other than tax) and contingencies,418.5,463.5,449.4,474.1,46.1,ocr
 106,bank_total_income,consolidated,2025-03-31,3,79747.77,crore,13,3 TOTAL INCOME (1)+(2),405.8,334.0,450.2,345.5,46.1,ocr
 106,eps_basic,consolidated,2025-03-31,3,19.11,per_share,13,"items, net of tax expense (in )",423.2,709.6,449.4,720.2,66.0,ocr
 106,eps_diluted,consolidated,2025-03-31,3,18.84,per_share,13,items. net of tax expense (in ₹) & Co.,423.2,730.4,449.4,741.0,66.0,ocr
@@ -9143,7 +9123,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,consolidated,2025-12-31,3,34507.18,crore,13,5 Operating expenses (g)+(h)+(i),346.1,356.1,390.1,367.5,47.0,ocr
 106,bank_other_income,consolidated,2025-12-31,3,28418.24,crore,13,2 Other income (e)+(f),346.6,291.6,390.1,303.0,46.1,ocr
 106,bank_profit_before_tax,consolidated,2025-12-31,3,17823.86,crore,13,(10)+(11),345.7,547.9,389.3,559.4,66.9,ocr
-106,bank_provisions,consolidated,2025-12-31,3,56381.50,crore,13,PROVISIONS AND CONTINGENCIES (4)+(5),345.3,431.2,389.7,442.7,66.0,ocr
+106,bank_provisions,consolidated,2025-12-31,3,2646.52,crore,13,8 Provisions (other than tax) and contingencies,350.4,463.5,389.3,474.9,46.1,ocr
 106,bank_total_income,consolidated,2025-12-31,3,76782.08,crore,13,3 TOTAL INCOME (1)+(2),345.3,334.0,390.1,345.5,46.1,ocr
 106,eps_basic,consolidated,2025-12-31,3,17.54,per_share,13,"items, net of tax expense (in )",362.2,709.2,389.3,721.1,66.0,ocr
 106,eps_diluted,consolidated,2025-12-31,3,17.29,per_share,13,items. net of tax expense (in ₹) & Co.,362.2,729.6,389.3,741.9,66.0,ocr
@@ -9153,7 +9133,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,consolidated,2026-03-31,3,41561.97,crore,13,5 Operating expenses (g)+(h)+(i),272.5,356.5,315.7,368.0,47.0,ocr
 106,bank_other_income,consolidated,2026-03-31,3,35019.91,crore,13,2 Other income (e)+(f),272.9,292.4,315.7,302.6,46.1,ocr
 106,bank_profit_before_tax,consolidated,2026-03-31,3,20812.98,crore,13,(10)+(11),272.1,548.3,315.7,559.8,66.9,ocr
-106,bank_provisions,consolidated,2026-03-31,3,63608.78,crore,13,PROVISIONS AND CONTINGENCIES (4)+(5),271.7,431.6,316.5,443.1,66.0,ocr
+106,bank_provisions,consolidated,2026-03-31,3,260.67,crore,13,8 Provisions (other than tax) and contingencies,284.8,463.9,315.2,474.5,46.1,ocr
 106,bank_total_income,consolidated,2026-03-31,3,84613.66,crore,13,3 TOTAL INCOME (1)+(2),271.7,334.4,316.1,345.9,46.1,ocr
 106,eps_basic,consolidated,2026-03-31,3,20.62,per_share,13,"items, net of tax expense (in )",288.6,709.6,315.7,721.5,66.0,ocr
 106,eps_diluted,consolidated,2026-03-31,3,20.36,per_share,13,items. net of tax expense (in ₹) & Co.,288.2,730.0,315.7,741.9,66.0,ocr
@@ -9163,7 +9143,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,consolidated,2025-03-31,12,127799.98,crore,13,5 Operating expenses (g)+(h)+(i),517.5,356.5,564.1,366.7,47.0,ocr
 106,bank_other_income,consolidated,2025-03-31,12,108255.47,crore,13,2 Other income (e)+(f),517.9,292.0,564.5,302.2,46.1,ocr
 106,bank_profit_before_tax,consolidated,2025-03-31,12,73004.21,crore,13,(10)+(11),520.5,547.5,563.6,559.0,66.9,ocr
-106,bank_provisions,consolidated,2025-03-31,12,216827.63,crore,13,PROVISIONS AND CONTINGENCIES (4)+(5),515.8,430.8,564.5,442.2,66.0,ocr
+106,bank_provisions,consolidated,2025-03-31,12,4905.76,crore,13,8 Provisions (other than tax) and contingencies,526.4,463.0,564.9,474.5,46.1,ocr
 106,bank_total_income,consolidated,2025-03-31,12,294586.94,crore,13,3 TOTAL INCOME (1)+(2),516.2,333.6,565.3,345.0,46.1,ocr
 106,eps_basic,consolidated,2025-03-31,12,72.41,per_share,13,"items, net of tax expense (in )",537.4,708.8,564.1,720.7,66.0,ocr
 106,eps_diluted,consolidated,2025-03-31,12,71.14,per_share,13,items. net of tax expense (in ₹) & Co.,537.4,729.1,564.9,741.5,66.0,ocr
@@ -9182,7 +9162,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,standalone,2025-03-31,3,10788.76,crore,3,5. Operating expenses (e)+(f),405.6,348.9,450.8,362.0,40.6,ocr
 106,bank_other_income,standalone,2025-03-31,3,7260.07,crore,3,2. Other income,410.2,316.2,450.8,329.3,40.2,ocr
 106,bank_profit_before_tax,standalone,2025-03-31,3,16773.55,crore,3,EXCEPTIONAL ITEMS AND TAX (7)-(8),406.0,446.5,450.0,458.4,65.1,ocr
-106,bank_provisions,standalone,2025-03-31,3,32026.62,crore,3,PROVISIONS AND CONTINGENCIES (4)+(5),404.7,392.6,450.0,404.0,66.0,ocr
+106,bank_provisions,standalone,2025-03-31,3,890.70,crore,3,8. Provisions (other than tax) and contingencies,417.4,425.3,450.4,437.1,39.8,ocr
 106,bank_total_income,standalone,2025-03-31,3,49690.87,crore,3,3. TOTAL INCOME (1)+(2),405.1,327.6,450.4,339.5,40.2,ocr
 106,eps_basic,standalone,2025-03-31,3,17.87,per_share,3,expense (in ₹),422.1,671.0,450.4,684.6,107.8,ocr
 106,eps_diluted,standalone,2025-03-31,3,17.60,per_share,3,expense (in ₹),422.5,703.3,450.0,715.6,108.3,ocr
@@ -9192,7 +9172,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,standalone,2025-12-31,3,11944.44,crore,3,5. Operating expenses (e)+(f),344.7,349.7,388.6,361.6,40.6,ocr
 106,bank_other_income,standalone,2025-12-31,3,7368.16,crore,3,2. Other income,348.9,317.0,388.6,328.9,40.2,ocr
 106,bank_profit_before_tax,standalone,2025-12-31,3,14800.38,crore,3,EXCEPTIONAL ITEMS AND TAX (7)-(8),344.2,446.5,388.2,458.4,65.1,ocr
-106,bank_provisions,standalone,2025-12-31,3,31978.04,crore,3,PROVISIONS AND CONTINGENCIES (4)+(5),343.4,392.6,388.6,404.5,66.0,ocr
+106,bank_provisions,standalone,2025-12-31,3,2555.58,crore,3,8. Provisions (other than tax) and contingencies,348.5,424.4,388.2,437.6,39.8,ocr
 106,bank_total_income,standalone,2025-12-31,3,49334.00,crore,3,3. TOTAL INCOME (1)+(2),343.8,327.6,388.6,339.5,40.2,ocr
 106,eps_basic,standalone,2025-12-31,3,15.84,per_share,3,expense (in ₹),360.3,671.0,389.1,684.6,107.8,ocr
 106,eps_diluted,standalone,2025-12-31,3,15.62,per_share,3,expense (in ₹),360.3,702.8,388.6,716.4,108.3,ocr
@@ -9202,7 +9182,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,standalone,2026-03-31,3,12088.95,crore,3,5. Operating expenses (e)+(f),282.9,349.7,327.3,361.6,40.6,ocr
 106,bank_other_income,standalone,2026-03-31,3,7308.99,crore,3,2. Other income,287.6,317.0,327.3,328.9,40.2,ocr
 106,bank_profit_before_tax,standalone,2026-03-31,3,18102.95,crore,3,EXCEPTIONAL ITEMS AND TAX (7)-(8),282.5,446.9,326.9,458.8,65.1,ocr
-106,bank_provisions,standalone,2026-03-31,3,32385.27,crore,3,PROVISIONS AND CONTINGENCIES (4)+(5),281.6,393.0,326.9,404.9,66.0,ocr
+106,bank_provisions,standalone,2026-03-31,3,96.16,crore,3,8. Provisions (other than tax) and contingencies,299.0,425.3,327.7,437.6,39.8,ocr
 106,bank_total_income,standalone,2026-03-31,3,50584.38,crore,3,3. TOTAL INCOME (1)+(2),282.1,328.1,327.3,339.5,40.2,ocr
 106,eps_basic,standalone,2026-03-31,3,19.15,per_share,3,expense (in ₹),299.4,671.8,327.3,684.2,107.8,ocr
 106,eps_diluted,standalone,2026-03-31,3,18.90,per_share,3,expense (in ₹),298.1,702.8,326.9,716.4,108.3,ocr
@@ -9212,7 +9192,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 106,bank_operating_expenses,standalone,2025-03-31,12,42372.32,crore,3,5. Operating expenses (e)+(f),523.5,349.3,567.1,361.2,40.6,ocr
 106,bank_other_income,standalone,2025-03-31,12,28506.70,crore,3,2. Other income,523.1,316.2,566.7,328.1,40.2,ocr
 106,bank_profit_before_tax,standalone,2025-03-31,12,62616.20,crore,3,EXCEPTIONAL ITEMS AND TAX (7)-(8),523.1,446.5,566.7,457.9,65.1,ocr
-106,bank_provisions,standalone,2025-03-31,12,124471.66,crore,3,PROVISIONS AND CONTINGENCIES (4)+(5),517.2,392.2,567.5,404.9,66.0,ocr
+106,bank_provisions,standalone,2025-03-31,12,4682.62,crore,3,8. Provisions (other than tax) and contingencies,528.6,425.3,567.1,437.1,39.8,ocr
 106,bank_total_income,standalone,2025-03-31,12,191770.48,crore,3,3. TOTAL INCOME (1)+(2),518.0,327.6,567.5,339.1,40.2,ocr
 106,eps_basic,standalone,2025-03-31,12,67.01,per_share,3,expense (in ₹),538.8,670.6,567.5,684.2,107.8,ocr
 106,eps_diluted,standalone,2025-03-31,12,65.89,per_share,3,expense (in ₹),538.8,702.4,567.5,716.0,108.3,ocr
@@ -10347,7 +10327,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 118,bank_net_profit,standalone,2025-03-31,3,-223599,lakh,18,14. Net Profit (+) / Loss (-) for the period (12-13),410.5,439.0,445.6,451.0,46.5,ocr
 118,bank_operating_expenses,standalone,2025-03-31,3,422965,lakh,18,5. Operating Expenses (i)+(ii),414.3,275.3,443.9,287.3,49.5,ocr
 118,bank_other_income,standalone,2025-03-31,3,70880,lakh,18,2. Other Income,418.5,242.1,443.9,254.5,48.7,ocr
-118,bank_profit_before_tax,standalone,2025-03-31,3,361474,lakh,21,Net Profit before tax,528.2,399.0,549.9,405.5,77.3,embedded_ocr
 118,bank_provisions,standalone,2025-03-31,3,241657,lakh,18,8. Provisions (other than tax) and Contingencies,413.4,350.8,443.9,362.7,49.1,ocr
 118,bank_total_income,standalone,2025-03-31,3,1134265,lakh,18,3. Total Income (1+2),409.6,253.2,443.5,265.1,49.5,ocr
 118,eps_basic,standalone,2025-03-31,3,-28.71,per_share,18,(not annualized),416.4,545.6,446.0,559.2,64.3,ocr
@@ -10370,7 +10349,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 118,bank_net_profit,standalone,2026-03-31,3,53271,lakh,18,14. Net Profit (+) / Loss (-) for the period (12-13),296.6,439.0,322.9,451.0,46.5,ocr
 118,bank_operating_expenses,standalone,2026-03-31,3,386254,lakh,18,5. Operating Expenses (i)+(ii),293.7,275.8,324.1,287.7,49.5,ocr
 118,bank_other_income,standalone,2026-03-31,3,170635,lakh,18,2. Other Income,294.5,243.4,323.7,254.0,48.7,ocr
-118,bank_profit_before_tax,standalone,2026-03-31,3,21816,lakh,21,Net Profit before tax,332.2,400.9,350.2,407.4,77.3,embedded_ocr
 118,bank_provisions,standalone,2026-03-31,3,148434,lakh,18,8. Provisions (other than tax) and Contingencies,294.1,351.2,323.7,363.1,49.1,ocr
 118,bank_total_income,standalone,2026-03-31,3,1271177,lakh,18,3. Total Income (1+2),290.3,253.6,324.1,265.1,49.5,ocr
 118,eps_basic,standalone,2026-03-31,3,6.84,per_share,18,(not annualized),302.1,546.0,323.3,558.4,64.3,ocr
@@ -10968,7 +10946,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 127,other_income,consolidated,2025-09-30,3,4329,lakh,14,b) Other Income,486.7,164.1,512.3,177.3,81.6,ocr
 127,profit_before_tax,consolidated,2025-09-30,3,16940,lakh,14,5 Profit from ordinary activities before tax (3-4),482.6,410.8,512.3,424.0,68.6,ocr
 127,revenue_from_operations,consolidated,2025-09-30,3,111918,lakh,14,a) Revenue from operation (Net of reversal & taxes),476.1,152.6,511.8,165.4,81.2,ocr
-127,total_expenses,consolidated,2025-09-30,3,93.37,lakh,14,Total Expenses (a to h),481.8,323.8,511.8,337.0,79.6,ocr
 127,eps_basic,consolidated,2026-06-30,3,0.37,per_share,16,18 Basic & Diluted Earnings per share (),418.4,344.3,440.1,357.9,63.8,ocr
 127,finance_costs,consolidated,2026-06-30,3,5678,lakh,14,f) Finance costs,418.5,284.7,446.1,299.1,80.0,ocr
 127,other_income,consolidated,2026-06-30,3,5760,lakh,14,b) Other Income,419.3,164.2,445.3,177.8,81.6,ocr
@@ -10977,7 +10954,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 127,finance_costs,consolidated,2026-09-30,3,6329,lakh,14,f) Finance costs,352.7,285.2,378.7,298.4,80.0,ocr
 127,other_income,consolidated,2026-09-30,3,2345,lakh,14,b) Other Income,352.7,164.7,378.7,177.8,81.6,ocr
 127,revenue_from_operations,consolidated,2026-09-30,3,135430,lakh,14,a) Revenue from operation (Net of reversal & taxes),342.6,152.7,378.3,165.5,81.2,ocr
-127,depreciation,consolidated,2025-09-30,6,9.9646,lakh,14,g) Depreciation and amortization expense,621.0,298.5,648.2,312.9,79.6,ocr
 127,eps_basic,consolidated,2025-09-30,6,1.26,per_share,16,18 Basic & Diluted Earnings per share (),620.6,345.9,641.1,358.3,63.8,ocr
 127,finance_costs,consolidated,2025-09-30,6,8460,lakh,14,f) Finance costs,621.4,284.9,647.4,298.5,80.0,ocr
 127,other_income,consolidated,2025-09-30,6,7961,lakh,14,b) Other Income,621.4,164.0,646.2,177.2,81.6,ocr
@@ -12905,7 +12881,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 149,tax_expense,consolidated,2026-03-31,12,1015.30,crore,5,Total tax expenses (a+b),541.7,330.9,567.1,339.8,60.9,ocr
 149,total_expenses,consolidated,2026-03-31,12,13890.35,crore,5,Total expenses,539.2,274.9,567.1,283.8,60.9,ocr
 149,total_income,consolidated,2026-03-31,12,17917.03,crore,5,(III) Total income (I+II),539.2,202.4,567.1,211.3,43.1,ocr
-149,depreciation,standalone,2025-09-30,3,4934,crore,12,"(f) Depreciation, amortisation and impainnent",407.7,275.3,426.3,284.2,58.8,ocr
 149,eps_basic,standalone,2025-09-30,3,2.91,per_share,12,(a) Basic (),409.4,516.3,427.5,525.6,57.1,ocr
 149,eps_diluted,standalone,2025-09-30,3,2.90,per_share,12,(b) Diluted (),408.9,523.9,428.4,534.5,57.5,ocr
 149,finance_costs,standalone,2025-09-30,3,1634.28,crore,12,(a) Finance costs,400.5,226.1,426.3,234.6,58.8,ocr
@@ -13827,7 +13802,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 159,eps_diluted,standalone,2025-09-30,6,224.58,per_share,2,Diluted (INR),497.1,643.4,522.5,654.0,64.6,ocr
 159,finance_costs,standalone,2025-09-30,6,1040,million,2,Finance costs,498.8,326.8,520.8,337.8,52.8,ocr
 159,other_income,standalone,2025-09-30,6,28540,million,2,II Other income,494.6,241.6,520.4,251.8,39.3,ocr
-159,profit_before_tax,standalone,2025-09-30,6,916,million,2,V Profit before tax (III-IV),495.5,384.5,521.2,394.6,40.1,ocr
 159,profit_for_year,standalone,2025-09-30,6,70609,million,2,VII Profit for the period/year (V-VI),496.3,441.2,521.2,451.4,37.6,ocr
 159,revenue_from_operations,standalone,2025-09-30,6,809253,million,2,I Total revenue from operations,491.2,231.9,520.4,242.0,40.5,ocr
 159,tax_expense,standalone,2025-09-30,6,21360,million,2,VI Total tax expense,495.9,422.2,521.2,432.8,38.4,ocr
@@ -18857,7 +18831,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 213,profit_before_tax,consolidated,2025-12-31,3,42271.6,million,18,VII Profit/ (loss) before tax (V-VI),374.2,307.6,400.4,314.2,31.7,embedded_ocr
 213,profit_for_year,consolidated,2025-12-31,3,33811.7,million,18,XI Net Profit/ (loss) after taxes and share of profit I (loss) of associates and,374.1,365.6,400.2,372.2,31.5,embedded_ocr
 213,revenue_from_operations,consolidated,2025-12-31,3,155205.4,million,18,Total revenue from operations (I),371.2,159.1,401.4,165.7,50.2,embedded_ocr
-213,tax_expense,consolidated,2025-12-31,3,114764,million,18,VIII (i) Tax expense/(credit),374.6,317.8,400.4,324.5,31.7,embedded_ocr
 213,total_expenses,consolidated,2025-12-31,3,113827.4,million,18,Total expenses (IV),370.8,277.5,400.9,284.1,49.6,embedded_ocr
 213,total_income,consolidated,2025-12-31,3,160993.8,million,18,Ill Total income (1+11),371.2,178.7,400.8,185.3,32.4,embedded_ocr
 213,depreciation,consolidated,2026-03-31,3,7754.7,million,18,Depreciation and amortisation expense,325.9,248.3,348.7,255.0,49.9,embedded_ocr
@@ -18868,7 +18841,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 213,profit_before_tax,consolidated,2026-03-31,3,35513.4,million,18,VII Profit/ (loss) before tax (V-VI),322.1,307.6,348.4,314.2,31.7,embedded_ocr
 213,profit_for_year,consolidated,2026-03-31,3,27096.6,million,18,XI Net Profit/ (loss) after taxes and share of profit I (loss) of associates and,321.8,365.6,347.9,372.2,31.5,embedded_ocr
 213,revenue_from_operations,consolidated,2026-03-31,3,146117.9,million,18,Total revenue from operations (I),319.0,158.9,349.0,165.5,50.2,embedded_ocr
-213,tax_expense,consolidated,2026-03-31,3,79094,million,18,VIII (i) Tax expense/(credit),325.5,317.8,348.0,324.5,31.7,embedded_ocr
 213,total_expenses,consolidated,2026-03-31,3,115189.5,million,18,Total expenses (IV),318.4,277.7,348.6,284.3,49.6,embedded_ocr
 213,total_income,consolidated,2026-03-31,3,150702.9,million,18,Ill Total income (1+11),319.0,178.7,348.8,185.3,32.4,embedded_ocr
 213,depreciation,consolidated,2025-03-31,12,25753.9,million,18,Depreciation and amortisation expense,546.8,248.8,573.5,255.5,49.9,embedded_ocr
@@ -19527,7 +19499,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 220,profit_before_tax,standalone,2025-03-31,3,358.79,crore,7,Profit before Tax,425.2,433.1,446.5,439.9,44.5,embedded_ocr
 220,profit_for_year,standalone,2025-03-31,3,276.90,crore,7,Net Profit after Tax (A),425.2,500.3,446.5,507.1,44.5,embedded_ocr
 220,revenue_from_operations,standalone,2025-03-31,3,3354.16,crore,7,Revenue from Operations,420.9,257.4,446.5,264.2,44.0,embedded_ocr
-220,tax_expense,standalone,2025-03-31,3,-81.89,crore,7,Total Tax Expense (Net),426.1,484.0,449.4,490.8,44.1,embedded_ocr
+220,tax_expense,standalone,2025-03-31,3,81.89,crore,7,Total Tax Expense (Net),426.1,484.0,449.4,490.8,44.1,embedded_ocr
 220,total_expenses,standalone,2025-03-31,3,3090.78,crore,7,Total Expenses,421.4,389.4,446.5,396.2,44.1,embedded_ocr
 220,total_income,standalone,2025-03-31,3,3369.37,crore,7,Total Income,420.9,287.2,446.5,294.0,43.6,embedded_ocr
 220,depreciation,standalone,2025-12-31,3,59.06,crore,7,Depreciation and amortisation expense,375.3,362.0,392.7,368.8,44.0,embedded_ocr
@@ -19538,7 +19510,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 220,profit_before_tax,standalone,2025-12-31,3,435.20,crore,7,Profit before Tax,371.5,433.1,393.2,439.9,44.5,embedded_ocr
 220,profit_for_year,standalone,2025-12-31,3,320.84,crore,7,Net Profit after Tax (A),371.4,500.3,393.2,507.1,44.5,embedded_ocr
 220,revenue_from_operations,standalone,2025-12-31,3,3684.02,crore,7,Revenue from Operations,367.6,257.4,392.7,264.2,44.0,embedded_ocr
-220,tax_expense,standalone,2025-12-31,3,-114.36,crore,7,Total Tax Expense (Net),369.0,483.5,395.6,490.3,44.1,embedded_ocr
+220,tax_expense,standalone,2025-12-31,3,114.36,crore,7,Total Tax Expense (Net),369.0,483.5,395.6,490.3,44.1,embedded_ocr
 220,total_expenses,standalone,2025-12-31,3,3281.90,crore,7,Total Expenses,367.6,389.4,392.7,396.2,44.1,embedded_ocr
 220,total_income,standalone,2025-12-31,3,3698.67,crore,7,Total Income,367.6,287.2,392.7,294.0,43.6,embedded_ocr
 220,depreciation,standalone,2026-03-31,3,61.35,crore,7,Depreciation and amortisation expense,318.6,361.5,338.5,369.1,44.0,embedded_ocr
@@ -19549,7 +19521,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 220,profit_before_tax,standalone,2026-03-31,3,421.11,crore,7,Profit before Tax,313.9,432.5,338.5,440.1,44.5,embedded_ocr
 220,profit_for_year,standalone,2026-03-31,3,315.16,crore,7,Net Profit after Tax (A),314.4,499.7,339.0,507.3,44.5,embedded_ocr
 220,revenue_from_operations,standalone,2026-03-31,3,3891.76,crore,7,Revenue from Operations,309.6,256.8,338.6,264.4,44.0,embedded_ocr
-220,tax_expense,standalone,2026-03-31,3,-105.95,crore,7,Total Tax Expense (Net),310.9,482.9,341.8,490.5,44.1,embedded_ocr
+220,tax_expense,standalone,2026-03-31,3,105.95,crore,7,Total Tax Expense (Net),310.9,482.9,341.8,490.5,44.1,embedded_ocr
 220,total_expenses,standalone,2026-03-31,3,3464.40,crore,7,Total Expenses,309.6,388.4,338.6,396.0,44.1,embedded_ocr
 220,total_income,standalone,2026-03-31,3,3920.11,crore,7,Total Income,309.6,286.6,338.6,294.2,43.6,embedded_ocr
 220,depreciation,standalone,2025-03-31,12,215.99,crore,7,Depreciation and amortisation expense,532.3,362.5,553.6,369.3,44.0,embedded_ocr
@@ -19560,7 +19532,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 220,profit_before_tax,standalone,2025-03-31,12,1503.24,crore,7,Profit before Tax,528.7,433.6,554.3,440.4,44.5,embedded_ocr
 220,profit_for_year,standalone,2025-03-31,12,1254.75,crore,7,Net Profit after Tax (A),528.7,500.8,554.3,507.6,44.5,embedded_ocr
 220,revenue_from_operations,standalone,2025-03-31,12,12801.85,crore,7,Revenue from Operations,524.4,257.4,553.8,264.2,44.0,embedded_ocr
-220,tax_expense,standalone,2025-03-31,12,-248.49,crore,7,Total Tax Expense (Net),529.8,484.0,556.4,490.8,44.1,embedded_ocr
+220,tax_expense,standalone,2025-03-31,12,248.49,crore,7,Total Tax Expense (Net),529.8,484.0,556.4,490.8,44.1,embedded_ocr
 220,total_expenses,standalone,2025-03-31,12,11811.11,crore,7,Total Expenses,524.9,389.4,554.1,396.2,44.1,embedded_ocr
 220,total_income,standalone,2025-03-31,12,13258.95,crore,7,Total Income,524.9,287.2,553.8,294.0,43.6,embedded_ocr
 220,depreciation,standalone,2026-03-31,12,229.14,crore,7,Depreciation and amortisation expense,475.1,361.5,499.8,369.1,44.0,embedded_ocr
@@ -19571,7 +19543,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 220,profit_before_tax,standalone,2026-03-31,12,2046.59,crore,7,Profit before Tax,470.8,433.0,499.3,440.6,44.5,embedded_ocr
 220,profit_for_year,standalone,2026-03-31,12,1635.15,crore,7,Net Profit after Tax (A),470.7,500.2,499.4,507.8,44.5,embedded_ocr
 220,revenue_from_operations,standalone,2026-03-31,12,14700.05,crore,7,Revenue from Operations,465.9,256.8,499.4,264.4,44.0,embedded_ocr
-220,tax_expense,standalone,2026-03-31,12,-411.44,crore,7,Total Tax Expense (Net),471.8,483.4,502.6,491.0,44.1,embedded_ocr
+220,tax_expense,standalone,2026-03-31,12,411.44,crore,7,Total Tax Expense (Net),471.8,483.4,502.6,491.0,44.1,embedded_ocr
 220,total_expenses,standalone,2026-03-31,12,13186.34,crore,7,Total Expenses,466.4,388.8,499.9,396.4,44.1,embedded_ocr
 220,total_income,standalone,2026-03-31,12,15249.10,crore,7,Total Income,465.9,286.6,499.4,294.2,43.6,embedded_ocr
 221,depreciation,consolidated,2025-09-30,3,153.28,crore,12,Depreciation and Amortisation Expense,392.4,277.6,413.2,286.9,60.5,ocr
@@ -19582,7 +19554,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,consolidated,2025-09-30,3,523.28,crore,12,Profit before Tax,392.9,334.4,413.6,343.8,61.3,ocr
 221,profit_for_year,consolidated,2025-09-30,3,406.51,crore,12,Gro d d A),392.9,410.4,414.9,421.0,62.6,ocr
 221,revenue_from_operations,consolidated,2025-09-30,3,4965.90,crore,12,Revenue from Operations,388.2,199.9,413.2,210.1,60.1,ocr
-221,tax_expense,consolidated,2025-09-30,3,-126.23,crore,12,Total Tax Expense (Net),390.8,373.9,416.1,384.1,61.3,ocr
+221,tax_expense,consolidated,2025-09-30,3,126.23,crore,12,Total Tax Expense (Net),390.8,373.9,416.1,384.1,61.3,ocr
 221,total_expenses,consolidated,2025-09-30,3,4480.63,crore,12,Total Expenses,389.5,297.5,414.0,307.7,60.5,ocr
 221,total_income,consolidated,2025-09-30,3,5003.91,crore,12,Total Income,389.1,224.1,412.7,233.0,59.6,ocr
 221,depreciation,consolidated,2026-06-30,3,164.78,crore,12,Depreciation and Amortisation Expense,344.2,277.6,365.4,286.9,60.5,ocr
@@ -19593,7 +19565,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,consolidated,2026-06-30,3,592.21,crore,12,Profit before Tax,344.7,334.9,365.4,344.2,61.3,ocr
 221,profit_for_year,consolidated,2026-06-30,3,427.19,crore,12,Gro d d A),345.1,411.3,366.2,420.6,62.6,ocr
 221,revenue_from_operations,consolidated,2026-06-30,3,5348.88,crore,12,Revenue from Operations,340.9,200.7,365.0,209.7,60.1,ocr
-221,tax_expense,consolidated,2026-06-30,3,-147.35,crore,12,Total Tax Expense (Net),343.0,373.9,367.9,384.5,61.3,ocr
+221,tax_expense,consolidated,2026-06-30,3,147.35,crore,12,Total Tax Expense (Net),343.0,373.9,367.9,384.5,61.3,ocr
 221,total_expenses,consolidated,2026-06-30,3,4828.61,crore,12,Total Expenses,341.7,298.8,365.4,307.7,60.5,ocr
 221,total_income,consolidated,2026-06-30,3,5420.82,crore,12,Total Income,340.9,224.1,365.0,233.0,59.6,ocr
 221,depreciation,consolidated,2026-09-30,3,163.81,crore,12,Depreciation and Amortisation Expense,293.1,277.6,316.3,286.5,60.5,ocr
@@ -19604,7 +19576,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,consolidated,2026-09-30,3,624.91,crore,12,Profit before Tax,294.3,334.9,317.2,344.2,61.3,ocr
 221,profit_for_year,consolidated,2026-09-30,3,470.14,crore,12,Gro d d A),294.8,411.3,318.0,420.6,62.6,ocr
 221,revenue_from_operations,consolidated,2026-09-30,3,5661.13,crore,12,Revenue from Operations,288.8,199.5,316.3,210.5,60.1,ocr
-221,tax_expense,consolidated,2026-09-30,3,-157.68,crore,12,Total Tax Expense (Net),291.8,373.9,320.6,384.5,61.3,ocr
+221,tax_expense,consolidated,2026-09-30,3,157.68,crore,12,Total Tax Expense (Net),291.8,373.9,320.6,384.5,61.3,ocr
 221,total_expenses,consolidated,2026-09-30,3,5067.42,crore,12,Total Expenses,290.1,298.4,317.6,308.5,60.5,ocr
 221,total_income,consolidated,2026-09-30,3,5699.70,crore,12,Total Income,289.7,223.7,316.8,233.9,59.6,ocr
 221,depreciation,consolidated,2025-09-30,6,302.21,crore,12,Depreciation and Amortisation Expense,488.4,277.1,509.2,286.5,60.5,ocr
@@ -19615,7 +19587,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,consolidated,2025-09-30,6,988.70,crore,12,Profit before Tax,488.9,334.4,510.0,343.8,61.3,ocr
 221,profit_for_year,consolidated,2025-09-30,6,738.26,crore,12,Gro d d A),489.7,410.8,510.9,420.2,62.6,ocr
 221,revenue_from_operations,consolidated,2025-09-30,6,9744.81,crore,12,Revenue from Operations,485.1,200.3,508.7,209.2,60.1,ocr
-221,tax_expense,consolidated,2025-09-30,6,-245.21,crore,12,Total Tax Expense (Net),486.8,373.5,512.1,383.7,61.3,ocr
+221,tax_expense,consolidated,2025-09-30,6,245.21,crore,12,Total Tax Expense (Net),486.8,373.5,512.1,383.7,61.3,ocr
 221,total_expenses,consolidated,2025-09-30,6,8835.29,crore,12,Total Expenses,485.1,297.5,510.0,307.7,60.5,ocr
 221,total_income,consolidated,2025-09-30,6,9823.99,crore,12,Total Income,485.1,223.7,509.2,232.6,59.6,ocr
 221,depreciation,consolidated,2026-09-30,6,328.59,crore,12,Depreciation and Amortisation Expense,436.9,277.1,460.1,286.1,60.5,ocr
@@ -19626,7 +19598,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,consolidated,2026-09-30,6,1217.12,crore,12,Profit before Tax,434.7,334.9,461.4,343.8,61.3,ocr
 221,profit_for_year,consolidated,2026-09-30,6,897.33,crore,12,Gro d d A),438.1,410.8,461.0,420.2,62.6,ocr
 221,revenue_from_operations,consolidated,2026-09-30,6,11010.01,crore,12,Revenue from Operations,430.1,200.3,459.7,209.2,60.1,ocr
-221,tax_expense,consolidated,2026-09-30,6,-305.03,crore,12,Total Tax Expense (Net),435.6,372.6,464.3,384.1,61.3,ocr
+221,tax_expense,consolidated,2026-09-30,6,305.03,crore,12,Total Tax Expense (Net),435.6,372.6,464.3,384.1,61.3,ocr
 221,total_expenses,consolidated,2026-09-30,6,9896.03,crore,12,Total Expenses,434.7,298.4,461.0,307.3,60.5,ocr
 221,total_income,consolidated,2026-09-30,6,11120.52,crore,12,Total Income,430.5,224.1,460.5,233.0,59.6,ocr
 221,depreciation,consolidated,2026-03-31,12,626.68,crore,12,Depreciation and Amortisation Expense,536.7,277.1,557.8,286.5,60.5,ocr
@@ -19637,7 +19609,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,consolidated,2026-03-31,12,2172.78,crore,12,Profit before Tax,534.1,334.4,558.2,343.4,61.3,ocr
 221,profit_for_year,consolidated,2026-03-31,12,1546.80,crore,12,Gro d d A),534.1,410.4,558.6,420.6,62.6,ocr
 221,revenue_from_operations,consolidated,2026-03-31,12,20290.43,crore,12,Revenue from Operations,530.3,200.3,557.0,209.2,60.1,ocr
-221,tax_expense,consolidated,2026-03-31,12,-535.28,crore,12,Total Tax Expense (Net),535.0,373.5,560.3,383.7,61.3,ocr
+221,tax_expense,consolidated,2026-03-31,12,535.28,crore,12,Total Tax Expense (Net),535.0,373.5,560.3,383.7,61.3,ocr
 221,total_expenses,consolidated,2026-03-31,12,18262.34,crore,12,Total Expenses,531.2,298.4,557.8,307.3,60.5,ocr
 221,total_income,consolidated,2026-03-31,12,20455.18,crore,12,Total Income,530.3,223.7,557.4,232.6,59.6,ocr
 221,depreciation,standalone,2025-09-30,3,55.49,crore,3,Depreciation and Amortisation Expense,388.6,282.7,406.8,291.6,57.1,ocr
@@ -19648,7 +19620,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,standalone,2025-09-30,3,384.63,crore,3,Profit before Tax,386.5,337.8,406.8,347.2,57.1,ocr
 221,profit_for_year,standalone,2025-09-30,3,285.19,crore,3,Net Profit after Tax (A),387.0,388.8,407.7,398.1,57.5,ocr
 221,revenue_from_operations,standalone,2025-09-30,3,3595.22,crore,3,Revenue from Operations,382.7,205.8,406.0,214.8,56.7,ocr
-221,tax_expense,standalone,2025-09-30,3,-99.44,crore,3,Total Tax Expense (Net),387.8,376.9,409.4,386.2,57.5,ocr
+221,tax_expense,standalone,2025-09-30,3,99.44,crore,3,Total Tax Expense (Net),387.8,376.9,409.4,386.2,57.5,ocr
 221,total_expenses,standalone,2025-09-30,3,3239.09,crore,3,Total Expenses,383.6,304.7,406.8,314.1,56.7,ocr
 221,total_income,standalone,2025-09-30,3,3623.72,crore,3,Total Income,383.6,228.3,405.6,236.0,56.2,ocr
 221,depreciation,standalone,2026-06-30,3,59.75,crore,3,Depreciation and Amortisation Expense,338.3,282.7,356.1,291.6,57.1,ocr
@@ -19659,7 +19631,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,standalone,2026-06-30,3,831.55,crore,3,Profit before Tax,335.8,338.3,356.5,347.2,57.1,ocr
 221,profit_for_year,standalone,2026-06-30,3,714.27,crore,3,Net Profit after Tax (A),335.8,388.8,356.5,398.1,57.5,ocr
 221,revenue_from_operations,standalone,2026-06-30,3,4028.32,crore,3,Revenue from Operations,332.0,205.8,355.2,214.8,56.7,ocr
-221,tax_expense,standalone,2026-06-30,3,-117.28,crore,3,Total Tax Expense (Net),333.7,376.5,358.6,386.6,57.5,ocr
+221,tax_expense,standalone,2026-06-30,3,117.28,crore,3,Total Tax Expense (Net),333.7,376.5,358.6,386.6,57.5,ocr
 221,total_expenses,standalone,2026-06-30,3,3623.91,crore,3,Total Expenses,332.8,304.7,355.7,314.1,56.7,ocr
 221,total_income,standalone,2026-06-30,3,4455.46,crore,3,Total Income,332.4,228.8,354.8,236.4,56.2,ocr
 221,depreciation,standalone,2026-09-30,3,60.43,crore,3,Depreciation and Amortisation Expense,284.6,282.7,304.5,291.6,57.1,ocr
@@ -19670,7 +19642,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,standalone,2026-09-30,3,354.54,crore,3,Profit before Tax,281.2,338.3,304.1,347.2,57.1,ocr
 221,profit_for_year,standalone,2026-09-30,3,242.81,crore,3,Net Profit after Tax (A),282.1,389.2,304.5,398.1,57.5,ocr
 221,revenue_from_operations,standalone,2026-09-30,3,4207.50,crore,3,Revenue from Operations,277.0,205.8,303.6,214.8,56.7,ocr
-221,tax_expense,standalone,2026-09-30,3,-111.73,crore,3,Total Tax Expense (Net),278.7,376.5,307.4,386.6,57.5,ocr
+221,tax_expense,standalone,2026-09-30,3,111.73,crore,3,Total Tax Expense (Net),278.7,376.5,307.4,386.6,57.5,ocr
 221,total_expenses,standalone,2026-09-30,3,3811.46,crore,3,Total Expenses,277.8,305.2,304.1,314.1,56.7,ocr
 221,total_income,standalone,2026-09-30,3,4230.37,crore,3,Total Income,277.4,228.3,303.6,236.8,56.2,ocr
 221,depreciation,standalone,2025-09-30,6,108.73,crore,3,Depreciation and Amortisation Expense,488.0,282.2,508.3,291.6,57.1,ocr
@@ -19681,7 +19653,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,standalone,2025-09-30,6,1190.28,crore,3,Profit before Tax,485.5,337.8,508.7,346.7,57.1,ocr
 221,profit_for_year,standalone,2025-09-30,6,999.15,crore,3,Net Profit after Tax (A),488.4,388.8,509.6,398.1,57.5,ocr
 221,revenue_from_operations,standalone,2025-09-30,6,7124.27,crore,3,Revenue from Operations,484.2,205.4,507.5,214.3,56.7,ocr
-221,tax_expense,standalone,2025-09-30,6,-191.13,crore,3,Total Tax Expense (Net),486.8,376.9,510.9,385.8,57.5,ocr
+221,tax_expense,standalone,2025-09-30,6,191.13,crore,3,Total Tax Expense (Net),486.8,376.9,510.9,385.8,57.5,ocr
 221,total_expenses,standalone,2025-09-30,6,6440.04,crore,3,Total Expenses,485.1,304.3,508.3,313.2,56.7,ocr
 221,total_income,standalone,2025-09-30,6,7630.32,crore,3,Total Income,485.1,227.9,507.9,236.8,56.2,ocr
 221,depreciation,standalone,2026-09-30,6,120.18,crore,3,Depreciation and Amortisation Expense,434.3,283.1,456.3,290.7,57.1,ocr
@@ -19692,7 +19664,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,standalone,2026-09-30,6,1186.09,crore,3,Profit before Tax,430.9,338.3,457.2,346.7,57.1,ocr
 221,profit_for_year,standalone,2026-09-30,6,957.08,crore,3,Net Profit after Tax (A),434.7,388.8,457.6,398.1,57.5,ocr
 221,revenue_from_operations,standalone,2026-09-30,6,8235.82,crore,3,Revenue from Operations,429.7,205.8,456.3,214.3,56.7,ocr
-221,tax_expense,standalone,2026-09-30,6,-229.01,crore,3,Total Tax Expense (Net),432.2,376.9,460.1,385.8,57.5,ocr
+221,tax_expense,standalone,2026-09-30,6,229.01,crore,3,Total Tax Expense (Net),432.2,376.9,460.1,385.8,57.5,ocr
 221,total_expenses,standalone,2026-09-30,6,7435.37,crore,3,Total Expenses,430.5,304.7,456.7,313.6,56.7,ocr
 221,total_income,standalone,2026-09-30,6,8685.83,crore,3,Total Income,429.7,228.3,456.3,236.8,56.2,ocr
 221,depreciation,standalone,2026-03-31,12,229.14,crore,3,Depreciation and Amortisation Expense,538.8,282.2,559.5,291.1,57.1,ocr
@@ -19703,7 +19675,7 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 221,profit_before_tax,standalone,2026-03-31,12,2046.59,crore,3,Profit before Tax,536.2,337.8,559.5,346.7,57.1,ocr
 221,profit_for_year,standalone,2026-03-31,12,1635.15,crore,3,Net Profit after Tax (A),536.2,388.8,559.5,397.7,57.5,ocr
 221,revenue_from_operations,standalone,2026-03-31,12,14700.05,crore,3,Revenue from Operations,532.4,205.4,558.6,214.3,56.7,ocr
-221,tax_expense,standalone,2026-03-31,12,-411.44,crore,3,Total Tax Expense (Net),537.1,376.0,562.0,386.2,57.5,ocr
+221,tax_expense,standalone,2026-03-31,12,411.44,crore,3,Total Tax Expense (Net),537.1,376.0,562.0,386.2,57.5,ocr
 221,total_expenses,standalone,2026-03-31,12,13186.34,crore,3,Total Expenses,533.3,304.7,559.5,313.6,56.7,ocr
 221,total_income,standalone,2026-03-31,12,15249.10,crore,3,Total Income,532.4,227.9,558.2,236.4,56.2,ocr
 222,borrowings_current,consolidated,2025-03-31,0,20412.00,crore,423,(i) Borrowings,509.1,378.5,541.1,386.5,87.1,direct_text
@@ -21134,7 +21106,6 @@ report,metric,scope,period_end,months,printed,unit,page,row_label,x0,y0,x1,y1,la
 236,depreciation,consolidated,2025-09-30,3,189,crore,10,Depreciation and amortisation expense,435.3,254.0,448.4,264.2,65.9,ocr
 236,eps_basic,consolidated,2025-09-30,3,12.63,per_share,10,Basic (not annualised),426.3,645.8,443.9,655.4,53.9,ocr
 236,eps_diluted,consolidated,2025-09-30,3,12.62,per_share,10,Diluted (not annualised),425.8,653.4,444.9,664.5,53.9,ocr
-236,finance_costs,consolidated,2025-09-30,3,27,crore,10,Finance costs,434.8,245.4,448.4,255.6,65.4,ocr
 236,other_income,consolidated,2025-09-30,3,112,crore,10,II. Other income,435.3,172.2,448.4,182.9,54.4,ocr
 236,profit_before_tax,consolidated,2025-09-30,3,1522,crore,10,X. Profit before tax (VIII- IX),429.8,351.6,447.9,361.2,52.3,ocr
 236,profit_for_year,consolidated,2025-09-30,3,1120,crore,10,XII. Profit for the period (X,429.8,394.8,447.4,404.4,53.3,ocr

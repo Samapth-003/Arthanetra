@@ -17,7 +17,7 @@ from .batch import read_manifest, run_batch
 from .calculations import Calculation, growth, ratio
 from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
-from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, MarketDay, Passage, Report
+from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, MarketDay, Passage, Report, india_now
 from .errors import ArthanetraError, InvalidDocument, NotFound
 from .feeds import import_filings, new_filings
 from .fetch import download, download_report
@@ -134,7 +134,7 @@ class Arthanetra:
     def expected_years(self, today: date | None = None) -> list[int]:
         """The last five completed fiscal years. Annual reports are due by
         September, so a year counts from October."""
-        today = today or date.today()
+        today = today or india_now().date()
         last = today.year if today.month >= 10 else today.year - 1
         return list(range(last - 4, last + 1))
 
@@ -591,6 +591,14 @@ class Arthanetra:
 
     def missing_price_days(self) -> int:
         return len(missing_days(self.database))
+
+    def prices_stage(self) -> int:
+        """0: prices are missing, 1: a year can be compared, 2: every day is there, except perhaps the newest."""
+        if self.missing_price_days() <= 5:
+            return 2
+        with self.database.session() as session:
+            first = session.scalar(select(func.min(MarketDay.day)).where(MarketDay.status == "stored"))
+        return int(first is not None and (india_now().date() - first).days > 370)
 
     def last_price_day(self) -> date | None:
         with self.database.session() as session:

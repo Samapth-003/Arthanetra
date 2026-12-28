@@ -52,6 +52,19 @@ def cmd_save_starter(_args) -> int:
     return 0
 
 
+def cmd_collect(args) -> int:
+    """Used by .github/workflows/new-results.yml, so that the online app has every filing without being open."""
+    service = _service()
+    service.load_starter()
+    found = [filing for filing, status in service.fetch_new_results() if status == "imported"]
+    for filing in found:
+        print(f"New: {filing.symbol} {filing.title}")
+    if not found:
+        print("No new results.")
+        return 0
+    return cmd_save_starter(args)
+
+
 def cmd_start(args) -> int:
     settings = get_settings()
     cmd_init(args)
@@ -176,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     add("update", cmd_update, "Fetch new results and share prices now, without opening the app.")
     add("password", cmd_password, "Create the administrator password that the web API asks for.")
     add("save-starter", cmd_save_starter, "Write the stored figures to data/starter, for sharing the app.")
+    add("collect", cmd_collect, "Fetch today's results and add them to data/starter, for the online app.")
     one = add("import", cmd_import, "Read one PDF from this computer. The app itself never needs this.")
     one.add_argument("symbol")
     one.add_argument("file")

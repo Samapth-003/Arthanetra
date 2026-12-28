@@ -65,6 +65,12 @@ are earlier years that the company restated, or another definition of revenue or
 fetched again the way new results are. It took two minutes with OCR, and every figure of
 the main table came out the same.
 
+**Every comparison, one by one.** On 28 December the app built all 1,768 comparisons that its
+pages can show, for every company, period and choice. None gave an error. The unusual values were
+then looked at. About 40 costs, taxes and provisions in 17 filings were wrong, such as Canara Bank's
+interest paid of ₹21 crore, or a depreciation with a lost decimal point. Revenue and net profit had
+no such fault. A new check, `plausible.py`, now corrects these figures or leaves them out.
+
 **What is still missing:** the group's profit of Inox Wind, because the scan lost two rows.
 The quarters that are not in the app are listed in the README.
 

@@ -81,19 +81,22 @@ def home() -> None:
     changes = ["Sales change", "Profit change", "Share price, 1 year"]
     styled = table.style.format({c: _change_text for c in changes} | {c: _amount for c in ("Sales", "Net profit")},
                                 na_rep="–").map(_change_colour, subset=changes).map(_sign_colour, subset=[SIGN])
+    # Pinned names stay in view on a small screen, but they are drawn dimmer, so a computer shows them normally.
+    on_phone = "Mobi" in (st.context.headers.get("User-Agent") or "")
     picked = st.dataframe(
         styled, hide_index=True, width="stretch", height=min(640, 36 * (len(table) + 1) + 3), on_select="rerun",
         selection_mode="single-cell", placeholder="–", key=f"companies-{months}-{year_ago}-{kind}",
         column_config={c: st.column_config.NumberColumn(alignment="right") for c in ("Sales", "Net profit", *changes)}
         | {SIGN: st.column_config.TextColumn("", width=36, pinned=True, help="Net profit: up, down or little changed"),
-           "Company": st.column_config.TextColumn(width=235, pinned=True)})
+           "Company": st.column_config.TextColumn(width=265, pinned=on_phone),
+           "Share price, 1 year": st.column_config.NumberColumn(width=140, alignment="right")})
     # A click on a heading also marks the first cell of the table, so the first column opens nothing.
     if picked.selection.cells and picked.selection.cells[0][1] != SIGN:
         st.session_state["view"] = months
         st.switch_page(COMPANY, query_params={"company": rows[picked.selection.cells[0][0]].company.symbol})
     st.caption("Click a company to open it. Click a heading to sort. Sales and profit are in ₹ crore. "
                "Sales means total income for a bank and premium for an insurer.")
-    _status()
+    _status(core.prices_stage())
 
 
 def _line(core, version, row, months: int) -> dict:
@@ -144,8 +147,10 @@ def _change_colour(value: float) -> str:
 
 
 @st.fragment(run_every=20)
-def _status() -> None:
-    """What the app is fetching by itself."""
+def _status(stage: int | None = None) -> None:
+    """What the app is fetching by itself. A page that gives a stage is drawn again when more prices are there."""
+    if stage is not None and service().prices_stage() != stage:
+        st.rerun()
     if text := updater().text:
         st.caption(text)
 
@@ -161,7 +166,10 @@ def company() -> None:
         _results(history)
     else:
         st.info(_why_nothing(chosen))
-    _stock(chosen)
+    st.divider()
+    st.header("Stock analysis")
+    coming = service().prices_stage() < 2
+    st.fragment(_stock, run_every=10 if coming else None)(chosen, coming)
     _sentiment(chosen)
     st.caption("Everything here describes the past, from company filings, BSE prices and news headlines. "
                "It is not a prediction, and not advice to buy or sell.")
@@ -277,14 +285,14 @@ def _sequence(history: History, view: Picture, key: str, months: int, step: int,
 # ---------------------------------------------------------------- share price
 
 
-def _stock(chosen) -> None:
-    core = service()
-    st.divider()
-    st.header("Stock analysis")
+def _stock(chosen, was_coming: bool) -> None:
+    core, coming = service(), service().prices_stage() < 2
+    if was_coming and not coming:
+        st.rerun()
     stock = core.stock(chosen.symbol)
-    if stock.last is None or len(stock.bars) < 20 and service().missing_price_days():
+    if stock.last is None or len(stock.bars) < 20 and coming:
         st.info("BSE does not list its own shares, so its price files have no BSE share price."
-                if chosen.symbol == "BSE" else "Share prices are being fetched. They appear here in a few minutes.")
+                if chosen.symbol == "BSE" else "Share prices are being fetched. They appear here in about a minute.")
         return
     last = stock.last
     moves = "".join(f'<div><div class="key">{name}</div>{percent_change_chip(value)}</div>'
@@ -299,7 +307,7 @@ def _stock(chosen) -> None:
             f'<div style="font-size:1.6rem;font-weight:650">₹{shown(last.close, "per_share")}</div></div>{moves}</div>'
             f'<div class="key" style="margin-top:.5rem">{html.escape(". ".join(facts))}.</div>')
     st.plotly_chart(price_chart(stock.bars), config=PLAIN, key="price-chart")
-    for note in stock.notes:
+    for note in stock.notes + ["More days are still being added to this chart."] * coming:
         st.caption(note)
 
 
@@ -403,7 +411,7 @@ def ask() -> None:
                 st.error(f"The question could not be answered: {error}")
     mine = [(n, q, a) for n, (s, q, a) in enumerate(chat) if s == chosen.symbol]
     if not mine:
-        st.caption(f"Answers come only from the annual reports of {chosen.name}, with a link to the page.")
+        st.caption(f"Answers come only from the official filings of {chosen.name}, with a link to the page.")
     for number, question, result in mine:
         _show_answer(len(chat) - number, question, result)
 

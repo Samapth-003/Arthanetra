@@ -8,7 +8,7 @@ import pytest
 
 from arthanetra.db import Headline, MarketDay, Price, Tone
 from arthanetra.errors import BlockedSource, InvalidDocument, NotAuthorised
-from arthanetra.market import SOURCE, analyse, scrip_codes, update_prices
+from arthanetra.market import SOURCE, analyse, missing_days, scrip_codes, update_prices
 from arthanetra.sentiment import TrainedModel, WordList, features
 from tests.conftest import add
 from tests.factory import standard
@@ -91,7 +91,7 @@ def price_site(rows, holidays=()):
     calls = []
 
     def fetch(url, path, _settings, **_):
-        day = next(d for d in (date(2025, 3, 1) + timedelta(days=i) for i in range(40)) if url == SOURCE.format(day=d))
+        day = next(d for d in (date(2024, 3, 1) + timedelta(days=i) for i in range(420)) if url == SOURCE.format(day=d))
         calls.append(day)
         if day in holidays:
             raise InvalidDocument("not a price file")
@@ -110,6 +110,27 @@ def test_prices_are_stored_once_and_only_for_the_catalogue(app):
         assert len(prices) == 8 and {p.company_id for p in prices} == {app.company("INFY").id}
         assert session.query(MarketDay).count() == 9
     assert app.stock("INFY").last.close == 11 and app.stock("TCS").last is None
+
+
+def test_a_year_can_be_compared_before_every_day_is_there(app):
+    today = date(2025, 3, 20)
+    order = missing_days(app.database, 380, today)
+    assert len(order) == len(set(order)) == 273
+    first = order[:65]
+    assert first[0] == today and min(first) <= today - timedelta(days=370)
+    fetch, _ = price_site(["STK,500209,INFY,10,12,9,11,500"], set())
+    prices = update_prices(app.database, app.settings, 380, today, fetch)
+    assert app.prices_stage() == 0
+    for _ in first:
+        next(prices)
+    assert app.stock("INFY").returns == {"1 month": 0, "3 months": 0, "6 months": 0, "1 year": 0}
+
+
+def test_a_jump_across_missing_days_is_not_a_split():
+    before, after = days([100] * 30, start=date(2025, 1, 1)), days([50] * 30, start=date(2025, 3, 20))
+    found = analyse(before + after)
+    assert found.last_event is None and "still being fetched" in found.notes[0]
+    assert found.bars[0].day == date(2025, 3, 20)
 
 
 def test_a_blocked_price_site_stops_the_download(app):

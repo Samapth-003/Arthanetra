@@ -15,11 +15,10 @@ from pathlib import Path
 
 from sqlalchemy import insert, select
 
-from .db import Company, Database, Fact, Report, ToneSummary
+from .db import TRUSTED, Company, Database, Fact, Report, ToneSummary
 from .extraction.statements import fiscal_year_of
 from .ingest import refresh_restatements, report_title
 from .numbers import UNITS_PER_CRORE, to_crore
-from .records import TRUSTED
 
 REPORT_COLUMNS = ["no", "symbol", "filing_type", "period_end", "published_on", "reporting_standard", "source_url",
                   "checksum", "page_count"]
@@ -52,7 +51,7 @@ def save(database: Database, folder: Path) -> tuple[int, int]:
                         Fact.period_end.is_not(None), Fact.months >= 0).order_by(
                         Fact.scope, Fact.months, Fact.period_end, Fact.metric_key)):
                     writer.writerow([no, f.metric_key, f.scope, f.period_end, f.months, format(f.raw_value, "f"),
-                                     f.original_unit, f.page_index, " ".join(f.row_label.split())[:80],
+                                     f.original_unit, f.page_index, " ".join(f.row_label.split())[:80].strip(),
                                      *(round(v, 1) for v in (f.x0, f.y0, f.x1, f.y1, f.label_x0)), f.method])
                     count += 1
         tones = {r.checksum: {"model": t.model, "counts": json.loads(t.counts), "examples": json.loads(t.examples)}

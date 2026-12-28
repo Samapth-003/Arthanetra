@@ -9,11 +9,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from .calculations import Calculation, add_up, net_margin
-from .db import Company, Fact, Report
+from .db import TRUSTED, Company, Fact, Report
 from .ingest import fy_label, rounding_allowance
 from .metrics import metrics_for
-
-TRUSTED = ("validated", "corrected")
 
 
 @dataclass

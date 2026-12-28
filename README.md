@@ -11,6 +11,8 @@ and compares each period with an earlier one.
 
 It describes the past only. It gives no investment advice and no predictions.
 
+The dark theme is easy on the eyes. Buttons are blue, so that green always means "went up".
+
 - [How it was built, phase by phase](docs/guide.md) (start here to learn the code)
 - [Architecture](docs/architecture.md) and [data dictionary](docs/data-dictionary.md)
 - [Evaluation: what it gets right and wrong](docs/evaluation.md)
@@ -41,14 +43,15 @@ On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate
 | What | Where it comes from | When |
 |---|---|---|
 | Quarterly and yearly figures | Official filings on BSE. The figures come with the app in `data/starter`, each with its link and page | At the first start |
-| New quarterly results | BSE's announcements feed and the filing it points to | Every 30 minutes while the app is open |
-| Share prices | BSE's daily price files | While the app is open. The first time takes about 15 minutes |
+| New quarterly results | BSE's announcements feed and the filing it points to | Every 30 minutes while the app is open, and three times every evening on GitHub |
+| Share prices | BSE's daily price files | While the app is open. The first time, one year can be compared after about a minute, and every day is there after about five |
 | Headlines | [GDELT](https://www.gdeltproject.org/), a free public news index | When you open a company |
 | The text of an annual report | The official filing | The first time you ask a question about that company |
 
-**BSE's feed holds only today's filings.** So open the app on the days when results come out,
-or run `python -m arthanetra update` once a day. Results are filed mostly from the middle of
-January, April, July and October, for about a month.
+**BSE's feed holds only today's filings.** So GitHub looks at it at 17:35, 20:35 and 23:35 India
+time, from Monday to Saturday ([new-results.yml](.github/workflows/new-results.yml)). It adds new
+figures to `data/starter`. Your own copy gets them with `git pull`, or by being open on that day.
+Results are filed mostly from the middle of January, April, July and October, for about a month.
 
 ## The three pages
 
@@ -56,6 +59,20 @@ January, April, July and October, for about a month.
    price, with the change of each. Click a heading to sort. Click a company to open it.
 2. **Company.** Choose a quarter or a financial year, and the period to compare it with.
 3. **Ask.** Questions about one company, answered from its annual report with page numbers.
+
+## Put it online for free
+
+[Streamlit Community Cloud](https://streamlit.io/cloud) runs this app from GitHub at no cost.
+
+1. Sign in at <https://share.streamlit.io> with GitHub.
+2. Choose **Create app**, then the option for an app that is already on GitHub.
+3. Repository `Samapth-003/Arthanetra`, branch `main`, main file path `arthanetra/ui/app.py`.
+4. Under **Advanced settings**, choose Python 3.12. No secrets are needed.
+5. Choose **Deploy**. The first start takes a few minutes.
+
+Every change on the `main` branch reaches the online app by itself. A free app goes to sleep after
+12 hours without visitors, and any visitor can wake it with one click. It then fetches the share
+prices again, because the free host does not keep files.
 
 ## Commands
 
@@ -123,7 +140,9 @@ on a clean Windows computer, opens every page and keeps the pictures.
   programs to collect its pages.
 - **Not every company has a long history.** 31 companies have only three or four quarters. The
   others have six or more.
-- **New results are found only on the day they are filed**, because BSE's feed holds one day.
+- **New results are found only on the day they are filed**, because BSE's feed holds one day. If
+  GitHub's three looks in the evening fail, that filing is missed. GitHub also stops scheduled work
+  when nothing changes in the repository for 60 days. You can turn it on again under **Actions**.
 - **A figure that fails a check is left out.** A dash means that the app could not read or could not
   confirm it. About 2% of the main figures of the latest quarter are missing for this reason.
 - **Checked does not mean certain.** Compare a figure with its source page before you rely on it.
@@ -152,3 +171,8 @@ var/                   your database, PDFs and models (never in Git)
 Company names and symbols belong to their owners. The 91 companies are a chosen
 list, not a statement about current index or exchange membership. Filings are
 published by the companies. This project holds figures and links, not the filings.
+The sentiment model was trained on [SEntFiN](https://huggingface.co/datasets/tasksource/sentfin)
+(MIT licence, copyright 2021 Ankur Sinha, Satishwar Kedas, Rishu Kumar and Pekka Malo).
+
+No licence has been chosen for this code yet. People can read it, but they need the owner's
+permission to reuse it.

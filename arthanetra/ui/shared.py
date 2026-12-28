@@ -17,23 +17,27 @@ from arthanetra.picture import Item
 from arthanetra.service import Arthanetra
 from arthanetra.updates import Updater
 
-INK, MUTED, GRID, EARLIER, LINE = "#191919", "#5a6472", "#e2e7ed", "#c3cdd9", "#2370cd"
-BARS = {UP: "#0aac23", DOWN: "#dc3c3d", FLAT: "#7c8a9c"}  # each colour always comes with its sign: ▲ ▼ ●
-WORDS = {UP: "#006c10", DOWN: "#b3211f", FLAT: "#4b5868"}
-SOFT = {UP: "#e6f6e8", DOWN: "#fdeaea", FLAT: "#eef1f5"}
+# The dark theme. Its page, box and text colours are repeated in .streamlit/config.toml, for Streamlit's own parts.
+# Soft grey-white on blue-black, without pure white or pure black. Green, red and grey are kept for changes.
+PAGE, BOX, AXIS = "#13171d", "#1b212a", "#465262"
+INK, MUTED, GRID, EARLIER, LINE = "#dce2e9", "#9ba7b5", "#2c3541", "#596678", "#7ab0f5"
+BARS = {UP: "#43b864", DOWN: "#cc4744", FLAT: "#8391a2"}  # each colour always comes with its sign: ▲ ▼ ●
+WORDS = {UP: "#6fd08a", DOWN: "#f79a94", FLAT: "#b3bdc9"}
+SOFT = {UP: "#1b3325", DOWN: "#40242a", FLAT: "#2a323d"}
 
 CSS = f"""
 <style>
  .block-container {{ max-width: 1160px; padding-top: 4.6rem; }}
  h1, h2, h3 {{ letter-spacing: -0.01em; }}
  :focus-visible {{ outline: 3px solid {LINE} !important; outline-offset: 2px; }}
+ button[kind=primaryFormSubmit] {{ background: #2f6fd0; border-color: #2f6fd0; }}
  .chip {{ display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-weight: 600; white-space: nowrap; }}
  .chip.up {{ color: {WORDS[UP]}; background: {SOFT[UP]}; }}
  .chip.down {{ color: {WORDS[DOWN]}; background: {SOFT[DOWN]}; }}
  .chip.flat {{ color: {WORDS[FLAT]}; background: {SOFT[FLAT]}; }}
  .chip.none {{ color: {MUTED}; background: transparent; padding-left: 0; font-weight: 400; }}
  .cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: .8rem; }}
- .card {{ border: 1px solid {GRID}; border-radius: 10px; padding: .85rem 1rem .9rem; background: #fff; }}
+ .card {{ border: 1px solid {GRID}; border-radius: 10px; padding: .85rem 1rem .9rem; background: {BOX}; }}
  .card .name {{ color: {MUTED}; font-size: .92rem; }}
  .card .value {{ font-size: 1.5rem; font-weight: 650; color: {INK}; margin: .1rem 0 .35rem; line-height: 1.25; }}
  .card .value small {{ font-size: .9rem; font-weight: 400; color: {MUTED}; }}
@@ -46,7 +50,7 @@ CSS = f"""
  .key b {{ font-weight: 600; }}
  table.figures {{ width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }}
  table.figures th {{ text-align: right; color: {MUTED}; font-weight: 600; font-size: .86rem;
-   border-bottom: 1px solid #c2c2c2; padding: .45rem .6rem; }}
+   border-bottom: 1px solid {AXIS}; padding: .45rem .6rem; }}
  table.figures td {{ text-align: right; border-bottom: 1px solid {GRID}; padding: .42rem .6rem; }}
  table.figures :is(th, td):first-child {{ text-align: left; padding-left: 0; }}
  table.figures tr.main td {{ font-weight: 650; }}
@@ -55,6 +59,7 @@ CSS = f"""
  .share div {{ height: 16px; min-width: 2px; }}
  .share div:first-child {{ border-radius: 4px 0 0 4px; }} .share div:last-child {{ border-radius: 0 4px 4px 0; }}
  .wide {{ overflow-x: auto; }}
+ [data-testid=stDialog] img {{ filter: brightness(.86); }}  /* a white page of a report would glare */
  @media (max-width: 640px) {{
    .block-container {{ padding-left: 1rem; padding-right: 1rem; }}
    h1 {{ font-size: 1.6rem !important; }}
@@ -197,16 +202,20 @@ def figures_table(items: list[Item], now_label: str, before_label: str, main: se
 # ---------------------------------------------------------------- charts
 
 
+def _small(text: str) -> str:
+    return f'<span style="font-size:12px;font-weight:400;color:{MUTED}">{text}</span>'
+
+
 def _layout(figure: go.Figure, title: str, unit: str, height: int = 300) -> go.Figure:
     names = {"crore": "₹ crore", "per_share": "₹ per share", "percent": "%"}
     figure.update_layout(
-        title={"text": f"{title}<br><sup>{names.get(unit, unit)}</sup>", "x": 0, "font": {"color": INK, "size": 16}},
-        height=height, margin={"l": 4, "r": 4, "t": 66, "b": 4}, paper_bgcolor="white", plot_bgcolor="white",
+        title={"text": f"{title}<br>{_small(names.get(unit, unit))}", "x": 0, "font": {"color": INK, "size": 16}},
+        height=height, margin={"l": 4, "r": 4, "t": 66, "b": 4}, paper_bgcolor=PAGE, plot_bgcolor=PAGE,
         font={"color": MUTED, "size": 12}, barmode="group", bargap=0.35, bargroupgap=0.06,
-        yaxis={"visible": False, "zeroline": True, "zerolinecolor": "#c2c2c2"},
+        yaxis={"visible": False, "zeroline": True, "zerolinecolor": AXIS},
         xaxis={"type": "category", "showline": False, "tickfont": {"color": INK, "size": 12}},
         legend={"orientation": "h", "x": 1, "xanchor": "right", "y": 1.18, "yanchor": "top"},
-        hoverlabel={"bgcolor": INK, "font": {"color": "white"}})
+        hoverlabel={"bgcolor": BOX, "bordercolor": AXIS, "font": {"color": INK}})
     return figure
 
 
@@ -241,7 +250,7 @@ def year_on_year_chart(title: str, groups: list[tuple[str, Figure | None, Figure
                    textfont={"color": INK}, hovertemplate="%{x}<br>%{text}<extra></extra>")
     _layout(figure, title, unit)
     figure.update_layout(showlegend=False, title={
-        "text": f"{title}<br><sup>₹ crore. Grey bar: the same quarter a year before</sup>"})
+        "text": f"{title}<br>{_small('₹ crore. Grey bar: the same quarter a year before')}"})
     figure.update_yaxes(range=_room([v for v in (*before, *now) if v is not None]))
     return figure
 
@@ -265,12 +274,12 @@ def price_chart(bars) -> go.Figure:
         x=[b.day for b in bars], y=[float(b.close) for b in bars], mode="lines", line={"color": LINE, "width": 2},
         hovertemplate="%{x|%d %b %Y}<br>₹%{y:,.2f}<extra></extra>"))
     figure.update_layout(
-        height=250, margin={"l": 4, "r": 4, "t": 10, "b": 4}, paper_bgcolor="white", plot_bgcolor="white",
+        height=250, margin={"l": 4, "r": 4, "t": 10, "b": 4}, paper_bgcolor=PAGE, plot_bgcolor=PAGE,
         font={"color": MUTED}, showlegend=False, hovermode="x",
         yaxis={"gridcolor": GRID, "zeroline": False, "nticks": 5, "automargin": True, "tickprefix": "₹"},
-        xaxis={"showgrid": False, "showspikes": True, "spikecolor": MUTED, "spikethickness": 1, "linecolor": "#c2c2c2",
+        xaxis={"showgrid": False, "showspikes": True, "spikecolor": MUTED, "spikethickness": 1, "linecolor": AXIS,
                "showline": True, "tickformat": "%b %Y", "nticks": 6},
-        hoverlabel={"bgcolor": INK, "font": {"color": "white"}})
+        hoverlabel={"bgcolor": BOX, "bordercolor": AXIS, "font": {"color": INK}})
     return figure
 
 

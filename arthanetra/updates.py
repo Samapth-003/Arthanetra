@@ -5,8 +5,8 @@ from __future__ import annotations
 import queue
 import threading
 import time
-from datetime import datetime
 
+from .db import india_now
 from .errors import ArthanetraError
 
 NEWS_AGE = 6 * 3600  # seconds before the headlines of a company are fetched again
@@ -59,9 +59,10 @@ class Updater:
 
     def update_results(self) -> str:
         self.text = "Looking for new results on BSE."
+        self.core.load_starter()  # the online app receives new figures while it is running
         found = [f.symbol for f, status in self.core.fetch_new_results() if status == "imported"]
         more = f" New today: {', '.join(found)}." if found else ""
-        return f"Last look for new results: {datetime.now():%d %b, %H:%M}.{more}"
+        return f"Last look for new results: {india_now():%d %b, %H:%M}.{more}"
 
     # ------------------------------------------------------------ headlines
 

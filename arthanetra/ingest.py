@@ -28,6 +28,7 @@ from .extraction.results import belongs_to_another, looks_like_results, read_res
 from .extraction.statements import FactCandidate, extract_facts, fiscal_year_of, match_title
 from .extraction.verify import check_issuer, is_synthetic, reporting_standard
 from .numbers import to_crore
+from .plausible import hold_back
 from .retrieval.chunk import chunk_pages
 
 FILING_TYPES = {"annual_report": "Annual report", "quarterly_results": "Quarterly results",
@@ -135,6 +136,8 @@ class Importer:
                     if older:
                         report.supersedes_id, older.superseded = older.id, True
                     refresh_status(session, report)
+                    for changed in hold_back(session, company_id):
+                        refresh_status(session, changed)
                 refresh_restatements(session, company_id)
                 clear_answers(session, company_id)
                 audit(session, "import", f"Report {report.id} ({symbol}): {report.status}")

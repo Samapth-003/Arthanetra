@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -27,9 +27,19 @@ from sqlalchemy import (
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker
 from sqlalchemy.types import TypeDecorator
 
+TRUSTED = ("validated", "corrected")  # the review states of figures that the app may show
+
+
+INDIA = timezone(timedelta(hours=5, minutes=30))
+
 
 def now() -> datetime:
     return datetime.now(UTC).replace(tzinfo=None, microsecond=0)
+
+
+def india_now() -> datetime:
+    """The time in India, also when the app runs on a computer in another country."""
+    return datetime.now(INDIA)
 
 
 class ExactDecimal(TypeDecorator):

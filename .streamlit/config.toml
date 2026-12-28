@@ -1,12 +1,17 @@
+# The same colours as in arthanetra/ui/shared.py. Buttons are blue, because green means "went up".
 [theme]
-base = "light"
-primaryColor = "#0f766e"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f3f6f9"
-textColor = "#10243e"
+base = "dark"
+primaryColor = "#5b9bf0"
+backgroundColor = "#13171d"
+secondaryBackgroundColor = "#1b212a"
+textColor = "#dce2e9"
+linkColor = "#7ab0f5"
+borderColor = "#465262"
+dataframeBorderColor = "#2c3541"
+dataframeHeaderBackgroundColor = "#1b212a"
+dataframeHeaderTextColor = "#9ba7b5"
 
 [server]
-address = "127.0.0.1"
 enableXsrfProtection = true
 # Without this line Streamlit waits for an email address at its very first start.
 showEmailPrompt = false
