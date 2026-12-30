@@ -2,6 +2,9 @@
 
 import csv
 import io
+import os
+import subprocess
+import sys
 from datetime import timedelta
 from decimal import Decimal as D
 
@@ -194,6 +197,26 @@ def test_every_page_opens(library, monkeypatch, page, expected):
     shown += " ".join(str(d.value.to_dict()) for d in result.dataframe) + " ".join(
         str(o) for s in result.selectbox for o in s.options)
     assert expected in shown
+
+
+def test_an_update_of_the_code_reaches_a_running_app(tmp_path):
+    """The online app gets new files while it runs. It once mixed the new app.py with the old pages."""
+    script = """if True:
+        import sys
+        from streamlit.testing.v1 import AppTest
+        from arthanetra.ui import pages
+        del pages.EVENTS  # what the old code did not have
+        app = AppTest.from_file("arthanetra/ui/app.py", default_timeout=60).run()
+        assert not app.exception, app.exception
+        new = sys.modules["arthanetra.ui.pages"]
+        assert new is not pages and new.EVENTS
+        app.run()
+        assert sys.modules["arthanetra.ui.pages"] is new and not app.exception
+        print("reloaded once")
+    """
+    done = subprocess.run([sys.executable, "-c", script], cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=120,
+                          env={**os.environ, "ARTHANETRA_VAR_DIR": str(tmp_path), "ARTHANETRA_ADMIN_PASSWORD": "x"})
+    assert "reloaded once" in done.stdout, done.stderr[-2000:]
 
 
 def test_the_interface_answers_and_resets_with_the_company(library, monkeypatch):
