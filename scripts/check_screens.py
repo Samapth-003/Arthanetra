@@ -75,11 +75,17 @@ def check(address: str, symbol: str, folder: Path) -> None:
         page.screenshot(path=folder / "5-source-page.png")
         print("ok   5-source-page", flush=True)
 
+        page.goto(f"{address}/events")
+        settle(page)
+        expect(page.get_by_text("Dates come from BSE")).to_be_visible(timeout=WAIT)
+        save(page, folder, "6-coming-events")
+
         phone = browser.new_page(viewport={"width": 390, "height": 900})
-        for number, place in enumerate(("", f"company?company={symbol}"), start=6):
+        for number, (name, place) in enumerate((("all-companies", ""), ("company", f"company?company={symbol}"),
+                                                ("coming-events", "events")), start=7):
             phone.goto(f"{address}/{place}")
             settle(phone)
-            save(phone, folder, f"{number}-{'company' if place else 'all-companies'}-on-a-phone")
+            save(phone, folder, f"{number}-{name}-on-a-phone")
         browser.close()
 
 

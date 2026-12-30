@@ -2,14 +2,17 @@
 
 import csv
 import io
+from datetime import timedelta
 from decimal import Decimal as D
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from arthanetra import events
 from arthanetra.api import create_app
 from arthanetra.config import PROJECT_ROOT
+from arthanetra.db import india_now
 from arthanetra.errors import BlockedSource, InvalidDocument
 from arthanetra.export import view_csv, view_html
 from arthanetra.fetch import check_url, download
@@ -172,7 +175,8 @@ def test_scans_without_ocr_are_reported_not_ignored(app):
 # ---------------------------------------------------------------- interface
 
 @pytest.mark.parametrize("page,expected", [
-    ("home", "Infosys"), ("company", "Stock analysis"), ("ask", "Infosys")])
+    ("home", "Infosys"), ("company", "Stock analysis"), ("ask", "Infosys"),
+    ("events", "In 3 days")])
 def test_every_page_opens(library, monkeypatch, page, expected):
     from streamlit.testing.v1 import AppTest
 
@@ -180,6 +184,9 @@ def test_every_page_opens(library, monkeypatch, page, expected):
     monkeypatch.setattr(shared, "service", lambda: library)
     from arthanetra.ui import pages
     monkeypatch.setattr(pages, "service", lambda: library)
+    today = india_now().date()
+    with library.database.session() as session:
+        events.store(session, [events.Found("INFY", events.RESULTS, today + timedelta(days=3), today, "https://a.test")])
     script = f"from arthanetra.ui import pages\npages.{page}()\n"
     result = AppTest.from_string(script, default_timeout=30).run()
     assert not result.exception, result.exception

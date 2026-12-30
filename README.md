@@ -10,6 +10,7 @@ and compares each period with an earlier one.
 - Every figure has a link to the page of the filing that it came from.
 - Below the figures are a stock analysis (past BSE prices) and a sentiment analysis
   (recent headlines and the annual report).
+- A page of coming events gives the dates of the next results and dividends.
 
 It describes the past only. It gives no investment advice and no predictions.
 
@@ -46,6 +47,7 @@ On macOS or Linux, use `python3.12 -m venv .venv` and `source .venv/bin/activate
 |---|---|---|
 | Quarterly and yearly figures | Official filings on BSE. The figures come with the app in `data/starter`, each with its link and page | At the first start |
 | New quarterly results and annual reports | BSE's announcements feed and the filing it points to | Every 30 minutes, on GitHub and in every open app |
+| Dates of coming results and dividends | BSE's Daily Bulletin, and the companies' announcements | Every 30 minutes, on GitHub and in every open app. The bulletin itself comes out on the evening of every trading day |
 | Share prices | BSE's daily price files | While the app is open. The first time, one year can be compared after about a minute, and every day is there after about five |
 | Headlines | [GDELT](https://www.gdeltproject.org/), a free public news index | When you open a company |
 | The text of the latest annual report | The official filing | The first time you ask a question about that company |
@@ -59,12 +61,14 @@ Annual reports follow, mostly from May to September. A new one renews the yearly
 sentiment of the report and the answers on the Ask page.
 Results are filed mostly from the middle of January, April, July and October, for about a month.
 
-## The three pages
+## The four pages
 
 1. **All companies.** The latest quarter or year of every company: sales, profit and share
    price, with the change of each. Click a heading to sort. Click a company to open it.
 2. **Company.** Choose a quarter or a financial year, and the period to compare it with.
-3. **Ask.** Questions about one company, answered from its annual report with page numbers.
+3. **Coming events.** The days on which companies publish results, and the record dates of dividends,
+   with the amount when it is known. Each date links to its source. Companies without a date are listed too.
+4. **Ask.** Questions about one company, answered from its annual report with page numbers.
 
 ## How it is online for free
 
@@ -155,6 +159,12 @@ on a clean Windows computer, opens every page and keeps the pictures.
   looks at announcements that say nothing, such as "General update". If a report is still missed, the
   yearly figures come from the results for March, and Ask and the report sentiment keep using the
   report before. You can add it with `python -m arthanetra import INFY report.pdf`.
+- **Most coming dates appear only one to three weeks ahead,** because companies announce them late.
+  Until then the company is listed as having no date. BSE Limited has no dates here, because it
+  announces them on NSE's website. If the app and GitHub do not run for more than a week, the
+  bulletins of the days before that are not read any more.
+- **The ex-date of a dividend is worked out,** not read. The app knows weekends, but not market
+  holidays. Look at the source before you act on it.
 - **A figure that fails a check is left out.** A dash means that the app could not read or could not
   confirm it. About 2% of the main figures of the latest quarter are missing for this reason.
 - **Checked does not mean certain.** Compare a figure with its source page before you rely on it.
@@ -168,7 +178,7 @@ on a clean Windows computer, opens every page and keeps the pictures.
 arthanetra/            application code
   extraction/          PDF reading, OCR, results tables, statements, checks
   retrieval/           passages, vectors, search
-  ui/                  the three pages
+  ui/                  the four pages
 data/                  companies, their types, links to official filings
   starter/             the figures that come with the app, each with its link and page
 docs/                  guide, architecture, data dictionary, evaluation

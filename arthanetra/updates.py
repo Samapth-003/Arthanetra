@@ -1,4 +1,4 @@
-"""Fetches share prices, headlines and new results while the app is open. Nothing has to be uploaded."""
+"""Fetches share prices, headlines, new results and coming events while the app is open. Nothing has to be uploaded."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ NEWS_AGE = 6 * 3600  # seconds before the headlines of a company are fetched aga
 
 
 class Updater:
-    """Two quiet helpers: one for prices and results, one for headlines."""
+    """Two quiet helpers: one for results, events and prices, one for headlines."""
 
     def __init__(self, core):
         self.core = core
@@ -43,7 +43,8 @@ class Updater:
             self._stopped.wait(self.core.settings.check_results_minutes * 60)
 
     def run_once(self) -> None:
-        notes = [self._try(self.update_results, "New results"), self._try(self.update_prices, "Share prices")]
+        notes = [self._try(self.update_results, "New results"), self._try(self.update_events, "Coming events"),
+                 self._try(self.update_prices, "Share prices")]
         self.text = " ".join(n for n in notes if n)
 
     @staticmethod
@@ -61,6 +62,11 @@ class Updater:
             self.text = f"Getting share prices from BSE: {day:%d %b %Y}, {done} of {missing} days."
         last = self.core.last_price_day()
         return f"Share prices are up to {last:%d %b %Y}." if last else ""
+
+    def update_events(self) -> str:
+        self.text = "Looking for result and dividend dates on BSE."
+        self.core.update_events()
+        return ""
 
     def update_results(self) -> str:
         self.text = "Looking for new results on BSE."

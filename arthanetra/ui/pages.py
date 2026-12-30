@@ -1,9 +1,10 @@
-"""The three pages: all companies, one company, and questions."""
+"""The four pages: all companies, one company, coming events, and questions."""
 
 from __future__ import annotations
 
 import html
 from collections import Counter
+from datetime import date
 from decimal import Decimal
 
 import pandas as pd
@@ -11,7 +12,9 @@ import streamlit as st
 
 from arthanetra.changes import DOWN, FLAT, NEUTRAL, SIGNS, UP, WORDS_ONLY, short_label
 from arthanetra.changes import tiny_label as tiny
+from arthanetra.db import india_now
 from arthanetra.errors import ArthanetraError
+from arthanetra.events import DECISION, DIVIDEND, RESULTS, ex_date, quarter_before
 from arthanetra.extraction.results import shift
 from arthanetra.picture import CARDS, COSTS, PROFIT, QUARTER, SALES, YEAR, History, Picture, name_of
 from arthanetra.qa import NOT_VERIFIED, Filters
@@ -149,8 +152,8 @@ def _change_colour(value: float) -> str:
 
 
 def _stored() -> tuple:
-    figures, last_report, *_ = service().version()
-    return figures, last_report, service().prices_stage()
+    figures, last_report, _, _, last_event = service().version()
+    return figures, last_report, last_event, service().prices_stage()
 
 
 @st.fragment(run_every=20)
@@ -162,12 +165,95 @@ def _status(shown: tuple) -> None:
         st.caption(text)
 
 
+# ---------------------------------------------------------------- coming events
+
+
+def _in_days(day: date) -> str:
+    days = (day - india_now().date()).days
+    return {0: "Today", 1: "Tomorrow"}.get(days, f"In {days} days")
+
+
+def _long(day: date) -> str:
+    return f"{day:%A} {day.day} {day:%B %Y}"
+
+
+def _what(event) -> str:
+    """The event in a few words: "Q3 FY27 results"."""
+    if event.kind == RESULTS:
+        quarter = quarter_before(event.day)
+        return f"{tiny(quarter, QUARTER)}{' and full year' if quarter.month == 3 else ''} results"
+    return "Dividend record date" if event.kind == DIVIDEND else "Board meeting about a dividend"
+
+
+def _details(event) -> str:
+    if event.kind != DIVIDEND:
+        return event.detail
+    amount = f"₹{event.amount} per share" if event.amount else "Amount not announced"
+    late = ex_date(event.day)
+    return f"{event.detail.removesuffix(' dividend')}. {amount}. Ex-date {late:%a} {late.day} {late:%b}"
+
+
+def _coming_line(symbol: str) -> str:
+    parts = [f"{_what(e)} on **{e.day.day} {e.day:%B %Y}** ({_in_days(e.day).lower()})"
+             for c, e in service().coming_events() if c.symbol == symbol]
+    return f":material/event: Coming: {', '.join(parts)}." if parts else ""
+
+
+def events() -> None:
+    st.title("Coming events")
+    kinds = {"All": (RESULTS, DIVIDEND, DECISION), "Results": (RESULTS,), "Dividends": (DIVIDEND, DECISION)}
+    chosen = st.segmented_control("Show", list(kinds), default="All", required=True)
+    found = service().coming_events()
+    rows = [(c, e) for c, e in found if e.kind in kinds[chosen] or chosen == "Dividends" and "ividend" in e.detail]
+    if rows:
+        first = rows[0][1].day
+        names = [c.name for c, e in rows if e.day == first]
+        st.markdown(f"Next: **{', '.join(dict.fromkeys(names))}** on {_long(first)} ({_in_days(first).lower()}).")
+        table = pd.DataFrame([{"Date": e.day, "Company": c.name, "Event": _what(e), "When": _in_days(e.day),
+                               "Details": _details(e), "Source": e.source_url} for c, e in rows])
+        picked = st.dataframe(
+            table, hide_index=True, width="stretch", height=min(720, 35 * (len(table) + 1) + 2), on_select="rerun",
+            selection_mode="single-cell", key=f"events-{chosen}",
+            column_config={"Date": st.column_config.DateColumn(format="ddd D MMM", width=95),
+                           "Company": st.column_config.TextColumn(width=175),
+                           "Event": st.column_config.TextColumn(width=150),
+                           "When": st.column_config.TextColumn(width=85),
+                           "Details": st.column_config.TextColumn(width=380),
+                           "Source": st.column_config.LinkColumn(display_text="BSE", width=60)})
+        # A click on a heading marks the first cell, and a click on the source opens that instead.
+        if picked.selection.cells and picked.selection.cells[0][1] not in ("Date", "Source"):
+            st.switch_page(COMPANY, query_params={"company": rows[picked.selection.cells[0][0]][0].symbol})
+        st.caption("Click a company to open it, or a heading to sort. A dividend goes to everyone who owns the share "
+                   "on the record date. Whoever buys on the ex-date or later does not get it. This app works out the "
+                   "ex-date from the record date. It knows weekends, but not other market holidays.")
+    else:
+        st.info("No coming dates are known yet. They appear here when BSE publishes them.")
+    if chosen != "Dividends":
+        _undated()
+    st.caption("Dates come from BSE's Daily Bulletin and from the companies' own announcements. Companies can still "
+               "change them. This is not advice to buy or sell.")
+    _status(_stored())
+
+
+def _undated() -> None:
+    season = service().results_season()
+    if season.undated:
+        quarter = short_label(season.quarter, QUARTER)
+        with st.expander(f"{len(season.undated)} companies have no date for {quarter} yet"):
+            st.write(f"The rules of SEBI, the market regulator, allow them until {_long(season.last_day)}. A date "
+                     "usually appears here one to three weeks before the results.")
+            st.write(", ".join(c.name for c in season.undated) + ".")
+    st.caption("BSE Limited is not in this list, because it announces its own dates only on NSE's website.")
+
+
 # ---------------------------------------------------------------- one company
 
 
 def company() -> None:
     chosen = pick_company("Search a company")
     st.title(chosen.name)
+    if line := _coming_line(chosen.symbol):
+        st.markdown(line)
     history = _history(service().version(), chosen.symbol)
     if any(history.scopes(m) for m in VIEWS):
         _results(history)
@@ -446,4 +532,5 @@ def _show_answer(number: int, question: str, result) -> None:
 
 HOME = st.Page(home, title="All companies", icon=":material/list:", default=True)
 COMPANY = st.Page(company, title="Company", icon=":material/domain:", url_path="company")
+EVENTS = st.Page(events, title="Coming events", icon=":material/event:", url_path="events")
 ASK = st.Page(ask, title="Ask", icon=":material/search:", url_path="ask")

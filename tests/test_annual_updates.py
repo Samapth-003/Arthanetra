@@ -158,7 +158,8 @@ def test_the_tone_of_a_new_report_reaches_the_other_copies(library, tmp_path, mo
     from arthanetra import service
 
     filing = feeds.Filing("INFY", URL, "Annual Report", date(2026, 6, 20), "annual_report")
-    monkeypatch.setattr(service, "new_filings", lambda _settings: [filing])
+    monkeypatch.setattr(service, "fetch_feed", lambda _settings: b"<rss/>")
+    monkeypatch.setattr(service, "read_feed", lambda _feed, _codes: [filing])
     monkeypatch.setattr(feeds, "download_report", None)
     monkeypatch.setattr(service, "import_filings", lambda importer, database, filings: feeds.import_filings(
         importer, database, filings, lambda _url, target, _settings: target.write_bytes(build(new_report()))))

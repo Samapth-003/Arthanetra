@@ -37,6 +37,10 @@ class BlockedSource(ArthanetraError):
     http_status = 403
 
 
+class NotThere(BlockedSource):
+    """The site works, but it has no file at this address."""
+
+
 class NotAuthorised(ArthanetraError):
     code = "not_authorised"
     http_status = 401

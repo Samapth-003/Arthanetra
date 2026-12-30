@@ -41,6 +41,7 @@ def cmd_update(_args) -> int:
     print(f"{service.update_starter()} filings came from the project on GitHub.")
     for filing, status in service.fetch_new_results():
         print(f"{status:12} {filing.symbol:12} {filing.title}", flush=True)
+    print(f"{service.update_events()} new Daily Bulletins were read for coming events.")
     return cmd_prices(argparse.Namespace(days=380))
 
 
@@ -57,6 +58,7 @@ def cmd_collect(args) -> int:
     """Used by .github/workflows/new-results.yml, so that the online app has every filing without being open."""
     service = _service()
     service.load_starter()
+    before = service.version()
     # Many announcements hold no results. The workflow keeps this list from one run to the next.
     seen = service.settings.var_dir / "without-results.txt"
     known = seen.read_text("utf-8").split() if seen.is_file() else []
@@ -64,12 +66,18 @@ def cmd_collect(args) -> int:
     looked_at = list(service.fetch_new_results())
     for filing, status in looked_at:
         print(f"{status:15} {filing.symbol:12} {filing.title}", flush=True)
+    try:
+        bulletins = service.update_events()
+        print(f"{bulletins} new Daily Bulletins were read for coming events.")
+    except ArthanetraError as error:  # the results that were found are saved all the same
+        bulletins = 0
+        print(f"The Daily Bulletin could not be read: {error}")
     without = [filing.url for filing, status in looked_at if status in ("failed", "duplicate")]
     seen.write_text("\n".join((known + without)[-2000:]), "utf-8")
-    if not any(status == "imported" for _, status in looked_at):
-        print("Nothing new.")
-        return 0
-    return cmd_save_starter(args)
+    if bulletins or service.version() != before:
+        return cmd_save_starter(args)
+    print("Nothing new.")
+    return 0
 
 
 def cmd_start(args) -> int:

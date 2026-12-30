@@ -394,6 +394,28 @@ Streamlit Community Cloud runs the app from the GitHub repository. Three things 
   noticed. `test_new_results_appear_without_a_restart` now watches over this.
 - **The computer stands in another country.** So `india_now()` in `db.py` gives the date in India.
 
+### Coming events
+Companies must tell the exchange in advance when their board meets about results, and which day counts
+for a dividend. `events.py` collects both.
+
+- **Where the dates are.** BSE's web pages about results are drawn by a script that programs may not
+  use. But every trading evening BSE prints the same facts in a PDF, the Daily Bulletin: one line for
+  each company that announced something that day. So the sum of all bulletins holds every date.
+- **Finding a bulletin of an earlier day.** Its address holds a random code, so it cannot be guessed.
+  A numbered notice links to it, and the numbers start at 1 every day. `find_bulletin()` looks for the
+  last number by halving: 1, 2, 4, 8 and so on until a number is missing, then the middle, then the
+  middle again. That needs about ten looks instead of sixty. It is the binary search of your algorithms course.
+- **Dates change.** A company can move or cancel a meeting. `store()` finds the stored event that an
+  announcement is about, and the latest announcement wins, in whatever order they are read. For results
+  the rule is one set for each quarter. An interim and a special dividend can share one record date, so
+  dividends are compared by name as well.
+- **Record date and ex-date.** Whoever owns the share on the record date gets the dividend. A share that
+  you buy arrives one trading day later. So a buyer on the record date is too late, and that day is
+  the ex-date. If the record date is on a weekend, the ex-date is the Friday before.
+
+**Try it:** open `tests/test_events.py` and add a line to `BULLETIN` for another company of `CODES`.
+The first test fails and shows what was read.
+
 **Try it:** set `NEUTRAL` to 5 in `changes.py`, restart, and see how many companies turn grey on
 the first page. Then run the tests, and see which one notices.
 
@@ -408,6 +430,7 @@ the first page. Then run the tests, and see which one notices.
 | Change a colour | `ui/shared.py`, and the same colour in `.streamlit/config.toml` |
 | Show another row on the company page | `ROWS` in `picture.py`, for a metric that is in `metrics.py` |
 | Fix a results table that is not read | A test in `tests/test_quarters.py` first, then the rule in `extraction/results.py` |
+| Fix a line of the Daily Bulletin that is not read | A line in `BULLETIN` in `tests/test_events.py` first, then the pattern in `events.py` |
 | Add a metric | An entry in `METRICS` in `metrics.py`, a phrase in `SYNONYMS`, and a test |
 | Fix a row label that is not found | The pattern of that metric in `metrics.py` |
 | Change the company list | `data/companies.csv`, `data/company_profiles.csv`, and the catalogue test. The test fails on purpose, so the list cannot change by accident |

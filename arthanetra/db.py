@@ -235,6 +235,29 @@ class Tone(Base):
     score: Mapped[float] = mapped_column(Float)
 
 
+class Event(Base):
+    """A day on which a company publishes results, decides on a dividend, or lists who gets one."""
+
+    __tablename__ = "events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))  # results | decision | dividend
+    day: Mapped[date] = mapped_column(Date, index=True)  # for a dividend: the record date
+    amount: Mapped[str] = mapped_column(String(20), default="")  # rupees per share
+    detail: Mapped[str] = mapped_column(Text, default="")
+    announced_on: Mapped[date] = mapped_column(Date)
+    source_url: Mapped[str] = mapped_column(Text)
+    changed_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class Bulletin(Base):
+    """The days whose Daily Bulletin of BSE was read."""
+
+    __tablename__ = "bulletins"
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    source_url: Mapped[str] = mapped_column(Text, default="")  # empty: no bulletin on that day
+
+
 class ToneSummary(Base):
     """What the page shows about the tone of a report, so that it needs no PDF."""
 

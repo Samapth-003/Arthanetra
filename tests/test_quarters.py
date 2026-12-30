@@ -336,7 +336,8 @@ def test_filings_collected_on_github_reach_a_running_app(filed, tmp_path):
     (folder / "figures.csv").write_text(figures, "utf-8")
     assert starter.update(app.database, settings, fetch) == 2 and app.company_history("INFY").scopes(QUARTER)
     asked.clear()
-    assert starter.update(app.database, settings, fetch) == 0 and asked == ["reports.csv"]
+    assert starter.update(app.database, settings, fetch) == 0
+    assert asked == ["events.csv", "bulletins.csv", "reports.csv"]
     app.close()
 
 
@@ -416,16 +417,26 @@ def test_a_filing_that_came_with_the_app_is_not_downloaded_again(app):
     assert list(feeds.import_filings(app.importer, app.database, [filing], fetch=None)) == []
 
 
-@pytest.mark.parametrize("status,saved", [("imported", 1), ("failed", 0)])
-def test_the_collecting_job_saves_only_new_figures(tmp_path, monkeypatch, status, saved):
+@pytest.mark.parametrize("status,bulletins,saved", [("imported", 0, 1), ("failed", 0, 0), ("failed", 1, 1),
+                                                    ("imported", BlockedSource("BSE is away"), 1)])
+def test_the_collecting_job_saves_only_what_is_new(tmp_path, monkeypatch, status, bulletins, saved):
     filing = feeds.Filing("INFY", SOURCE, "Results", None)
     skipped, calls = [], []
+
+    def update_events():
+        if isinstance(bulletins, Exception):
+            raise bulletins
+        return bulletins
+
+    versions = iter(range(9))
     service = SimpleNamespace(load_starter=lambda: 0, fetch_new_results=lambda: iter([(filing, status)]),
+                              update_events=update_events,
+                              version=lambda: next(versions) if status == "imported" else 0,
                               skip_filings=skipped.append, settings=SimpleNamespace(var_dir=tmp_path))
     monkeypatch.setattr(cli, "_service", lambda: service)
     monkeypatch.setattr(cli, "cmd_save_starter", lambda _args: calls.append(1) or 0)
     assert cli.main(["collect"]) == cli.main(["collect"]) == 0 and len(calls) == 2 * saved
-    assert skipped == [[], [] if saved else [SOURCE]]
+    assert skipped == [[], [] if status == "imported" else [SOURCE]]
 
 
 def test_a_scan_is_not_read_without_ocr(app, monkeypatch):

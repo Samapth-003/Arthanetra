@@ -15,6 +15,6 @@ from arthanetra.ui.shared import CSS, updater  # noqa: E402
 
 st.set_page_config(page_title="ARTHANETRA", page_icon=":material/visibility:", layout="wide")
 st.html(CSS)
-updater()  # fetches prices and new results in the background
+updater()  # fetches prices, new results and coming events in the background
 
-st.navigation([pages.HOME, pages.COMPANY, pages.ASK], position="top").run()
+st.navigation([pages.HOME, pages.COMPANY, pages.EVENTS, pages.ASK], position="top").run()

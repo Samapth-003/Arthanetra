@@ -50,6 +50,17 @@ def count_pages(path: Path, settings: Settings) -> int:
     return _run_worker(path, ["count", "0"], time.monotonic() + settings.parser_timeout_seconds)
 
 
+def read_links(path: Path, settings: Settings) -> list[str]:
+    return _run_worker(path, ["links", "0"], time.monotonic() + settings.parser_timeout_seconds)
+
+
+def read_lines(path: Path, settings: Settings, most: int) -> list[str]:
+    """The text lines of the first pages of a simple document."""
+    last = min(most, count_pages(path, settings))
+    raw = _run_worker(path, ["1", str(last)], time.monotonic() + settings.parser_timeout_seconds)
+    return [line.text for page in pages_from(raw) for line in group_lines(page.words)]
+
+
 def read_pdf(path: Path, settings: Settings) -> list[PageText]:
     check_signature(path, settings)
     deadline = time.monotonic() + settings.parser_timeout_seconds

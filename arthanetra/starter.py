@@ -17,6 +17,7 @@ from pathlib import Path
 from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
+from . import events
 from .config import Settings
 from .db import TRUSTED, Company, Database, Fact, Report, ToneSummary
 from .extraction.statements import fiscal_year_of
@@ -62,6 +63,7 @@ def save(database: Database, folder: Path) -> tuple[int, int]:
         tones = {r.checksum: {"model": t.model, "counts": json.loads(t.counts), "examples": json.loads(t.examples)}
                  for r in reports for t in session.scalars(select(ToneSummary).where(ToneSummary.report_id == r.id))}
         (folder / "tone.json").write_text(json.dumps(tones, ensure_ascii=False, indent=1), "utf-8")
+        events.save(session, folder)
     return len(reports), count
 
 
@@ -83,11 +85,16 @@ def _missing(session: Session, rows: list[dict[str, str]], companies: dict[str, 
 
 
 def update(database: Database, settings: Settings, fetch=download) -> int:
-    """Get the filings that were collected on GitHub since this copy was made. Returns how many were added."""
+    """Get what was collected on GitHub since this copy was made. Returns how many filings were added."""
     if not settings.starter_url:
         return 0
     with tempfile.TemporaryDirectory() as name:
         folder = Path(name)
+        for file, begin in (("events.csv", b"symbol,"), ("bulletins.csv", b"day,")):
+            fetch(f"{settings.starter_url}/{file}", folder / file, settings, starts_with=begin, kind="list of events",
+                  pause=0)
+        with database.session() as session:
+            events.load(session, folder)
         for file, begin in (("reports.csv", b"key,"), ("figures.csv", b"report,"), ("tone.json", b"{")):
             fetch(f"{settings.starter_url}/{file}", folder / file, settings, starts_with=begin, kind="list of figures",
                   pause=0)
@@ -100,7 +107,9 @@ def update(database: Database, settings: Settings, fetch=download) -> int:
 
 
 def load(database: Database, folder: Path) -> int:
-    """Add the reports that are not in the library yet. Returns how many."""
+    """Add the reports and events that are not in the library yet. Returns how many reports."""
+    with database.session() as session:
+        events.load(session, folder)
     if not (folder / "reports.csv").is_file():
         return 0
     with database.session() as session:

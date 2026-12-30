@@ -3,7 +3,7 @@
 ```mermaid
 flowchart TB
     subgraph Entry["Ways in"]
-        UI["Streamlit app, three pages<br/>arthanetra/ui"]
+        UI["Streamlit app, four pages<br/>arthanetra/ui"]
         CLI["Command line<br/>cli.py"]
         API["Web API, optional<br/>api.py"]
     end
@@ -53,6 +53,7 @@ flowchart TB
     DB --> NUM
     STARTER["Figures that come with the app<br/>data/starter, starter.py"] --> DB
     FEED["BSE announcements feed<br/>feeds.py, updates.py"] -- "new results" --> FETCH
+    BULLETIN["BSE Daily Bulletin<br/>events.py"] -- "result and dividend dates" --> DB
     DB --> CHANGE["Quarter against quarter, year against year<br/>changes.py, picture.py"]
     CHANGE -- "company page and list" --> UI
     PRICE["BSE daily price files<br/>market.py"] --> DB

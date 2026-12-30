@@ -18,7 +18,6 @@ from .db import BatchItem, Company, Database, Report, now
 from .errors import ArthanetraError, DuplicateReport, TooLarge
 from .fetch import download, download_report
 from .ingest import FILING_TYPES, Importer, ImportRequest
-from .market import scrip_codes
 
 BSE_FEED = "https://www.bseindia.com/data/xml/announcements.xml"
 _RESULTS = re.compile(r"(?i)financial results?|results? for (?:the )?(?:quarter|half|period|year)|outcome of (?:the )?"
@@ -75,11 +74,11 @@ def read_feed(data: bytes, codes: dict[str, str]) -> list[Filing]:
     return found[::-1]
 
 
-def new_filings(settings: Settings, fetch=download) -> list[Filing]:
+def fetch_feed(settings: Settings, fetch=download) -> bytes:
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "feed.xml"
         fetch(BSE_FEED, path, settings, starts_with=b"<?xml", kind="feed")
-        return read_feed(path.read_bytes(), scrip_codes(settings.seed_dir))
+        return path.read_bytes()
 
 
 def remember(database: Database, urls: list[str]) -> None:

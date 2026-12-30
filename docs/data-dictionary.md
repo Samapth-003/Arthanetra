@@ -70,6 +70,8 @@ One row is one cell of a financial statement.
 | answer_cache | Saved language-model drafts, by company |
 | prices | Open, high, low, close and volume of each company on each BSE trading day, as published |
 | market_days | Which daily price files were read, and which days were holidays |
+| events | Coming and past events of a company: `kind` (results, dividend, or a decision about a dividend), day, amount in rupees per share, details, the day it was announced, and its source |
+| bulletins | Which Daily Bulletins of BSE were read. An empty address is a holiday |
 | headlines | News headlines that name the company: title, site, link and time. Trading tips and crime stories are left out |
 | tone_summaries | What the page shows about the tone of an annual report: the counts and the strongest sentences |
 | tones | Tone of each report sentence that was classified, with its method (`trained model v2`, `word list` or FinBERT). Deleted with the report |
@@ -105,6 +107,8 @@ Per-share values and percentages are never converted.
 | reports.csv | One row for each official filing: company, period, link, checksum and number of pages |
 | figures.csv | One row for each figure: the first 12 characters of the checksum of its filing, metric, scope, period, months, the printed number and unit, and its page and position |
 | tone.json | The tone summary of each annual report |
+| events.csv | Result dates and record dates of dividends, each with its source |
+| bulletins.csv | The days whose Daily Bulletin was read |
 
 ## Metrics
 

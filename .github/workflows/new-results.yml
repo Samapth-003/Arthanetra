@@ -1,5 +1,5 @@
-# Looks for new quarterly results and annual reports on BSE every half hour, and adds
-# their figures to data/starter. The online app receives that folder and shows them, so it
+# Looks for new quarterly results, annual reports and coming events on BSE every half hour,
+# and adds them to data/starter. The online app receives that folder and shows them, so it
 # stays up to date even when nobody has it open.
 name: New results
 on:

@@ -16,7 +16,7 @@ from urllib.parse import urljoin, urlsplit
 import httpx
 
 from .config import Settings
-from .errors import BlockedSource, InvalidDocument, TooLarge
+from .errors import BlockedSource, InvalidDocument, NotThere, TooLarge
 
 USER_AGENT = "report-reader/1.0 (local research tool)"
 _last_request: dict[str, float] = {}
@@ -74,6 +74,8 @@ def download(url: str, target: Path, settings: Settings, transport: httpx.BaseTr
                     if response.is_redirect:
                         url = urljoin(url, response.headers.get("location", ""))
                         continue
+                    if response.status_code == 404:
+                        raise NotThere(f"{host} has no file at this address.")
                     if response.status_code != 200:
                         raise BlockedSource(f"{host} answered with status {response.status_code}. The site is busy "
                                             "or refuses automatic requests. Try again later.")

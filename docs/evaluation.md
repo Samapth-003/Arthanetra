@@ -276,6 +276,19 @@ workflow is `.github/workflows/windows-app.yml`, and each run keeps its pictures
 
 A person has not used the app on Windows yet.
 
+## Coming events
+
+On 30 December 2026 the app knew 18 coming result dates and 2 coming record dates of dividends, from
+BSE's Daily Bulletins of 1 to 29 December.
+
+- A public results calendar listed 15 of the 91 companies on that day. The app had all 15, each with
+  the same date, and three more.
+- The bulletins of October and November hold no other date that is still to come.
+- Lines of moved and cancelled meetings were tested with the wording of real ones. None of the 91
+  companies had cancelled a meeting in December.
+- The ex-date is worked out. For Tata Consultancy Services it agrees with a public list (Friday 15
+  January for a record date on Saturday 16 January).
+
 ## Not tested
 
 - The exact `consolidated.pdf` on infosys.com. The site refused the download (status

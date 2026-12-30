@@ -12,14 +12,26 @@ from pathlib import Path
 
 from sqlalchemy import func, select
 
-from . import starter
+from . import events, starter
 from .batch import read_manifest, run_batch
 from .calculations import Calculation, growth, ratio
 from .catalogue import get_company, search_companies, seed_companies
 from .config import Settings, get_settings
-from .db import BatchItem, Company, Database, Fact, FactHistory, Headline, MarketDay, Passage, Report, india_now
+from .db import (
+    BatchItem,
+    Company,
+    Database,
+    Event,
+    Fact,
+    FactHistory,
+    Headline,
+    MarketDay,
+    Passage,
+    Report,
+    india_now,
+)
 from .errors import ArthanetraError, BlockedSource, InvalidDocument, NotFound
-from .feeds import import_filings, new_filings, remember
+from .feeds import fetch_feed, import_filings, read_feed, remember
 from .fetch import download, download_report
 from .ingest import (
     FILING_TYPES,
@@ -36,7 +48,15 @@ from .ingest import (
     refresh_status,
 )
 from .llm import make_model
-from .market import StockAnalysis, analyse, confirmed_changes, missing_days, stored_prices, update_prices
+from .market import (
+    StockAnalysis,
+    analyse,
+    confirmed_changes,
+    missing_days,
+    scrip_codes,
+    stored_prices,
+    update_prices,
+)
 from .metrics import BY_KEY, metric_label, metrics_for
 from .numbers import UNITS_PER_CRORE, format_value, to_crore
 from .picture import PROFIT, SALES, History, Summary, summary
@@ -254,12 +274,28 @@ class Arthanetra:
     def fetch_new_results(self):
         """Look in BSE's feed for results and annual reports that were filed today, and read them.
 
-        Yields (filing, status).
+        The feed also names the days of coming board meetings. Yields (filing, status).
         """
-        for filing, status in import_filings(self.importer, self.database, new_filings(self.settings)):
+        feed, codes = fetch_feed(self.settings), scrip_codes(self.settings.seed_dir)
+        with self.database.session() as session:
+            events.store(session, events.read_meetings(feed, codes))
+        for filing, status in import_filings(self.importer, self.database, read_feed(feed, codes)):
             if status == "imported" and filing.filing_type == "annual_report":
                 self.report_tone(filing.symbol)  # now, so that it is saved for the other copies of the app too
             yield filing, status
+
+    def update_events(self) -> int:
+        """Read BSE's Daily Bulletins of the last week that were not read yet. Returns how many."""
+        return events.update_bulletins(self.database, self.settings, scrip_codes(self.settings.seed_dir),
+                                       india_now().date())
+
+    def coming_events(self) -> list[tuple[Company, Event]]:
+        with self.database.session() as session:
+            return events.coming(session, india_now().date())
+
+    def results_season(self) -> events.Season:
+        with self.database.session() as session:
+            return events.season(session, india_now().date())
 
     def skip_filings(self, urls: list[str]) -> None:
         remember(self.database, urls)
@@ -456,12 +492,13 @@ class Arthanetra:
         return [summary(History(c, facts.get(c.id, [])), months, against_year_ago) for c in companies]
 
     def version(self) -> tuple:
-        """Changes whenever new figures, prices or headlines are stored, so that pages know when to reload."""
+        """Changes whenever something new is stored, so that pages know when to reload."""
         with self.database.session() as session:
             return tuple(session.execute(select(
                 select(func.count(Fact.id)).scalar_subquery(), select(func.max(Report.id)).scalar_subquery(),
                 select(func.count(MarketDay.day)).scalar_subquery(),
-                select(func.max(Headline.id)).scalar_subquery())).one())
+                select(func.max(Headline.id)).scalar_subquery(),
+                select(func.max(Event.changed_at)).scalar_subquery())).one())
 
     # ------------------------------------------------------------ figures
 

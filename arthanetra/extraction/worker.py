@@ -4,6 +4,7 @@ A damaged or hostile PDF can make a parser hang or crash. Because parsing runs
 here, the main app can stop it after a time limit and stay healthy.
 
 Usage: python -m arthanetra.extraction.worker FILE FIRST LAST OUT.json
+(or "count" or "links" in place of FIRST, for the number of pages or the addresses it links to)
 """
 
 from __future__ import annotations
@@ -22,6 +23,13 @@ def page_count(path: str) -> int:
         return len(document)
     finally:
         document.close()
+
+
+def links(path: str) -> list[str]:
+    import pdfplumber
+
+    with pdfplumber.open(path) as pdf:
+        return [link["uri"] for page in pdf.pages[:3] for link in page.hyperlinks if link.get("uri")]
 
 
 _curves = 0
@@ -108,6 +116,8 @@ def main(argv: list[str]) -> int:
     path, first, last, out = argv
     if first == "count":
         result: object = page_count(path)
+    elif first == "links":
+        result = links(path)
     else:
         result = read_pages(path, int(first), int(last))
     with open(out, "w", encoding="utf-8") as handle:
