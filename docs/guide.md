@@ -377,7 +377,7 @@ accessibility rules ask for. Green, red and grey have two versions: one for larg
 lighter one for text. Buttons are blue, so that green only ever means "went up".
 
 ### Online, for free
-Streamlit Community Cloud runs the app from the GitHub repository. Three things had to change:
+Streamlit Community Cloud runs the app from the GitHub repository. Some things had to change:
 
 - **The host forgets files** when the app sleeps. So `missing_days()` in `market.py` first asks for
   the last two weeks, then for one day of every week, and then for the rest. A year can be compared
@@ -392,6 +392,10 @@ Streamlit Community Cloud runs the app from the GitHub repository. Three things 
   arguments that begin with an underscore. Version 2 had `_version` there, so an app that was already
   running never showed new figures. On your own computer you restart the app often, so nobody
   noticed. `test_new_results_appear_without_a_restart` now watches over this.
+- **New code arrives while the app runs.** Streamlit reads `app.py` again for every visit, but Python
+  keeps modules that it has imported. When the page "Coming events" was added, the online app mixed
+  the new `app.py` with the old `pages.py` and showed an error. Now `_forget_old_code()` in `app.py`
+  notices changed files and imports them again.
 - **The computer stands in another country.** So `india_now()` in `db.py` gives the date in India.
 
 ### Coming events
